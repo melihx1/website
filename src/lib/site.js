@@ -1,6 +1,6 @@
 // Canonical production origin + base path. Change this one line if the site
 // moves to a custom domain (e.g. 'https://tatilhesap.app').
-export const SITE_URL = 'https://melihx1.github.io/website';
+export const SITE_URL = 'https://tatilhesap.com';
 
 /** URL-safe slug from an English country name ("Czechia" → "czechia"). */
 export const slugify = (s) =>

@@ -1,5 +1,5 @@
-# TatilHesap — https://melihx1.github.io/website
+# TatilHesap — https://tatilhesap.com
 User-agent: *
 Allow: /
 
-Sitemap: https://melihx1.github.io/website/sitemap.xml
+Sitemap: https://tatilhesap.com/sitemap.xml

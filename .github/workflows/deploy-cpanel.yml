@@ -1,0 +1,40 @@
+name: Deploy to cPanel (FTP)
+
+# Builds the site and uploads dist/ to cPanel over FTP on every push to the
+# branch below (and on manual run). Credentials live in GitHub Secrets — never
+# in the repo. Required secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
+# Optional repository variable: FTP_DIR (defaults to ./public_html/).
+
+on:
+  push:
+    branches: [main, claude/keen-babbage-ttsp2w]
+  workflow_dispatch:
+
+concurrency:
+  group: cpanel-ftp
+  cancel-in-progress: true
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Upload dist/ to cPanel via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_DIR || './public_html/' }}
+          # Keeps the upload fast: only changed files are sent after the first run.
+          dangerous-clean-slate: false
