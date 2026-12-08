@@ -18,6 +18,7 @@ import {
 import {
   CompareView, CurrencyConverter, GoalMeter, SavedTrips, SeasonToggle, SurpriseMe, TripChecklist,
 } from './components/Features2.jsx';
+import { ScrollChrome } from './components/Chrome.jsx';
 
 const store = {
   get(k, fallback) {
@@ -183,7 +184,9 @@ export default function App() {
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ocean-900/90 text-white backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
-          <a href="#" className="flex items-center gap-2 font-extrabold tracking-tight">
+          <a href="#" aria-label={t.home}
+            onClick={(e) => { e.preventDefault(); setTab('calc'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            className="flex items-center gap-2 font-extrabold tracking-tight">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500 text-ocean-950">
               <PlaneTakeoff className="h-5 w-5" />
             </span>
@@ -401,6 +404,7 @@ export default function App() {
       </footer>
 
       <UpgradeModal open={proOpen} onClose={() => setProOpen(false)} t={t} />
+      <ScrollChrome topLabel={t.backToTop} />
     </div>
   );
 }

@@ -188,6 +188,8 @@ export const STRINGS = {
     seoFaqTitle: 'Budget travel — frequently asked questions',
 
     tabCompare: 'Compare',
+    home: 'Home',
+    backToTop: 'Back to top',
     applyLowSeason: 'Use low-season prices',
     seasonSave: (pct) => `Up to ${pct}% cheaper off-peak`,
     fxTrend: (sym, pct, weaker) => `${sym} is ${weaker ? 'down' : 'up'} ${pct}% vs USD in 30 days`,
@@ -420,6 +422,8 @@ export const STRINGS = {
     seoFaqTitle: 'Bütçeyle seyahat — sıkça sorulan sorular',
 
     tabCompare: 'Karşılaştır',
+    home: 'Ana sayfa',
+    backToTop: 'Yukarı çık',
     applyLowSeason: 'Düşük sezon fiyatlarını uygula',
     seasonSave: (pct) => `Sezon dışı %${pct}’e kadar ucuz`,
     fxTrend: (sym, pct, weaker) => `${sym}, 30 günde USD karşısında %${pct} ${weaker ? 'değer kaybetti' : 'değer kazandı'}`,
