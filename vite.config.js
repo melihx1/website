@@ -5,7 +5,8 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { COUNTRIES } from './src/data/countries.js';
 import { SITE_URL, slugify } from './src/lib/site.js';
-import { countryLandingHtml, homeLandingHtml } from './src/lib/landing.js';
+import { countryLandingHtml, homeLandingHtml, staticPageHtml } from './src/lib/landing.js';
+import { PAGES } from './src/lib/pages.js';
 
 const YEAR = new Date().getFullYear();
 const BANNER = `/*! TatilHesap © ${YEAR} — All Rights Reserved. Tüm hakları saklıdır. Unauthorized copying or reuse is prohibited. */`;
@@ -90,6 +91,27 @@ function seoPages() {
         mkdirSync(dirname(dest), { recursive: true });
         writeFileSync(dest, html);
         entries.push({ loc: url, priority: '0.8' });
+      }
+
+      // Info pages: About / Contact / Privacy (their own indexable URLs).
+      for (const key of Object.keys(PAGES)) {
+        const p = PAGES[key];
+        const url = `${SITE_URL}/${p.slug}/`;
+        const title = `${p.title.en} | TatilHesap`;
+        const html = indexHtml
+          .replace(/(src|href)="\.\/assets\//g, '$1="../assets/')
+          .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(p.desc.en)}$2`)
+          .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${esc(url)}$2`)
+          .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${esc(url)}$2`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(p.desc.en)}$2`)
+          .replace('</head>', `  <script>window.__PAGE__=${JSON.stringify(key)};</script>\n  </head>`)
+          .replace('<div id="root"></div>', `<div id="root">${staticPageHtml(key)}</div>`);
+        const dest = resolve(root, p.slug, 'index.html');
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, html);
+        entries.push({ loc: url, priority: '0.5' });
       }
 
       // Home page: inject its own static content (intro + destination links).

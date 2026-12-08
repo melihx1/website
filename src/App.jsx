@@ -19,6 +19,8 @@ import {
   CompareView, CurrencyConverter, GoalMeter, SavedTrips, SeasonToggle, SurpriseMe, TripChecklist,
 } from './components/Features2.jsx';
 import { ScrollChrome } from './components/Chrome.jsx';
+import { PageView } from './components/Pages.jsx';
+import { PAGES, PAGE_KEYS } from './lib/pages.js';
 
 const store = {
   get(k, fallback) {
@@ -74,6 +76,12 @@ export default function App() {
   const [tab, setTab] = useState('calc');
   const [mode, setMode] = useState(() => route.mode ?? 'trip');
   const [lowSeason, setLowSeason] = useState(false);
+  const [infoPage, setInfoPage] = useState(() => {
+    try {
+      const p = (typeof window !== 'undefined' && window.__PAGE__) || new URLSearchParams(location.search).get('page');
+      return PAGE_KEYS.includes(p) ? p : null;
+    } catch { return null; }
+  });
   const ratesInfo = useRates();
   const topRef = useRef(null);
 
@@ -83,8 +91,10 @@ export default function App() {
   // Dynamic SEO head (title/description/OG/Twitter/JSON-LD), per country & language.
   useDynamicHead({
     lang,
-    title: tab === 'discover' ? t.metaTitleHome : t.metaTitle(country.name[lang]),
-    description: tab === 'discover' ? t.metaDescHome : t.metaDesc(country.name[lang]),
+    title: infoPage ? `${PAGES[infoPage].title[lang]} | TatilHesap`
+      : tab === 'discover' ? t.metaTitleHome : t.metaTitle(country.name[lang]),
+    description: infoPage ? PAGES[infoPage].desc[lang]
+      : tab === 'discover' ? t.metaDescHome : t.metaDesc(country.name[lang]),
   });
 
   // Load a saved scenario (popular route / discover pick) into the calculator.
@@ -110,8 +120,22 @@ export default function App() {
   useEffect(() => store.set('tr-budget', budgetUSD), [budgetUSD]);
   useEffect(() => store.set('tr-travelers', travelers), [travelers]);
 
-  // Keep the address bar as a shareable deep link to the current scenario.
+  // Sync info-page state with browser back/forward (paths like /about/).
   useEffect(() => {
+    const onPop = () => {
+      try {
+        const seg = location.pathname.split('/').filter(Boolean).pop();
+        setInfoPage(PAGE_KEYS.includes(seg) ? seg : null);
+      } catch { setInfoPage(null); }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // Keep the address bar as a shareable deep link to the current scenario.
+  // Skipped on the info pages so their URLs stay clean (/about/, /privacy/…).
+  useEffect(() => {
+    if (infoPage) return;
     try {
       const q = new URLSearchParams();
       q.set('from', origin); q.set('to', dest);
@@ -120,7 +144,7 @@ export default function App() {
       q.set('lang', lang); q.set('cur', cur);
       history.replaceState(null, '', `${location.pathname}?${q.toString()}`);
     } catch { /* history unavailable */ }
-  }, [origin, dest, budgetUSD, tier, mode, lang, cur]);
+  }, [origin, dest, budgetUSD, tier, mode, lang, cur, infoPage]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -184,8 +208,8 @@ export default function App() {
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ocean-900/90 text-white backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
-          <a href="#" aria-label={t.home}
-            onClick={(e) => { e.preventDefault(); setTab('calc'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          <a href="/" aria-label={t.home}
+            onClick={(e) => { e.preventDefault(); setInfoPage(null); setTab('calc'); try { history.pushState(null, '', '/'); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="flex items-center gap-2 font-extrabold tracking-tight">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500 text-ocean-950">
               <PlaneTakeoff className="h-5 w-5" />
@@ -229,6 +253,8 @@ export default function App() {
       </div>
 
       <main className="mx-auto -mt-20 max-w-6xl space-y-8 px-4 pb-16">
+        {infoPage && <PageView page={infoPage} lang={lang} />}
+        {!infoPage && <>
         {tab === 'discover' && (
           <DiscoverPanel cur={cur} lang={lang} t={t} initialOrigin={origin} onPick={loadScenario} />
         )}
@@ -396,11 +422,21 @@ export default function App() {
         {/* Always visible (both tabs) for SEO & discovery */}
         <PopularRoutes lang={lang} t={t} onPick={loadScenario} />
         <SeoFaq lang={lang} t={t} />
+        </>}
       </main>
 
       <footer className="border-t border-slate-200 py-8 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
         <p className="font-bold text-slate-700 dark:text-slate-200">Tatil<span className="text-emerald-500">Hesap</span> © {new Date().getFullYear()}</p>
-        <p className="mx-auto mt-1 max-w-xl px-4">{t.footer}</p>
+        <nav className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-semibold">
+          {PAGE_KEYS.map((key) => (
+            <a key={key} href={`/${PAGES[key].slug}/`}
+              onClick={(e) => { e.preventDefault(); setInfoPage(key); try { history.pushState(null, '', `/${PAGES[key].slug}/`); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              className="transition hover:text-emerald-600 dark:hover:text-emerald-400">
+              {PAGES[key].title[lang]}
+            </a>
+          ))}
+        </nav>
+        <p className="mx-auto mt-3 max-w-xl px-4">{t.footer}</p>
       </footer>
 
       <UpgradeModal open={proOpen} onClose={() => setProOpen(false)} t={t} />

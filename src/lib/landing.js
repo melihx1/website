@@ -6,6 +6,7 @@
 
 import { ORIGINS } from '../data/countries.js';
 import { calculate, visaStatus, defaultFixed } from './calc.js';
+import { PAGES } from './pages.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -78,6 +79,23 @@ export function countryLandingHtml(country) {
     ${c.guide ? `<p><b>Bahşiş:</b> ${esc(c.guide.tipping.tr)} <b>Ödeme:</b> ${esc(c.guide.payment.tr)} <b>Havalimanı:</b> ${esc(c.guide.airport.tr)}</p>` : ''}
     <p>${esc(c.tip.tr)}</p>
   </div>
+</div>`;
+}
+
+/** Static content for an info page (About / Contact / Privacy), bilingual. */
+export function staticPageHtml(key) {
+  const d = PAGES[key];
+  if (!d) return '';
+  const render = (lang) => d.blocks.map((b) => b.h ? `<h2>${esc(b.h[lang])}</h2>` : `<p>${esc(b.p[lang])}</p>`).join('\n    ');
+  return `<div class="seo-landing">
+  <h1>${esc(d.title.en)}</h1>
+  ${render('en')}
+  <hr>
+  <div lang="tr">
+    <h2>${esc(d.title.tr)}</h2>
+    ${render('tr')}
+  </div>
+  <p><a href="../">← TatilHesap</a></p>
 </div>`;
 }
 
