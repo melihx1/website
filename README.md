@@ -28,3 +28,8 @@ npm test         # calculation unit tests
 | Calculation engine | `src/lib/calc.js` |
 
 All prices are estimates. Check visa rules and live prices before you book.
+
+## License & source protection
+This project is **proprietary** — see [`LICENSE`](./LICENSE) (All Rights Reserved / Tüm hakları saklıdır). Viewing the code does not grant any right to reuse it.
+
+The production build obfuscates the application code (see `vite.config.js`): our own logic and data are minified and transformed into unreadable code, while public libraries (React, Lucide) are split into a separate, non-obfuscated `vendor` chunk to keep the page fast. Note that client-side obfuscation only raises the effort to copy the code — it cannot make browser-delivered code truly secret. Keep the repository private if the source must stay confidential.
