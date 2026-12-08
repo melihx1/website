@@ -11,7 +11,7 @@ import { countryGuide, POPULAR_ROUTES, SEO_FAQ } from '../lib/seo.js';
 import { money, moneyCeil, num } from '../lib/format.js';
 
 const TIER_META = {
-  eco: { accent: 'text-emerald-600 dark:text-emerald-400', soft: 'bg-emerald-50 dark:bg-emerald-500/10' },
+  eco: { accent: 'text-sunset-600 dark:text-sunset-400', soft: 'bg-sunset-50 dark:bg-sunset-500/10' },
   mid: { accent: 'text-sky-600 dark:text-sky-400', soft: 'bg-sky-50 dark:bg-sky-500/10' },
   lux: { accent: 'text-amber-600 dark:text-amber-400', soft: 'bg-amber-50 dark:bg-amber-500/10' },
 };
@@ -48,7 +48,7 @@ export function ModeToggle({ mode, setMode, t }) {
       {items.map(({ id, icon: Icon, label, sub }) => (
         <button key={id} type="button" role="radio" aria-checked={mode === id} onClick={() => setMode(id)}
           className={`rounded-xl border p-2.5 text-left transition ${
-            mode === id ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10' : 'border-slate-200 hover:border-emerald-300 dark:border-white/10'
+            mode === id ? 'border-sunset-500 bg-sunset-50 dark:bg-sunset-500/10' : 'border-slate-200 hover:border-sunset-300 dark:border-white/10'
           }`}>
           <span className="flex items-center gap-1.5 text-sm font-bold"><Icon className="h-4 w-4" />{label}</span>
           <span className="mt-0.5 block text-[11px] leading-tight text-slate-500 dark:text-slate-400">{sub}</span>
@@ -60,7 +60,7 @@ export function ModeToggle({ mode, setMode, t }) {
 
 /* 3 — Visa + season status badges */
 const VISA_STYLE = {
-  free: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300',
+  free: 'bg-sunset-100 text-sunset-800 dark:bg-sunset-500/15 dark:text-sunset-300',
   idCard: 'bg-teal-100 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300',
   voa: 'bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300',
   required: 'bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-300',
@@ -93,9 +93,9 @@ export function PerPersonSplit({ result, tier, cur, lang, t }) {
   return (
     <div className="grid grid-cols-2 gap-3">
       {rows.map((row) => (
-        <div key={row.label} className={`card p-4 ${row.strong ? 'ring-2 ring-emerald-500' : ''}`}>
+        <div key={row.label} className={`card p-4 ${row.strong ? 'ring-2 ring-sunset-500' : ''}`}>
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{row.label}</p>
-          <p className={`mt-1 text-xl font-extrabold tabular-nums ${row.strong ? 'text-emerald-600 dark:text-emerald-400' : ''}`}>
+          <p className={`mt-1 text-xl font-extrabold tabular-nums ${row.strong ? 'text-sunset-600 dark:text-sunset-400' : ''}`}>
             {money(row.value, cur, lang, { decimals: 0 })}
           </p>
           <p className="text-[11px] text-slate-400">{result.travelers} × · {t.split}</p>
@@ -137,7 +137,7 @@ export function SavingsSimulator({ baseResult, inputs, tier, cur, lang, t }) {
     <div className="card overflow-hidden">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
         className="flex w-full items-center gap-3 p-4 text-left">
-        <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
+        <span className="grid h-9 w-9 place-items-center rounded-lg bg-sunset-50 text-sunset-600 dark:bg-sunset-500/10 dark:text-sunset-400">
           <TrendingUp className="h-4.5 w-4.5" />
         </span>
         <span className="flex-1">
@@ -145,7 +145,7 @@ export function SavingsSimulator({ baseResult, inputs, tier, cur, lang, t }) {
           <span className="block text-xs text-slate-500 dark:text-slate-400">{t.savingsSub}</span>
         </span>
         {anyOn && now.unit === 'day' && (
-          <span className="rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-bold text-white">{t.savingsResult(Math.max(0, gain))}</span>
+          <span className="rounded-full bg-sunset-500 px-2.5 py-1 text-xs font-bold text-white">{t.savingsResult(Math.max(0, gain))}</span>
         )}
         <ChevronDown className={`h-4 w-4 text-slate-400 transition ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -154,19 +154,19 @@ export function SavingsSimulator({ baseResult, inputs, tier, cur, lang, t }) {
           {toggles.map(({ id, label, sub }) => (
             <label key={id} className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-white/10">
               <input type="checkbox" checked={on[id]} onChange={(e) => setOn((s) => ({ ...s, [id]: e.target.checked }))}
-                className="h-4 w-4 accent-emerald-500" />
+                className="h-4 w-4 accent-sunset-500" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-medium">{label}</span>
-                <span className="block text-xs text-emerald-600 dark:text-emerald-400">{sub}</span>
+                <span className="block text-xs text-sunset-600 dark:text-sunset-400">{sub}</span>
               </span>
             </label>
           ))}
-          <div className="flex items-center justify-between rounded-xl bg-emerald-50 px-4 py-3 dark:bg-emerald-500/10">
-            <span className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+          <div className="flex items-center justify-between rounded-xl bg-sunset-50 px-4 py-3 dark:bg-sunset-500/10">
+            <span className="text-sm font-semibold text-sunset-800 dark:text-sunset-300">
               {anyOn ? (now.unit === 'month' ? t.monthsEnough(now.days) : t.daysEnough(now.days)) : t.savingsNone}
             </span>
             {anyOn && now.unit === 'day' && (
-              <span className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">{t.savingsResult(Math.max(0, gain))}</span>
+              <span className="text-lg font-extrabold text-sunset-600 dark:text-sunset-400">{t.savingsResult(Math.max(0, gain))}</span>
             )}
           </div>
         </div>
@@ -195,7 +195,7 @@ export function LocalGuide({ country, lang, t }) {
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {rows.map(({ icon: Icon, label, text }) => (
           <div key={label} className="rounded-xl border border-slate-100 bg-slate-50/60 p-4 dark:border-white/5 dark:bg-white/[0.02]">
-            <p className="flex items-center gap-1.5 text-sm font-bold"><Icon className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />{label}</p>
+            <p className="flex items-center gap-1.5 text-sm font-bold"><Icon className="h-4 w-4 text-sunset-600 dark:text-sunset-400" />{label}</p>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{text}</p>
           </div>
         ))}
@@ -212,7 +212,7 @@ export function ShareButton({ result, tier, origin, country, cur, lang, t }) {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-emerald-400 bg-emerald-50/50 py-3 text-sm font-bold text-emerald-700 transition hover:bg-emerald-50 dark:border-emerald-500/40 dark:bg-emerald-500/5 dark:text-emerald-300">
+        className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-sunset-400 bg-sunset-50/50 py-3 text-sm font-bold text-sunset-700 transition hover:bg-sunset-50 dark:border-sunset-500/40 dark:bg-sunset-500/5 dark:text-sunset-300">
         <Share2 className="h-4 w-4" /> {t.shareBtn}
       </button>
       {open && <ShareModal result={result} tier={tier} origin={origin} country={country} cur={cur} lang={lang} t={t} onClose={() => setOpen(false)} />}
@@ -243,14 +243,14 @@ function ShareModal({ result, tier, country, cur, lang, t, onClose }) {
     const W = 1080, H = 1350;
     c.width = W; c.height = H;
     const x = c.getContext('2d');
-    // Background gradient (ocean → emerald)
+    // Background gradient (turquoise sea → sunset coral)
     const g = x.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, '#0a2b40'); g.addColorStop(0.6, '#0c3b55'); g.addColorStop(1, '#064e3b');
+    g.addColorStop(0, '#052b2e'); g.addColorStop(0.55, '#124448'); g.addColorStop(1, '#7c2a10');
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     // Soft glows
     const glow = (cx, cy, rad, col) => { const rg = x.createRadialGradient(cx, cy, 0, cx, cy, rad); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(0, 0, W, H); };
-    glow(220, 180, 420, 'rgba(16,185,129,0.35)');
-    glow(900, 1150, 480, 'rgba(56,189,248,0.25)');
+    glow(220, 180, 420, 'rgba(251,94,52,0.38)');
+    glow(900, 1150, 480, 'rgba(44,192,192,0.28)');
     x.textAlign = 'center';
     // Brand
     x.fillStyle = 'rgba(255,255,255,0.85)';
@@ -260,7 +260,7 @@ function ShareModal({ result, tier, country, cur, lang, t, onClose }) {
     x.font = '200px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
     x.fillText(country.flag, W / 2, 430);
     // Big days/months number
-    x.fillStyle = '#34d399';
+    x.fillStyle = '#ff7a54';
     x.font = '900 230px system-ui, sans-serif';
     x.fillText(String(r.days), W / 2, 760);
     x.fillStyle = 'rgba(255,255,255,0.95)';
@@ -312,16 +312,16 @@ function ShareModal({ result, tier, country, cur, lang, t, onClose }) {
         <button type="button" onClick={onClose} aria-label={t.close} className="absolute right-3 top-3 z-10 rounded-full bg-black/5 p-1.5 hover:bg-black/10 dark:bg-white/10">
           <X className="h-5 w-5" />
         </button>
-        <h2 className="mb-3 flex items-center gap-2 text-base font-bold"><ImageIcon className="h-4 w-4 text-emerald-500" />{t.shareTitle}</h2>
+        <h2 className="mb-3 flex items-center gap-2 text-base font-bold"><ImageIcon className="h-4 w-4 text-sunset-500" />{t.shareTitle}</h2>
         <canvas ref={canvasRef} className="w-full rounded-2xl shadow-lg" style={{ aspectRatio: '1080 / 1350' }} />
         <p className="mt-3 text-center text-sm font-medium text-slate-600 dark:text-slate-300">{headline}</p>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <button type="button" onClick={copy}
             className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 py-2.5 text-sm font-semibold transition hover:bg-slate-50 dark:border-white/10 dark:hover:bg-white/5">
-            {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}{copied ? t.copied : t.copyText}
+            {copied ? <Check className="h-4 w-4 text-sunset-500" /> : <Copy className="h-4 w-4" />}{copied ? t.copied : t.copyText}
           </button>
           <button type="button" onClick={download}
-            className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-600">
+            className="flex items-center justify-center gap-2 rounded-xl bg-sunset-500 py-2.5 text-sm font-bold text-white transition hover:bg-sunset-600">
             <Download className="h-4 w-4" />{t.downloadPng}
           </button>
         </div>
@@ -400,7 +400,7 @@ export function DiscoverPanel({ cur, lang, t, initialOrigin = 'GLOBAL', onPick }
             <div className="grid grid-cols-3 gap-1">
               {TIERS.map((ti) => (
                 <button key={ti} type="button" aria-pressed={tier === ti} onClick={() => setTier(ti)}
-                  className={`rounded-lg border py-2 text-xs font-bold transition ${tier === ti ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' : 'border-slate-200 dark:border-white/10'}`}>
+                  className={`rounded-lg border py-2 text-xs font-bold transition ${tier === ti ? 'border-sunset-500 bg-sunset-50 text-sunset-700 dark:bg-sunset-500/10 dark:text-sunset-300' : 'border-slate-200 dark:border-white/10'}`}>
                   {STYLE_ICONS[ti]} {t.tiers[ti].name}
                 </button>
               ))}
@@ -417,7 +417,7 @@ export function DiscoverPanel({ cur, lang, t, initialOrigin = 'GLOBAL', onPick }
       </section>
 
       <p className="flex items-center gap-2 px-1 text-sm font-semibold">
-        <Compass className="h-4 w-4 text-emerald-500" />
+        <Compass className="h-4 w-4 text-sunset-500" />
         {reachable.length > 0 ? t.discoverCount(reachable.length) : t.discoverNone}
       </p>
 
@@ -430,24 +430,24 @@ export function DiscoverPanel({ cur, lang, t, initialOrigin = 'GLOBAL', onPick }
               <span className="text-2xl" role="img" aria-label={row.country.name[lang]}>{row.country.flag}</span>
               <span className="flex-1 font-bold">{row.country.name[lang]}</span>
               {desired && row.meetsGoal
-                ? <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">{t.goalMet}</span>
+                ? <span className="rounded-full bg-sunset-100 px-2 py-0.5 text-[10px] font-bold text-sunset-700 dark:bg-sunset-500/15 dark:text-sunset-300">{t.goalMet}</span>
                 : row.affordable
                   ? <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">{t.fits}</span>
                   : <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">{t.tooExpensive}</span>}
             </div>
             {row.affordable ? (
               <>
-                <p className="mt-3 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">{num(row.days, lang)} <span className="text-base font-bold text-slate-500 dark:text-slate-400">{t.days}</span></p>
+                <p className="mt-3 text-2xl font-extrabold text-sunset-600 dark:text-sunset-400">{num(row.days, lang)} <span className="text-base font-bold text-slate-500 dark:text-slate-400">{t.days}</span></p>
                 {desired && !row.meetsGoal
                   ? <p className="text-xs font-medium text-amber-600 dark:text-amber-400">{t.shortOfGoal(desired - row.days)}</p>
-                  : row.leftover > 0 && <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">{t.extraBudget(moneyCeil(row.leftover, cur, lang))}</p>}
+                  : row.leftover > 0 && <p className="text-xs font-medium text-sunset-600 dark:text-sunset-400">{t.extraBudget(moneyCeil(row.leftover, cur, lang))}</p>}
               </>
             ) : (
               <p className="mt-3 flex items-center gap-1 text-sm font-medium text-rose-600 dark:text-rose-400">
                 <AlertTriangle className="h-3.5 w-3.5" />{t.needMore(moneyCeil(row.shortfall, cur, lang))}
               </p>
             )}
-            <span className="mt-3 flex items-center gap-1 border-t border-slate-100 pt-2 text-xs font-semibold text-emerald-600 dark:border-white/10 dark:text-emerald-400">
+            <span className="mt-3 flex items-center gap-1 border-t border-slate-100 pt-2 text-xs font-semibold text-sunset-600 dark:border-white/10 dark:text-sunset-400">
               {t.plan} <ArrowRight className="h-3 w-3" />
             </span>
           </button>
@@ -469,10 +469,10 @@ export function PopularRoutes({ lang, t, onPick }) {
           const c = COUNTRIES.find((x) => x.id === route.dest);
           return (
             <button key={route.id} type="button" onClick={() => onPick(route)}
-              className="card flex items-center gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:ring-2 hover:ring-emerald-400">
+              className="card flex items-center gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:ring-2 hover:ring-sunset-400">
               <span className="text-xl" aria-hidden="true">{o?.flag}<span className="mx-0.5 text-slate-300">→</span>{c?.flag}</span>
               <span className="flex-1 text-sm font-semibold leading-tight">{route.title[lang]}</span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-emerald-500" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-sunset-500" />
             </button>
           );
         })}
@@ -508,7 +508,7 @@ export function CountryGuide({ origin, country, cur, lang, t }) {
         {open ? text : `${short}…`}
       </p>
       <button type="button" onClick={() => setOpen((o) => !o)}
-        className="mt-2 text-sm font-semibold text-emerald-600 hover:underline dark:text-emerald-400">
+        className="mt-2 text-sm font-semibold text-sunset-600 hover:underline dark:text-sunset-400">
         {open ? '—' : t.seoReadMore}
       </button>
     </section>

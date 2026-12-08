@@ -82,7 +82,7 @@ export default function FixedCosts({ perPerson, overrides, setOverride, showExit
         aria-expanded={open}
         className="flex w-full items-center gap-3 px-3.5 py-3 text-left"
       >
-        <Pencil className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <Pencil className="h-4 w-4 text-sunset-600 dark:text-sunset-400" />
         <span className="flex-1 text-sm font-semibold">{t.fixedCosts}</span>
         <span className="text-sm font-bold tabular-nums">{money(totalUSD, cur, lang, { decimals: 0 })}</span>
         <ChevronDown className={`h-4 w-4 text-slate-400 transition ${open ? 'rotate-180' : ''}`} />

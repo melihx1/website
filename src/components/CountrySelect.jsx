@@ -88,13 +88,13 @@ export default function CountrySelect({ id, countries, value, onChange, lang, t 
                 onPointerEnter={() => setActive(i)}
                 onClick={() => pick(c)}
                 className={`flex cursor-pointer items-center gap-2.5 px-3 py-2 text-sm ${
-                  i === active ? 'bg-emerald-50 dark:bg-emerald-500/10' : ''
+                  i === active ? 'bg-sunset-50 dark:bg-sunset-500/10' : ''
                 }`}
               >
                 <span className="text-lg leading-none">{c.flag}</span>
                 <span className="flex-1 font-medium">{c.name[lang]}</span>
                 <span className="text-xs text-slate-400">{c.city}</span>
-                {c.id === value && <Check className="h-4 w-4 text-emerald-500" />}
+                {c.id === value && <Check className="h-4 w-4 text-sunset-500" />}
               </li>
             ))}
           </ul>

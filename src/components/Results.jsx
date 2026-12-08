@@ -3,7 +3,7 @@ import { TIERS } from '../lib/calc.js';
 import { money, moneyCeil, num } from '../lib/format.js';
 
 const TIER_STYLE = {
-  eco: { icon: Backpack, accent: 'text-emerald-600 dark:text-emerald-400', ring: 'ring-emerald-500', soft: 'bg-emerald-50 dark:bg-emerald-500/10' },
+  eco: { icon: Backpack, accent: 'text-sunset-600 dark:text-sunset-400', ring: 'ring-sunset-500', soft: 'bg-sunset-50 dark:bg-sunset-500/10' },
   mid: { icon: Hotel, accent: 'text-sky-600 dark:text-sky-400', ring: 'ring-sky-500', soft: 'bg-sky-50 dark:bg-sky-500/10' },
   lux: { icon: Gem, accent: 'text-amber-600 dark:text-amber-400', ring: 'ring-amber-500', soft: 'bg-amber-50 dark:bg-amber-500/10' },
 };
@@ -115,12 +115,12 @@ const SEGMENTS = [
   { key: 'exitFee', icon: Ticket, color: 'bg-ocean-400', group: 'fixed' },
   { key: 'insurance', icon: ShieldCheck, color: 'bg-sky-300', group: 'fixed' },
   // Trip-mode living parts
-  { key: 'lodging', icon: BedDouble, color: 'bg-emerald-600', group: 'living', suffix: 'nightly' },
-  { key: 'food', icon: Utensils, color: 'bg-emerald-500', group: 'living', suffix: 'daily' },
+  { key: 'lodging', icon: BedDouble, color: 'bg-sunset-600', group: 'living', suffix: 'nightly' },
+  { key: 'food', icon: Utensils, color: 'bg-sunset-500', group: 'living', suffix: 'daily' },
   { key: 'activities', icon: PartyPopper, color: 'bg-lime-400', group: 'living', suffix: 'daily' },
   // Living-mode parts
-  { key: 'rent', icon: Home, color: 'bg-emerald-600', group: 'living', suffix: 'monthly' },
-  { key: 'utilities', icon: Plug, color: 'bg-emerald-500', group: 'living', suffix: 'monthly' },
+  { key: 'rent', icon: Home, color: 'bg-sunset-600', group: 'living', suffix: 'monthly' },
+  { key: 'utilities', icon: Plug, color: 'bg-sunset-500', group: 'living', suffix: 'monthly' },
   { key: 'internet', icon: Wifi, color: 'bg-teal-500', group: 'living', suffix: 'monthly' },
   { key: 'groceries', icon: ShoppingCart, color: 'bg-lime-500', group: 'living', suffix: 'monthly' },
   // Shared by both

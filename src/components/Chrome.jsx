@@ -32,11 +32,11 @@ export function ScrollChrome({ topLabel }) {
   return (
     <>
       <div aria-hidden="true" ref={bar}
-        className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-emerald-500 will-change-transform"
+        className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-sunset-500 will-change-transform"
         style={{ transform: 'scaleX(0)' }} />
       <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label={topLabel} title={topLabel}
-        className={`fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center rounded-full bg-emerald-500 text-white shadow-lg ring-1 ring-black/10 transition-all duration-300 hover:bg-emerald-600 ${
+        className={`fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center rounded-full bg-sunset-500 text-white shadow-lg ring-1 ring-black/10 transition-all duration-300 hover:bg-sunset-600 ${
           show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
         }`}>
         <ArrowUp className="h-5 w-5" />

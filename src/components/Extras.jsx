@@ -26,7 +26,7 @@ export function PriceTags({ country, cur, lang, t }) {
           const Icon = PRICE_ICONS[k];
           return (
             <div key={k} className="rounded-xl border border-slate-100 bg-gradient-to-b from-white to-slate-50 p-3 dark:border-white/5 dark:from-white/5 dark:to-transparent">
-              <Icon className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+              <Icon className="h-5 w-5 text-sunset-600 dark:text-sunset-400" />
               <p className="mt-2 text-lg font-extrabold tabular-nums">{v === 0 ? t.free : money(v, cur, lang)}</p>
               <p className="text-xs leading-tight text-slate-500 dark:text-slate-400">{t.prices[k]}</p>
             </div>
@@ -46,7 +46,7 @@ export function PriceTags({ country, cur, lang, t }) {
 export function AffiliateButtons({ t }) {
   const items = [
     { icon: Plane, label: t.findFlights, cls: 'from-sky-500 to-ocean-600' },
-    { icon: Hotel, label: t.findHotels, cls: 'from-emerald-500 to-teal-600' },
+    { icon: Hotel, label: t.findHotels, cls: 'from-sunset-500 to-teal-600' },
   ];
   return (
     <div>
@@ -149,7 +149,7 @@ export function UpgradeModal({ open, onClose, t }) {
           <ul className="space-y-3">
             {perks.map((p) => (
               <li key={p} className="flex items-start gap-2.5 text-sm">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /> {p}
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-sunset-500" /> {p}
               </li>
             ))}
           </ul>

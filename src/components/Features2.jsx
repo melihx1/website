@@ -15,8 +15,8 @@ const lstore = {
 
 const VISA_SOFT = {
   none: 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200',
-  free: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
-  idCard: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
+  free: 'bg-sunset-50 text-sunset-700 dark:bg-sunset-500/10 dark:text-sunset-300',
+  idCard: 'bg-sunset-50 text-sunset-700 dark:bg-sunset-500/10 dark:text-sunset-300',
   voa: 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300',
   required: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300',
 };
@@ -72,7 +72,7 @@ export function GoalMeter({ result, tier, cur, lang, t }) {
         </div>
       </div>
       {show && (
-        <div className={`mt-3 rounded-xl px-4 py-2.5 text-sm font-semibold ${diff >= 0 ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300' : 'bg-rose-50 text-rose-800 dark:bg-rose-500/10 dark:text-rose-300'}`}>
+        <div className={`mt-3 rounded-xl px-4 py-2.5 text-sm font-semibold ${diff >= 0 ? 'bg-sunset-50 text-sunset-800 dark:bg-sunset-500/10 dark:text-sunset-300' : 'bg-rose-50 text-rose-800 dark:bg-rose-500/10 dark:text-rose-300'}`}>
           {diff >= 0
             ? t.goalMet(money(diff, cur, lang, { decimals: 0 }))
             : <>
@@ -97,14 +97,14 @@ export function CurrencyConverter({ cur, lang, t }) {
   const swap = () => { setFrom(to); setTo(from); };
   const sel = (val, set, id) => (
     <select aria-label={id} value={val} onChange={(e) => set(e.target.value)}
-      className="rounded-lg border border-slate-200 bg-transparent px-2 py-2 text-sm font-bold outline-none focus:border-emerald-400 dark:border-white/10 [&>option]:text-slate-900">
+      className="rounded-lg border border-slate-200 bg-transparent px-2 py-2 text-sm font-bold outline-none focus:border-sunset-400 dark:border-white/10 [&>option]:text-slate-900">
       {codes.map((c) => <option key={c} value={c}>{CURRENCIES[c].symbol} {c}</option>)}
     </select>
   );
   return (
     <div className="card p-4">
       <div className="mb-3 flex items-center gap-2">
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"><ArrowRightLeft className="h-4 w-4" /></span>
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-50 text-sunset-600 dark:bg-sunset-500/10 dark:text-sunset-400"><ArrowRightLeft className="h-4 w-4" /></span>
         <div><p className="text-sm font-bold">{t.convTitle}</p><p className="text-xs text-slate-500 dark:text-slate-400">{t.convSub}</p></div>
       </div>
       <div className="flex items-end gap-2">
@@ -117,7 +117,7 @@ export function CurrencyConverter({ cur, lang, t }) {
           <ArrowRightLeft className="h-4 w-4" />
         </button>
         <div className="flex-1">
-          <div className="field flex items-center py-2 text-lg font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">
+          <div className="field flex items-center py-2 text-lg font-extrabold tabular-nums text-sunset-600 dark:text-sunset-400">
             {num(Math.round(converted * 100) / 100, lang)}
           </div>
           <div className="mt-1.5">{sel(to, setTo, 'to')}</div>
@@ -156,7 +156,7 @@ export function SavedTrips({ current, lang, t, onLoad }) {
             return (
               <li key={x.id} className="flex items-center gap-2 rounded-lg border border-slate-100 px-3 py-2 text-sm dark:border-white/5">
                 <span className="text-base">{o?.flag}</span><span className="text-slate-400">→</span><span className="text-base">{c.flag}</span>
-                <button type="button" onClick={() => onLoad(x)} className="min-w-0 flex-1 truncate text-left font-medium hover:text-emerald-600">
+                <button type="button" onClick={() => onLoad(x)} className="min-w-0 flex-1 truncate text-left font-medium hover:text-sunset-600">
                   {c.name[lang]} · {money(x.budgetUSD, 'USD', lang, { decimals: 0 })}{x.mode === 'living' ? ` · ${t.modeLiving}` : ''}
                 </button>
                 <button type="button" onClick={() => del(x.id)} aria-label={t.remove} className="rounded p-1 text-slate-400 hover:text-rose-500"><Trash2 className="h-3.5 w-3.5" /></button>
@@ -217,7 +217,7 @@ export function TripChecklist({ origin, country, lang, t }) {
   return (
     <section className="card p-5 sm:p-6">
       <div className="flex items-center gap-2">
-        <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"><ListChecks className="h-4.5 w-4.5" /></span>
+        <span className="grid h-9 w-9 place-items-center rounded-lg bg-sunset-50 text-sunset-600 dark:bg-sunset-500/10 dark:text-sunset-400"><ListChecks className="h-4.5 w-4.5" /></span>
         <div className="flex-1">
           <h2 className="text-lg font-bold">{t.checklistTitle}</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">{t.checklistSub}</p>
@@ -228,7 +228,7 @@ export function TripChecklist({ origin, country, lang, t }) {
         {items.map((i) => (
           <li key={i.id}>
             <button type="button" onClick={() => toggle(i.id)} className="flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition hover:bg-slate-50 dark:hover:bg-white/5">
-              {done[i.id] ? <CheckSquare className="mt-0.5 h-4.5 w-4.5 shrink-0 text-emerald-500" /> : <Square className="mt-0.5 h-4.5 w-4.5 shrink-0 text-slate-300 dark:text-slate-600" />}
+              {done[i.id] ? <CheckSquare className="mt-0.5 h-4.5 w-4.5 shrink-0 text-sunset-500" /> : <Square className="mt-0.5 h-4.5 w-4.5 shrink-0 text-slate-300 dark:text-slate-600" />}
               <span className={done[i.id] ? 'text-slate-400 line-through' : ''}>{i.text}</span>
             </button>
           </li>
@@ -283,15 +283,15 @@ export function CompareView({ originId, budgetUSD, travelers, mode, tier, overri
           {rows.map(({ c, r, fixed, status }) => {
             const best = r.status === 'ok' && r.days === bestDays && bestDays > 0;
             return (
-              <div key={c.id} className={`card p-4 ${best ? 'ring-2 ring-emerald-500' : ''}`}>
+              <div key={c.id} className={`card p-4 ${best ? 'ring-2 ring-sunset-500' : ''}`}>
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">{c.flag}</span>
                   <div className="min-w-0 flex-1"><p className="truncate font-bold">{c.name[lang]}</p><p className="text-xs text-slate-400">{c.city}</p></div>
-                  {best && <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white">{t.compareBest}</span>}
+                  {best && <span className="rounded-full bg-sunset-500 px-2 py-0.5 text-[10px] font-bold text-white">{t.compareBest}</span>}
                 </div>
                 <div className="mt-3">
                   {r.status === 'ok' ? (
-                    <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                    <p className="text-3xl font-extrabold text-sunset-600 dark:text-sunset-400">
                       {num(r.days, lang)} <span className="text-base font-bold text-slate-500">{unitMonth ? t.goalUnitMonths : t.goalUnitDays}</span>
                     </p>
                   ) : (

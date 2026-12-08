@@ -211,23 +211,23 @@ export default function App() {
           <a href="/" aria-label={t.home}
             onClick={(e) => { e.preventDefault(); setInfoPage(null); setTab('calc'); try { history.pushState(null, '', '/'); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="flex items-center gap-2 font-extrabold tracking-tight">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500 text-ocean-950">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-500 text-ocean-950">
               <PlaneTakeoff className="h-5 w-5" />
             </span>
-            <span className="text-lg">Tatil<span className="text-emerald-400">Hesap</span></span>
+            <span className="text-lg">Tatil<span className="text-sunset-400">Hesap</span></span>
           </a>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            <div className="flex rounded-full bg-white/10 p-0.5 text-xs font-bold ring-1 ring-emerald-400/50" role="group" aria-label={t.language}>
+            <div className="flex rounded-full bg-white/10 p-0.5 text-xs font-bold ring-1 ring-sunset-400/50" role="group" aria-label={t.language}>
               {['en', 'tr'].map((l) => (
                 <button key={l} type="button" onClick={() => setLang(l)} aria-pressed={lang === l}
-                  className={`rounded-full px-2.5 py-1 transition sm:px-3 ${lang === l ? 'bg-emerald-400 text-ocean-950' : 'text-white/70 hover:text-white'}`}>
+                  className={`rounded-full px-2.5 py-1 transition sm:px-3 ${lang === l ? 'bg-sunset-400 text-ocean-950' : 'text-white/70 hover:text-white'}`}>
                   {l.toUpperCase()}
                 </button>
               ))}
             </div>
             <label className="sr-only" htmlFor="currency">{t.currency}</label>
             <select id="currency" value={cur} onChange={(e) => setCur(e.target.value)}
-              className="rounded-full border-0 bg-white/10 py-1.5 pl-3 pr-7 text-xs font-bold text-white outline-none ring-1 ring-white/15 focus:ring-emerald-400 [&>option]:text-slate-900">
+              className="rounded-full border-0 bg-white/10 py-1.5 pl-3 pr-7 text-xs font-bold text-white outline-none ring-1 ring-white/15 focus:ring-sunset-400 [&>option]:text-slate-900">
               {Object.values(CURRENCIES).map((c) => (
                 <option key={c.code} value={c.code}>{c.symbol} {c.code}</option>
               ))}
@@ -243,7 +243,7 @@ export default function App() {
       {/* Hero */}
       <div ref={topRef} className="bg-hero pb-28 pt-10 text-white sm:pt-14">
         <div className="mx-auto max-w-6xl px-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">{t.tagline}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sunset-300">{t.tagline}</p>
           <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{t.heroTitle}</h1>
           <p className="mt-3 max-w-2xl text-sm text-sky-100/80 sm:text-base">{t.heroSub}</p>
           <div className="mt-5 max-w-md">
@@ -276,7 +276,7 @@ export default function App() {
                   <button key={o.id} type="button" role="radio" aria-checked={origin === o.id} onClick={() => setOrigin(o.id)}
                     title={o.name[lang]}
                     className={`flex flex-col items-center gap-0.5 rounded-xl border px-1 py-2 text-[10px] font-semibold leading-tight transition ${
-                      origin === o.id ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200' : 'border-slate-200 hover:border-emerald-300 dark:border-white/10'
+                      origin === o.id ? 'border-sunset-500 bg-sunset-50 text-sunset-800 dark:bg-sunset-500/10 dark:text-sunset-200' : 'border-slate-200 hover:border-sunset-300 dark:border-white/10'
                     }`}>
                     <span className="text-xl leading-none">{o.flag}</span>
                     <span className="w-full truncate text-center">{o.id === 'GLOBAL' ? 'Global' : o.name[lang]}</span>
@@ -322,7 +322,7 @@ export default function App() {
                   <button key={id} type="button" aria-pressed={travelerMode === id}
                     onClick={() => travelerMode !== id && setTravelers(n)}
                     className={`flex flex-col items-center gap-1 rounded-xl border py-2.5 text-xs font-semibold transition ${
-                      travelerMode === id ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200' : 'border-slate-200 hover:border-emerald-300 dark:border-white/10'
+                      travelerMode === id ? 'border-sunset-500 bg-sunset-50 text-sunset-800 dark:bg-sunset-500/10 dark:text-sunset-200' : 'border-slate-200 hover:border-sunset-300 dark:border-white/10'
                     }`}>
                     <Icon className="h-4 w-4" />{label}
                   </button>
@@ -353,11 +353,11 @@ export default function App() {
               <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <div>
                 <span className={`mr-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold ${
-                  ratesInfo.status === 'live' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                  ratesInfo.status === 'live' ? 'bg-sunset-500/15 text-sunset-700 dark:text-sunset-300'
                     : ratesInfo.status === 'loading' ? 'bg-slate-500/15 text-slate-600 dark:text-slate-300'
                     : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}`}>
                   {ratesInfo.status === 'live' || ratesInfo.status === 'loading'
-                    ? <span className={`h-1.5 w-1.5 rounded-full ${ratesInfo.status === 'live' ? 'bg-emerald-500' : 'animate-pulse bg-slate-400'}`} />
+                    ? <span className={`h-1.5 w-1.5 rounded-full ${ratesInfo.status === 'live' ? 'bg-sunset-500' : 'animate-pulse bg-slate-400'}`} />
                     : <WifiOff className="h-3 w-3" />}
                   {t.rateStatus[ratesInfo.status]}
                 </span>
@@ -368,7 +368,7 @@ export default function App() {
                   1 USD = {Object.values(CURRENCIES).filter((c) => c.code !== 'USD').map((c) => `${c.symbol}${num(c.rate, lang)}`).join(' · ')}
                 </p>
                 {cur !== 'USD' && Number.isFinite(ratesInfo.trend?.[cur]) && (
-                  <p className={`mt-1 flex items-center gap-1 text-[11px] font-semibold ${ratesInfo.trend[cur] > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                  <p className={`mt-1 flex items-center gap-1 text-[11px] font-semibold ${ratesInfo.trend[cur] > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-sunset-600 dark:text-sunset-400'}`}>
                     {t.fxTrend(cur, Math.abs(ratesInfo.trend[cur] * 100).toFixed(1), ratesInfo.trend[cur] > 0)}
                   </p>
                 )}
@@ -426,12 +426,12 @@ export default function App() {
       </main>
 
       <footer className="border-t border-slate-200 py-8 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
-        <p className="font-bold text-slate-700 dark:text-slate-200">Tatil<span className="text-emerald-500">Hesap</span> © {new Date().getFullYear()}</p>
+        <p className="font-bold text-slate-700 dark:text-slate-200">Tatil<span className="text-sunset-500">Hesap</span> © {new Date().getFullYear()}</p>
         <nav className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-semibold">
           {PAGE_KEYS.map((key) => (
             <a key={key} href={`/${PAGES[key].slug}/`}
               onClick={(e) => { e.preventDefault(); setInfoPage(key); try { history.pushState(null, '', `/${PAGES[key].slug}/`); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="transition hover:text-emerald-600 dark:hover:text-emerald-400">
+              className="transition hover:text-sunset-600 dark:hover:text-sunset-400">
               {PAGES[key].title[lang]}
             </a>
           ))}
