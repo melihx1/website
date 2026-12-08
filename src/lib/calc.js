@@ -115,7 +115,7 @@ export function monthlyBreakdown(country, tier, travelers) {
  * status: 'empty' (no budget) | 'short' (fixed costs not covered) |
  *         'noDay' (fixed covered, not a full unit) | 'ok'
  */
-export function calculate({ budget, originId, country, travelers, overrides, mode = 'trip', adjust = null }) {
+export function calculate({ budget, originId, country, travelers, overrides, mode = 'trip', adjust = null, bufferPct = 0 }) {
   const n = Math.max(1, Math.floor(travelers) || 1);
   const living = mode === 'living';
   const perPerson = resolveFixed(originId, country, overrides);
@@ -129,7 +129,10 @@ export function calculate({ budget, originId, country, travelers, overrides, mod
   fixed.total = fixed.flight + fixed.visa + fixed.exitFee + fixed.insurance;
 
   const safeBudget = Number.isFinite(budget) && budget > 0 ? budget : 0;
-  const remaining = safeBudget - fixed.total;
+  // Unexpected-expense buffer: set aside a % of the budget before anything else.
+  const pct = Math.min(50, Math.max(0, Number(bufferPct) || 0));
+  const reserve = safeBudget * (pct / 100);
+  const remaining = safeBudget - reserve - fixed.total;
 
   const tiers = {};
   for (const tier of TIERS) {
@@ -171,7 +174,7 @@ export function calculate({ budget, originId, country, travelers, overrides, mod
     };
   }
 
-  return { travelers: n, budget: safeBudget, mode, perPerson, fixed, remaining, tiers };
+  return { travelers: n, budget: safeBudget, mode, perPerson, fixed, reserve, bufferPct: pct, remaining, tiers };
 }
 
 /**

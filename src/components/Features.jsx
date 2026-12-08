@@ -5,6 +5,7 @@ import {
   Sun, TrendingUp, User, Users, UsersRound, Wallet, X,
 } from 'lucide-react';
 import { COUNTRIES, ORIGINS, findOrigin } from '../data/countries.js';
+import { CONTINENTS } from '../data/geo.js';
 import { CURRENCIES } from '../data/rates.js';
 import { TIERS, calculate, discover, visaStatus } from '../lib/calc.js';
 import { countryGuide, POPULAR_ROUTES, SEO_FAQ } from '../lib/seo.js';
@@ -361,10 +362,23 @@ export function DiscoverPanel({ cur, lang, t, initialOrigin = 'GLOBAL', onPick }
     setDaysText(digits === '' ? '' : String(Math.min(90, parseInt(digits, 10))));
   };
 
-  const rows = useMemo(
+  // Filters: continent, visa ease, and max flight time from Istanbul.
+  const [fCont, setFCont] = useState('all');
+  const [fVisa, setFVisa] = useState('all');
+  const [fFlight, setFFlight] = useState('all');
+
+  const allRows = useMemo(
     () => discover({ countries: COUNTRIES, budget: budgetUSD, originId: origin, travelers, tier, desiredDays: desired }),
     [budgetUSD, origin, travelers, tier, desired],
   );
+  const rows = useMemo(() => allRows.filter((r) => {
+    const c = r.country;
+    if (fCont !== 'all' && c.continent !== fCont) return false;
+    if (fVisa === 'easy' && ['required'].includes(visaStatus(origin, c))) return false;
+    if (fVisa === 'free' && !['none', 'free', 'idCard'].includes(visaStatus(origin, c))) return false;
+    if (fFlight !== 'all' && c.flightHrsTR > Number(fFlight)) return false;
+    return true;
+  }), [allRows, fCont, fVisa, fFlight, origin]);
   const reachable = rows.filter((r) => r.affordable);
 
   return (
@@ -413,6 +427,33 @@ export function DiscoverPanel({ cur, lang, t, initialOrigin = 'GLOBAL', onPick }
             <button key={n} type="button" aria-pressed={travelers === n} onClick={() => setTravelers(n)}
               className={`chip ${travelers === n ? 'chip-on' : 'chip-off'}`}><Icon className="mr-1 inline h-3.5 w-3.5" />{n === 4 ? '3-4' : n}</button>
           ))}
+        </div>
+
+        <div className="mt-5 grid gap-3 border-t border-slate-200/70 pt-4 dark:border-white/10 sm:grid-cols-3">
+          <div>
+            <label className="label" htmlFor="f-cont">{t.filterContinent}</label>
+            <select id="f-cont" value={fCont} onChange={(e) => setFCont(e.target.value)} className="field">
+              <option value="all">{t.filterAll}</option>
+              {Object.entries(CONTINENTS).map(([k, v]) => <option key={k} value={k}>{v[lang]}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className="label" htmlFor="f-visa">{t.filterVisa}</label>
+            <select id="f-visa" value={fVisa} onChange={(e) => setFVisa(e.target.value)} className="field">
+              <option value="all">{t.filterAll}</option>
+              <option value="easy">{t.filterVisaEasy}</option>
+              <option value="free">{t.filterVisaFree}</option>
+            </select>
+          </div>
+          <div>
+            <label className="label" htmlFor="f-flight">{t.filterFlight}</label>
+            <select id="f-flight" value={fFlight} onChange={(e) => setFFlight(e.target.value)} className="field">
+              <option value="all">{t.filterAll}</option>
+              <option value="3">{t.filterFlightUnder(3)}</option>
+              <option value="5">{t.filterFlightUnder(5)}</option>
+              <option value="9">{t.filterFlightUnder(9)}</option>
+            </select>
+          </div>
         </div>
       </section>
 

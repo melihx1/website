@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Info, MapPin, Moon, PlaneTakeoff, RefreshCw, Sun, WifiOff, User, Users, UsersRound, Wallet } from 'lucide-react';
+import { Info, MapPin, Moon, PlaneTakeoff, RefreshCw, Sun, Umbrella, WifiOff, User, Users, UsersRound, Wallet } from 'lucide-react';
 import { COUNTRIES, ORIGINS, findCountry } from './data/countries.js';
 import { BUDGET_PRESETS, CURRENCIES } from './data/rates.js';
 import { useRates } from './lib/useRates.js';
@@ -76,6 +76,7 @@ export default function App() {
   const [tab, setTab] = useState('calc');
   const [mode, setMode] = useState(() => route.mode ?? 'trip');
   const [lowSeason, setLowSeason] = useState(false);
+  const [bufferPct, setBufferPct] = useState(() => store.get('tr-buffer', 0));
   const [infoPage, setInfoPage] = useState(() => {
     try {
       const p = (typeof window !== 'undefined' && window.__PAGE__) || new URLSearchParams(location.search).get('page');
@@ -119,6 +120,7 @@ export default function App() {
   useEffect(() => store.set('tr-dest', dest), [dest]);
   useEffect(() => store.set('tr-budget', budgetUSD), [budgetUSD]);
   useEffect(() => store.set('tr-travelers', travelers), [travelers]);
+  useEffect(() => store.set('tr-buffer', bufferPct), [bufferPct]);
 
   // Sync info-page state with browser back/forward (paths like /about/).
   useEffect(() => {
@@ -191,12 +193,12 @@ export default function App() {
     return { flight: f, lodging: f };
   }, [lowSeason, country]);
 
-  const calcInputs = { budget: budgetUSD, originId: origin, country, travelers, overrides, mode, adjust: seasonAdjust };
+  const calcInputs = { budget: budgetUSD, originId: origin, country, travelers, overrides, mode, adjust: seasonAdjust, bufferPct };
   const result = useMemo(
     () => calculate(calcInputs),
     // ratesInfo affects the exit fee (TRY-denominated) when live rates arrive.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [budgetUSD, origin, country, travelers, overrides, mode, seasonAdjust, ratesInfo],
+    [budgetUSD, origin, country, travelers, overrides, mode, seasonAdjust, bufferPct, ratesInfo],
   );
 
   const travelerMode = travelers === 1 ? 'solo' : travelers === 2 ? 'couple' : 'group';
@@ -348,6 +350,21 @@ export default function App() {
             <FixedCosts perPerson={result.perPerson} overrides={overrides} setOverride={setOverride}
               showExitFee={origin === 'TR'} domestic={domestic} travelers={result.travelers}
               totalUSD={result.fixed.total} cur={cur} lang={lang} t={t} />
+
+            <div>
+              <span className="label"><Umbrella className="mr-1 inline h-3.5 w-3.5" />{t.bufferLabel}</span>
+              <div className="flex flex-wrap gap-1.5">
+                {[0, 5, 10, 15, 20].map((p) => (
+                  <button key={p} type="button" aria-pressed={bufferPct === p} onClick={() => setBufferPct(p)}
+                    className={`chip ${bufferPct === p ? 'chip-on' : 'chip-off'}`}>{p}%</button>
+                ))}
+              </div>
+              <p className="mt-1.5 text-xs text-slate-400">
+                {bufferPct > 0 && result.reserve > 0
+                  ? t.bufferReserve(money(result.reserve, cur, lang, { decimals: 0 }))
+                  : t.bufferHint}
+              </p>
+            </div>
 
             <div className="flex items-start gap-2 rounded-xl bg-ocean-50 p-3 text-xs text-ocean-800 dark:bg-white/5 dark:text-sky-200">
               <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0" />
