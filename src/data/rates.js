@@ -1,15 +1,29 @@
-// Built-in reference exchange rates (1 USD = x). Replace with a live feed by
-// setting LIVE_RATES_ENDPOINT (any API returning { rates: { EUR, GBP, TRY } }
-// relative to USD, e.g. https://open.er-api.com/v6/latest/USD).
-export const RATES_UPDATED = '2026-12-08';
-export const LIVE_RATES_ENDPOINT = null;
+// Exchange rates (1 USD = x) are fetched live from Frankfurter (ECB reference
+// rates) on page load. FALLBACK_RATES is used only when the API is unreachable
+// and no previously fetched rates are cached in the browser.
+export const RATES_API = 'https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP,TRY';
+export const RATES_TIMEOUT_MS = 6000;
 
-export const CURRENCIES = {
-  USD: { code: 'USD', symbol: '$', rate: 1, locale: 'en-US' },
-  EUR: { code: 'EUR', symbol: '€', rate: 0.86, locale: 'de-DE' },
-  GBP: { code: 'GBP', symbol: '£', rate: 0.75, locale: 'en-GB' },
-  TRY: { code: 'TRY', symbol: '₺', rate: 50.0, locale: 'tr-TR' },
+export const FALLBACK_RATES = {
+  date: '2026-12-08',
+  rates: { EUR: 0.86, GBP: 0.75, TRY: 50.0 },
 };
+
+// `rate` is filled at runtime by applyRates(); starts at the fallback values.
+export const CURRENCIES = {
+  USD: { code: 'USD', symbol: '$', rate: 1 },
+  EUR: { code: 'EUR', symbol: '€', rate: FALLBACK_RATES.rates.EUR },
+  GBP: { code: 'GBP', symbol: '£', rate: FALLBACK_RATES.rates.GBP },
+  TRY: { code: 'TRY', symbol: '₺', rate: FALLBACK_RATES.rates.TRY },
+};
+
+/** Applies a { EUR, GBP, TRY } map; ignores missing/invalid values. */
+export function applyRates(rates) {
+  for (const code of ['EUR', 'GBP', 'TRY']) {
+    const v = Number(rates?.[code]);
+    if (Number.isFinite(v) && v > 0) CURRENCIES[code].rate = v;
+  }
+}
 
 // Turkish departure tax (yurt dışı çıkış harcı), in TRY. 1,250 TL as of 1 Jan 2026.
 export const TR_EXIT_FEE_TRY = 1250;

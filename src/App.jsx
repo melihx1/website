@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Info, MapPin, Moon, PlaneTakeoff, RefreshCw, Sun, User, Users, UsersRound, Wallet } from 'lucide-react';
+import { Info, MapPin, Moon, PlaneTakeoff, RefreshCw, Sun, WifiOff, User, Users, UsersRound, Wallet } from 'lucide-react';
 import { COUNTRIES, ORIGINS, findCountry } from './data/countries.js';
-import { BUDGET_PRESETS, CURRENCIES, LIVE_RATES_ENDPOINT, RATES_UPDATED } from './data/rates.js';
+import { BUDGET_PRESETS, CURRENCIES } from './data/rates.js';
+import { useRates } from './lib/useRates.js';
 import { calculate, fromUSD, isDomestic, toUSD } from './lib/calc.js';
 import { money, num } from './lib/format.js';
 import { STRINGS } from './i18n.js';
@@ -33,7 +34,7 @@ export default function App() {
   const [overrides, setOverrides] = useState({});
   const [tier, setTier] = useState('mid');
   const [proOpen, setProOpen] = useState(false);
-  const [ratesInfo, setRatesInfo] = useState({ date: RATES_UPDATED, live: false });
+  const ratesInfo = useRates();
 
   const t = STRINGS[lang];
   const country = findCountry(dest) ?? COUNTRIES[0];
@@ -55,28 +56,18 @@ export default function App() {
     setOverrides((o) => Object.fromEntries(Object.entries(o).filter(([k]) => !ROUTE_FIELDS.includes(k))));
   }, [origin, dest]);
 
-  // Optional live FX: set LIVE_RATES_ENDPOINT in src/data/rates.js.
-  useEffect(() => {
-    if (!LIVE_RATES_ENDPOINT) return;
-    fetch(LIVE_RATES_ENDPOINT)
-      .then((r) => r.json())
-      .then((data) => {
-        for (const code of ['EUR', 'GBP', 'TRY']) {
-          const v = Number(data?.rates?.[code]);
-          if (v > 0) CURRENCIES[code].rate = v;
-        }
-        setRatesInfo({ date: new Date().toISOString().slice(0, 10), live: true });
-      })
-      .catch(() => { /* keep built-in rates */ });
-  }, []);
-
   // Budget text shown in the input, in the active currency. USD is the source of truth.
   const [budgetText, setBudgetText] = useState(() => String(Math.round(fromUSD(budgetUSD, cur))));
   useEffect(() => {
     setBudgetText(budgetUSD > 0 ? String(Math.round(fromUSD(budgetUSD, cur))) : '');
-    // Only re-sync when the currency (or live rate) changes, not while typing.
+    // Only re-sync when the currency changes, not while typing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cur, ratesInfo]);
+  }, [cur]);
+  // When fresh rates arrive, keep the number the user sees and re-derive USD from it.
+  useEffect(() => {
+    if (budgetText !== '') setBudgetUSD(toUSD(Number(budgetText), cur));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ratesInfo.rates]);
 
   const onBudgetInput = (raw) => {
     const digits = raw.replace(/\D/g, '').slice(0, 10);
@@ -234,14 +225,22 @@ export default function App() {
             <div className="flex items-start gap-2 rounded-xl bg-ocean-50 p-3 text-xs text-ocean-800 dark:bg-white/5 dark:text-sky-200">
               <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <div>
-                <span className="mr-1.5 inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  {ratesInfo.live ? t.liveRates : t.ratesUpdated}: {new Date(ratesInfo.date).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                <span className={`mr-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold ${
+                  ratesInfo.status === 'live' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                    : ratesInfo.status === 'loading' ? 'bg-slate-500/15 text-slate-600 dark:text-slate-300'
+                    : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}`}>
+                  {ratesInfo.status === 'live' || ratesInfo.status === 'loading'
+                    ? <span className={`h-1.5 w-1.5 rounded-full ${ratesInfo.status === 'live' ? 'bg-emerald-500' : 'animate-pulse bg-slate-400'}`} />
+                    : <WifiOff className="h-3 w-3" />}
+                  {t.rateStatus[ratesInfo.status]}
                 </span>
-                <p className="mt-1.5 leading-relaxed">
+                <p className="mt-1.5 font-semibold">
+                  {t.ratesUpdated}: {new Date(`${ratesInfo.date}T12:00:00`).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                </p>
+                <p className="mt-1 leading-relaxed">
                   1 USD = {Object.values(CURRENCIES).filter((c) => c.code !== 'USD').map((c) => `${c.symbol}${num(c.rate, lang)}`).join(' · ')}
                 </p>
-                <p className="mt-1 leading-relaxed text-ocean-700/80 dark:text-sky-200/70">{t.ratesNote}</p>
+                <p className="mt-1 leading-relaxed text-ocean-700/80 dark:text-sky-200/70">{ratesInfo.status === 'live' ? t.ratesNote : t.ratesOffline}</p>
               </div>
             </div>
           </section>
@@ -262,7 +261,7 @@ export default function App() {
 
             <TierCards result={result} selected={tier} onSelect={setTier} country={country} cur={cur} lang={lang} t={t} />
             <DetailPanel result={result} tier={tier} cur={cur} lang={lang} t={t} />
-            <AffiliateButtons originId={origin} country={country} travelers={result.travelers} t={t} />
+            <AffiliateButtons t={t} />
             <AdSlot t={t} />
           </div>
         </div>

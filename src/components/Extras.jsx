@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import {
-  BellRing, Bus, CarTaxiFront, Check, ChevronDown, Coffee, Columns3, Crown, Droplets, ExternalLink, FileDown,
+  BellRing, Bus, CarTaxiFront, Check, ChevronDown, Coffee, Columns3, Crown, Droplets, FileDown,
   Hotel, Lightbulb, Lock, Pizza, Plane, Sandwich, Sparkles, UtensilsCrossed, X,
 } from 'lucide-react';
-import { AFFILIATE, ADSENSE_CLIENT } from '../config.js';
-import { findOrigin } from '../data/countries.js';
+import { ADSENSE_CLIENT } from '../config.js';
 import { money } from '../lib/format.js';
 
 const PRICE_ICONS = {
@@ -42,30 +41,26 @@ export function PriceTags({ country, cur, lang, t }) {
   );
 }
 
-export function AffiliateButtons({ originId, country, travelers, t }) {
-  const o = findOrigin(originId)?.iata;
-  const d = country.iata.toLowerCase();
-  const sky =
-    o && o !== country.iata
-      ? `https://www.skyscanner.net/transport/flights/${o.toLowerCase()}/${d}/?adultsv2=${travelers}&associateid=${AFFILIATE.skyscannerAssociateId}`
-      : `https://www.skyscanner.net/transport/flights-to/${d}/?adultsv2=${travelers}&associateid=${AFFILIATE.skyscannerAssociateId}`;
-  const booking = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(country.city)}&group_adults=${travelers}&no_rooms=${Math.ceil(travelers / 2)}&aid=${AFFILIATE.bookingAid}`;
-
+// Partner (Skyscanner / Booking.com) links are disabled until affiliate accounts are ready.
+// To enable: build the deep links with AFFILIATE ids from src/config.js and render <a> tags.
+export function AffiliateButtons({ t }) {
+  const items = [
+    { icon: Plane, label: t.findFlights, cls: 'from-sky-500 to-ocean-600' },
+    { icon: Hotel, label: t.findHotels, cls: 'from-emerald-500 to-teal-600' },
+  ];
   return (
     <div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <a href={sky} target="_blank" rel="sponsored noopener noreferrer"
-          className="group flex items-center gap-3 rounded-2xl bg-gradient-to-r from-sky-500 to-ocean-600 p-4 font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:brightness-110">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15"><Plane className="h-5 w-5" /></span>
-          <span className="flex-1 text-sm sm:text-base">{t.findFlights}</span>
-          <ExternalLink className="h-4 w-4 opacity-70 transition group-hover:translate-x-0.5" />
-        </a>
-        <a href={booking} target="_blank" rel="sponsored noopener noreferrer"
-          className="group flex items-center gap-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 p-4 font-semibold text-white shadow-lg shadow-emerald-500/20 transition hover:brightness-110">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15"><Hotel className="h-5 w-5" /></span>
-          <span className="flex-1 text-sm sm:text-base">{t.findHotels}</span>
-          <ExternalLink className="h-4 w-4 opacity-70 transition group-hover:translate-x-0.5" />
-        </a>
+        {items.map(({ icon: Icon, label, cls }) => (
+          <div key={label} aria-disabled="true"
+            className={`relative flex cursor-not-allowed items-center gap-3 rounded-2xl bg-gradient-to-r ${cls} p-4 font-semibold text-white opacity-60 grayscale-[35%]`}>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/15"><Icon className="h-5 w-5" /></span>
+            <span className="flex-1 text-sm sm:text-base">{label}</span>
+            <span className="shrink-0 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-slate-800">
+              {t.comingSoon}
+            </span>
+          </div>
+        ))}
       </div>
       <p className="mt-2 text-center text-[11px] text-slate-400">{t.partnerNote}</p>
     </div>
