@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertTriangle, ArrowRight, BadgeCheck, CalendarDays, CalendarRange, Check, ChevronDown, Compass,
+  AlertTriangle, ArrowRight, BadgeCheck, BookOpen, CalendarDays, CalendarRange, Check, ChevronDown, Compass,
   Copy, CreditCard, Download, Hand, Home, Image as ImageIcon, PlaneLanding, Scale, Search, Share2, Sparkles,
   Route, Sun, TrendingUp, User, Users, UsersRound, Wallet, X,
 } from 'lucide-react';
@@ -18,24 +18,25 @@ const TIER_META = {
 };
 
 /* 1 — Main tabs: calculate vs discover */
-export function Tabs({ tab, setTab, t }) {
+export function Tabs({ active, onNav, t }) {
   const items = [
     { id: 'calc', icon: Wallet, label: t.tabCalc },
     { id: 'discover', icon: Compass, label: t.tabDiscover },
     { id: 'compare', icon: Scale, label: t.tabCompare },
     { id: 'route', icon: Route, label: t.tabRoute },
+    { id: 'blog', icon: BookOpen, label: t.blogTitle },
   ];
   return (
-    <div className="flex gap-1 rounded-2xl bg-white/10 p-1 backdrop-blur" role="tablist">
+    <nav className="flex flex-wrap gap-1 rounded-2xl bg-white/10 p-1 backdrop-blur" aria-label={t.menu}>
       {items.map(({ id, icon: Icon, label }) => (
-        <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
-          className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold transition ${
-            tab === id ? 'bg-white text-ocean-900 shadow dark:bg-ocean-800 dark:text-white' : 'text-white/80 hover:text-white'
+        <button key={id} aria-current={active === id ? 'page' : undefined} onClick={() => onNav(id)}
+          className={`flex flex-1 basis-32 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-bold transition ${
+            active === id ? 'bg-white text-ocean-900 shadow dark:bg-ocean-800 dark:text-white' : 'text-white/80 hover:text-white'
           }`}>
           <Icon className="h-4 w-4" />{label}
         </button>
       ))}
-    </div>
+    </nav>
   );
 }
 

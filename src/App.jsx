@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Info, MapPin, Moon, PlaneTakeoff, RefreshCw, Sun, Umbrella, WifiOff, User, Users, UsersRound, Wallet } from 'lucide-react';
+import { BookOpen, Info, MapPin, Moon, PlaneTakeoff, RefreshCw, Sun, Umbrella, WifiOff, User, Users, UsersRound, Wallet, Wrench } from 'lucide-react';
 import { COUNTRIES, ORIGINS, findCountry } from './data/countries.js';
 import { BUDGET_PRESETS, CURRENCIES } from './data/rates.js';
 import { useRates } from './lib/useRates.js';
@@ -25,6 +25,7 @@ import { WorldMap } from './components/WorldMap.jsx';
 import { RoutePlanner } from './components/RoutePlanner.jsx';
 import { BlogView } from './components/BlogView.jsx';
 import { GUIDE_SLUGS, findGuide } from './lib/guides.js';
+import { Section } from './components/Section.jsx';
 import { slugify } from './lib/site.js';
 import { PAGES, PAGE_KEYS } from './lib/pages.js';
 
@@ -111,6 +112,7 @@ export default function App() {
   });
   const ratesInfo = useRates();
   const topRef = useRef(null);
+  const calcRef = useRef(null);
 
   const t = STRINGS[lang];
   const country = findCountry(dest) ?? COUNTRIES[0];
@@ -167,6 +169,13 @@ export default function App() {
     try { history.pushState(null, '', slug === 'index' ? '/blog/' : `/blog/${slug}/`); } catch { /* ignore */ }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+  // Top-menu navigation: switch the main tab, or open the guides route.
+  const nav = useCallback((id) => {
+    if (id === 'blog') { openBlog('index'); return; }
+    setInfoPage(null); setVisaDest(null); setBlog(null); setTab(id);
+    try { history.pushState(null, '', '/'); } catch { /* ignore */ }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [openBlog]);
 
   // Persist preferences.
   useEffect(() => { store.set('tr-lang', lang); document.documentElement.lang = lang; }, [lang]);
@@ -309,13 +318,21 @@ export default function App() {
       </header>
 
       {/* Hero */}
-      <div ref={topRef} className="bg-hero pb-28 pt-10 text-white sm:pt-14">
+      <div ref={topRef} className="bg-hero pb-28 pt-9 text-white sm:pt-12">
         <div className="mx-auto max-w-6xl px-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sunset-300">{t.tagline}</p>
           <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{t.heroTitle}</h1>
           <p className="mt-3 max-w-2xl text-sm text-sky-100/80 sm:text-base">{t.heroSub}</p>
-          <div className="mt-5 max-w-md">
-            <Tabs tab={tab} setTab={setTab} t={t} />
+          {!infoPage && !visaDest && !blog && tab === 'calc' && (
+            <button type="button"
+              onClick={() => { setTab('calc'); requestAnimationFrame(() => calcRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }}
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-sunset-500 px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-sunset-600">
+              <Wallet className="h-4 w-4" /> {t.heroCta}
+            </button>
+          )}
+          {/* Top menu */}
+          <div className="mt-6">
+            <Tabs active={blog ? 'blog' : (infoPage || visaDest) ? null : tab} onNav={nav} t={t} />
           </div>
         </div>
       </div>
@@ -342,7 +359,7 @@ export default function App() {
         <div className="space-y-8">
         <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
           {/* Input panel */}
-          <section className="card h-fit space-y-5 p-5 lg:sticky lg:top-20">
+          <section ref={calcRef} className="card h-fit scroll-mt-24 space-y-5 p-5 lg:sticky lg:top-20">
             <ModeToggle mode={mode} setMode={setMode} t={t} />
             <SeasonToggle country={country} on={lowSeason} setOn={setLowSeason} lang={lang} t={t} />
             <div>
@@ -492,23 +509,30 @@ export default function App() {
             <GoalMeter result={result} tier={tier} cur={cur} lang={lang} t={t} />
             <DetailPanel result={result} tier={tier} cur={cur} lang={lang} t={t} />
             <BestSeason country={country} lang={lang} t={t} />
-            {mode === 'trip' && <SavingsSimulator baseResult={result} inputs={calcInputs} tier={tier} cur={cur} lang={lang} t={t} />}
-            <SurpriseMe originId={origin} budgetUSD={budgetUSD} travelers={travelers} mode={mode} tier={tier} overrides={overrides} lang={lang} t={t} onPick={loadScenario} />
             <ShareButton result={result} tier={tier} origin={origin} country={country} cur={cur} lang={lang} t={t} />
-            <SavedTrips current={{ origin, dest, budgetUSD, tier, mode }} lang={lang} t={t}
-              onLoad={(x) => loadScenario({ originId: x.origin, dest: x.dest, budgetUSD: x.budgetUSD, tier: x.tier, mode: x.mode })} />
             <AffiliateButtons t={t} />
-            <AdSlot t={t} />
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          <TripChecklist origin={origin} country={country} lang={lang} t={t} />
-          <CurrencyConverter cur={cur} lang={lang} t={t} />
-        </div>
-        <PriceTags country={country} cur={cur} lang={lang} t={t} />
-        <LocalGuide country={country} lang={lang} t={t} />
-        <CountryGuide origin={origin} country={country} cur={cur} lang={lang} t={t} />
+        {/* Secondary tools — collapsed by default so the result stays the focus */}
+        <Section title={t.sectionTools} hint={t.sectionToolsHint} icon={Wrench}>
+          {mode === 'trip' && <SavingsSimulator baseResult={result} inputs={calcInputs} tier={tier} cur={cur} lang={lang} t={t} />}
+          <div className="grid gap-6 lg:grid-cols-2">
+            <SurpriseMe originId={origin} budgetUSD={budgetUSD} travelers={travelers} mode={mode} tier={tier} overrides={overrides} lang={lang} t={t} onPick={loadScenario} />
+            <SavedTrips current={{ origin, dest, budgetUSD, tier, mode }} lang={lang} t={t}
+              onLoad={(x) => loadScenario({ originId: x.origin, dest: x.dest, budgetUSD: x.budgetUSD, tier: x.tier, mode: x.mode })} />
+            <TripChecklist origin={origin} country={country} lang={lang} t={t} />
+            <CurrencyConverter cur={cur} lang={lang} t={t} />
+          </div>
+        </Section>
+
+        {/* Destination guide — collapsed by default */}
+        <Section title={t.sectionGuide(country.name[lang])} hint={t.sectionGuideHint} icon={BookOpen}>
+          <PriceTags country={country} cur={cur} lang={lang} t={t} />
+          <LocalGuide country={country} lang={lang} t={t} />
+          <CountryGuide origin={origin} country={country} cur={cur} lang={lang} t={t} />
+        </Section>
+
         <ProFeatures onUpgrade={() => setProOpen(true)} t={t} />
         <AdSlot t={t} />
         <Faq t={t} />
