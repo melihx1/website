@@ -35,9 +35,9 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          # Upload to the domain's document root (one level above the FTP
-          # account's Dekbeyi landing folder). Override with the FTP_DIR repo
-          # variable if the server rejects this absolute path.
-          server-dir: ${{ vars.FTP_DIR || '/home/melihcan/public_html/tatilhesap.com/' }}
+          # The FTP account now lands directly in the domain's document root,
+          # so './' uploads straight there. Override with the FTP_DIR repo
+          # variable if the landing folder changes.
+          server-dir: ${{ vars.FTP_DIR || './' }}
           # Keeps the upload fast: only changed files are sent after the first run.
           dangerous-clean-slate: false
