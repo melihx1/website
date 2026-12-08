@@ -35,6 +35,9 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          server-dir: ${{ vars.FTP_DIR || './public_html/' }}
+          # The FTP account logs straight into .../tatilhesap.com/Dekbeyi, so
+          # './' uploads right there. Override with the FTP_DIR repo variable if
+          # the account's landing folder changes.
+          server-dir: ${{ vars.FTP_DIR || './' }}
           # Keeps the upload fast: only changed files are sent after the first run.
           dangerous-clean-slate: false
