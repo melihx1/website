@@ -19,6 +19,7 @@ import {
   BestSeason, CompareView, CurrencyConverter, GoalMeter, SavedTrips, SeasonToggle, SurpriseMe, TripChecklist,
 } from './components/Features2.jsx';
 import { ScrollChrome } from './components/Chrome.jsx';
+import { VisitCounter } from './components/VisitCounter.jsx';
 import { PageView } from './components/Pages.jsx';
 import { VisaDetail } from './components/VisaDetail.jsx';
 import { WorldMap } from './components/WorldMap.jsx';
@@ -559,6 +560,7 @@ export default function App() {
           ))}
         </nav>
         <p className="mx-auto mt-3 max-w-xl px-4">{t.footer}</p>
+        <VisitCounter lang={lang} t={t} />
       </footer>
 
       <UpgradeModal open={proOpen} onClose={() => setProOpen(false)} t={t} />
