@@ -7,6 +7,7 @@
 import { ORIGINS } from '../data/countries.js';
 import { calculate, visaStatus, defaultFixed } from './calc.js';
 import { PAGES } from './pages.js';
+import { visaFacts, VISA_LABEL } from './visa.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -79,6 +80,39 @@ export function countryLandingHtml(country) {
     ${c.guide ? `<p><b>Bahşiş:</b> ${esc(c.guide.tipping.tr)} <b>Ödeme:</b> ${esc(c.guide.payment.tr)} <b>Havalimanı:</b> ${esc(c.guide.airport.tr)}</p>` : ''}
     <p>${esc(c.tip.tr)}</p>
   </div>
+</div>`;
+}
+
+/** Static visa-detail content for one destination (route /visa/<slug>/), bilingual. */
+export function staticVisaHtml(country) {
+  const c = country;
+  const f = visaFacts(c);
+  const nameEn = esc(c.name.en), nameTr = esc(c.name.tr);
+  const feeEn = (n) => (n > 0 ? usd(n) : 'free');
+  const feeTr = (n) => (n > 0 ? usd(n) : 'ücretsiz');
+  return `<div class="seo-landing">
+  <h1>${nameEn} Visa Requirements (2026)</h1>
+  <p>Do you need a visa for <b>${nameEn}</b>? Here are the entry rules, fees and the stay you are allowed, for Turkish and other passports. Rules change often — always confirm with the official embassy or e-visa site before booking.</p>
+  <ul>
+    <li><b>For Turkish passport holders:</b> ${esc(VISA_LABEL[f.vsTR].en)}. ${esc(f.noteTR?.en ?? '')}</li>
+    <li><b>For most other passports:</b> ${esc(VISA_LABEL[f.vsGlobal].en)}. ${esc(f.noteGlobal?.en ?? '')}</li>
+    <li><b>Visa fee (per person):</b> from Türkiye ${feeEn(f.feeTR)}, other passports ${feeEn(f.feeGlobal)}.</li>
+    <li><b>Allowed stay:</b> usually up to ${f.maxStay} days per visit.</li>
+    <li><b>Travel insurance:</b> ${f.insurance > 0 ? `typically about ${usd(f.insurance)}, often required for entry` : 'no mandatory insurance'}.</li>
+  </ul>
+  <hr>
+  <h2 lang="tr">${nameTr} Vize Bilgileri (2026)</h2>
+  <div lang="tr">
+    <p><b>${nameTr}</b> için vize gerekiyor mu? Giriş kuralları, ücretler ve izinli kalış süresi aşağıda — Türk ve diğer pasaportlar için. Kurallar sık değişir; rezervasyondan önce resmi büyükelçilik veya e-vize sitesinden teyit et.</p>
+    <ul>
+      <li><b>Türk pasaportu:</b> ${esc(VISA_LABEL[f.vsTR].tr)}. ${esc(f.noteTR?.tr ?? '')}</li>
+      <li><b>Çoğu diğer pasaport:</b> ${esc(VISA_LABEL[f.vsGlobal].tr)}. ${esc(f.noteGlobal?.tr ?? '')}</li>
+      <li><b>Vize ücreti (kişi başı):</b> Türkiye’den ${feeTr(f.feeTR)}, diğer pasaportlar ${feeTr(f.feeGlobal)}.</li>
+      <li><b>İzinli kalış:</b> genelde her girişte ${f.maxStay} güne kadar.</li>
+      <li><b>Seyahat sigortası:</b> ${f.insurance > 0 ? `genelde ~${usd(f.insurance)}, girişte sıkça zorunlu` : 'zorunlu sigorta yok'}.</li>
+    </ul>
+  </div>
+  <p><a href="../../go/${c.name.en.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}/">${nameEn} tatil bütçesi →</a></p>
 </div>`;
 }
 

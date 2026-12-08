@@ -311,3 +311,46 @@ export function CompareView({ originId, budgetUSD, travelers, mode, tier, overri
     </section>
   );
 }
+
+/* H — Best time to visit: a 12-month climate strip (great / okay / poor) */
+export function BestSeason({ country, lang, t }) {
+  const clim = country.climate ?? [];
+  if (!clim.length) return null;
+  const months = useMemo(() => {
+    const fmt = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { month: 'short' });
+    return Array.from({ length: 12 }, (_, i) => fmt.format(new Date(2026, i, 1)).replace('.', ''));
+  }, [lang]);
+  const now = new Date().getMonth();
+  const RATING = {
+    2: 'bg-sunset-500',
+    1: 'bg-amber-300 dark:bg-amber-400/80',
+    0: 'bg-slate-200 dark:bg-white/10',
+  };
+  return (
+    <section className="card p-5 sm:p-6">
+      <div className="flex items-center gap-2">
+        <CalendarRange className="h-5 w-5 text-sunset-500" />
+        <h3 className="font-bold">{t.seasonWhenTitle}</h3>
+      </div>
+      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.seasonWhenSub(country.name[lang])}</p>
+      <div className="mt-4 grid grid-cols-12 gap-1">
+        {clim.map((r, i) => (
+          <div key={i} className="flex flex-col items-center gap-1">
+            <div title={months[i]} className={`h-10 w-full rounded-md ${RATING[r] ?? RATING[0]} ${i === now ? 'ring-2 ring-sunset-600 ring-offset-1 dark:ring-offset-ocean-900' : ''}`} />
+            <span className={`text-[9px] font-semibold ${i === now ? 'text-sunset-600 dark:text-sunset-400' : 'text-slate-400'}`}>{months[i]}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+        <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-sunset-500" />{t.seasonGreat}</span>
+        <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-amber-300" />{t.seasonOk}</span>
+        <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-slate-200 dark:bg-white/10" />{t.seasonPoor}</span>
+      </div>
+      {country.season?.months && (
+        <p className="mt-3 rounded-xl bg-sunset-50 p-3 text-xs text-sunset-800 dark:bg-sunset-500/10 dark:text-sunset-200">
+          💰 {t.seasonValue(country.season.months[lang], country.season.save)}
+        </p>
+      )}
+    </section>
+  );
+}

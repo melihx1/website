@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { COUNTRIES } from './src/data/countries.js';
 import { SITE_URL, slugify } from './src/lib/site.js';
-import { countryLandingHtml, homeLandingHtml, staticPageHtml } from './src/lib/landing.js';
+import { countryLandingHtml, homeLandingHtml, staticPageHtml, staticVisaHtml } from './src/lib/landing.js';
 import { PAGES } from './src/lib/pages.js';
 
 const YEAR = new Date().getFullYear();
@@ -91,6 +91,30 @@ function seoPages() {
         mkdirSync(dirname(dest), { recursive: true });
         writeFileSync(dest, html);
         entries.push({ loc: url, priority: '0.8' });
+      }
+
+      // Visa detail pages: /visa/<slug>/ (two levels deep, like /go/<slug>/).
+      for (const c of COUNTRIES) {
+        const slug = slugify(c.name.en);
+        const url = `${SITE_URL}/visa/${slug}/`;
+        const title = `${c.name.en} Visa Requirements 2026 — Fees, Stay & Rules | TatilHesap`;
+        const desc = `Do you need a visa for ${c.name.en}? Entry rules, fees and allowed stay for Turkish and other passports, updated for 2026.`;
+        const html = indexHtml
+          .replace(/(src|href)="\.\/assets\//g, '$1="../../assets/')
+          .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${esc(url)}$2`)
+          .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${esc(url)}$2`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace('</head>', `  <script>window.__VISA__=${JSON.stringify(c.id)};</script>\n  </head>`)
+          .replace('<div id="root"></div>', `<div id="root">${staticVisaHtml(c)}</div>`);
+        const dest = resolve(root, 'visa', slug, 'index.html');
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, html);
+        entries.push({ loc: url, priority: '0.6' });
       }
 
       // Info pages: About / Contact / Privacy (their own indexable URLs).

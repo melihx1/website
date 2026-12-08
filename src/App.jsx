@@ -16,10 +16,12 @@ import {
   SavingsSimulator, SeoFaq, ShareButton, StatusBadges, Tabs,
 } from './components/Features.jsx';
 import {
-  CompareView, CurrencyConverter, GoalMeter, SavedTrips, SeasonToggle, SurpriseMe, TripChecklist,
+  BestSeason, CompareView, CurrencyConverter, GoalMeter, SavedTrips, SeasonToggle, SurpriseMe, TripChecklist,
 } from './components/Features2.jsx';
 import { ScrollChrome } from './components/Chrome.jsx';
 import { PageView } from './components/Pages.jsx';
+import { VisaDetail } from './components/VisaDetail.jsx';
+import { slugify } from './lib/site.js';
 import { PAGES, PAGE_KEYS } from './lib/pages.js';
 
 const store = {
@@ -83,6 +85,15 @@ export default function App() {
       return PAGE_KEYS.includes(p) ? p : null;
     } catch { return null; }
   });
+  const [visaDest, setVisaDest] = useState(() => {
+    try {
+      const v = (typeof window !== 'undefined' && window.__VISA__) || new URLSearchParams(location.search).get('visa');
+      if (v && COUNTRIES.some((c) => c.id === v)) return v;
+      const m = location.pathname.match(/^\/visa\/([^/]+)\/?$/);
+      const seg = m && m[1];
+      return seg ? (COUNTRIES.find((c) => slugify(c.name.en) === seg)?.id ?? null) : null;
+    } catch { return null; }
+  });
   const ratesInfo = useRates();
   const topRef = useRef(null);
 
@@ -90,11 +101,14 @@ export default function App() {
   const country = findCountry(dest) ?? COUNTRIES[0];
 
   // Dynamic SEO head (title/description/OG/Twitter/JSON-LD), per country & language.
+  const visaCountry = visaDest ? (findCountry(visaDest) ?? COUNTRIES[0]) : null;
   useDynamicHead({
     lang,
-    title: infoPage ? `${PAGES[infoPage].title[lang]} | TatilHesap`
+    title: visaCountry ? `${t.visaPageTitle(visaCountry.name[lang])} | TatilHesap`
+      : infoPage ? `${PAGES[infoPage].title[lang]} | TatilHesap`
       : tab === 'discover' ? t.metaTitleHome : t.metaTitle(country.name[lang]),
-    description: infoPage ? PAGES[infoPage].desc[lang]
+    description: visaCountry ? t.visaPageSub(visaCountry.name[lang])
+      : infoPage ? PAGES[infoPage].desc[lang]
       : tab === 'discover' ? t.metaDescHome : t.metaDesc(country.name[lang]),
   });
 
@@ -113,6 +127,21 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cur]);
 
+  // Open / leave the per-country visa detail page (route: /visa/<slug>/).
+  const openVisa = useCallback((id) => {
+    setInfoPage(null);
+    setVisaDest(id);
+    try { history.pushState(null, '', `/visa/${slugify((findCountry(id) ?? COUNTRIES[0]).name.en)}/`); } catch { /* ignore */ }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+  const leaveVisa = useCallback((id) => {
+    setVisaDest(null);
+    if (id) setDest(id);
+    setTab('calc');
+    try { history.pushState(null, '', '/'); } catch { /* ignore */ }
+    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }, []);
+
   // Persist preferences.
   useEffect(() => { store.set('tr-lang', lang); document.documentElement.lang = lang; }, [lang]);
   useEffect(() => store.set('tr-cur', cur), [cur]);
@@ -126,9 +155,15 @@ export default function App() {
   useEffect(() => {
     const onPop = () => {
       try {
+        const vm = location.pathname.match(/^\/visa\/([^/]+)\/?$/);
+        if (vm) {
+          const id = COUNTRIES.find((c) => slugify(c.name.en) === vm[1])?.id ?? null;
+          setVisaDest(id); setInfoPage(null); return;
+        }
+        setVisaDest(null);
         const seg = location.pathname.split('/').filter(Boolean).pop();
         setInfoPage(PAGE_KEYS.includes(seg) ? seg : null);
-      } catch { setInfoPage(null); }
+      } catch { setInfoPage(null); setVisaDest(null); }
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -137,7 +172,7 @@ export default function App() {
   // Keep the address bar as a shareable deep link to the current scenario.
   // Skipped on the info pages so their URLs stay clean (/about/, /privacy/…).
   useEffect(() => {
-    if (infoPage) return;
+    if (infoPage || visaDest) return;
     try {
       const q = new URLSearchParams();
       q.set('from', origin); q.set('to', dest);
@@ -146,7 +181,7 @@ export default function App() {
       q.set('lang', lang); q.set('cur', cur);
       history.replaceState(null, '', `${location.pathname}?${q.toString()}`);
     } catch { /* history unavailable */ }
-  }, [origin, dest, budgetUSD, tier, mode, lang, cur, infoPage]);
+  }, [origin, dest, budgetUSD, tier, mode, lang, cur, infoPage, visaDest]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -211,7 +246,7 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ocean-900/90 text-white backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
           <a href="/" aria-label={t.home}
-            onClick={(e) => { e.preventDefault(); setInfoPage(null); setTab('calc'); try { history.pushState(null, '', '/'); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            onClick={(e) => { e.preventDefault(); setInfoPage(null); setVisaDest(null); setTab('calc'); try { history.pushState(null, '', '/'); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="flex items-center gap-2 font-extrabold tracking-tight">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-500 text-ocean-950">
               <PlaneTakeoff className="h-5 w-5" />
@@ -256,7 +291,8 @@ export default function App() {
 
       <main className="mx-auto -mt-20 max-w-6xl space-y-8 px-4 pb-16">
         {infoPage && <PageView page={infoPage} lang={lang} />}
-        {!infoPage && <>
+        {visaDest && <VisaDetail country={visaCountry} cur={cur} lang={lang} t={t} onCalc={() => leaveVisa(visaDest)} />}
+        {!infoPage && !visaDest && <>
         {tab === 'discover' && (
           <DiscoverPanel cur={cur} lang={lang} t={t} initialOrigin={origin} onPick={loadScenario} />
         )}
@@ -409,10 +445,15 @@ export default function App() {
             </div>
 
             <StatusBadges origin={origin} country={country} lang={lang} t={t} />
+            <button type="button" onClick={() => openVisa(dest)}
+              className="-mt-2 inline-flex items-center gap-1 self-start text-xs font-semibold text-sunset-600 underline-offset-2 hover:underline dark:text-sunset-400">
+              {t.visaDetailsLink(country.name[lang])} →
+            </button>
             <TierCards result={result} selected={tier} onSelect={setTier} country={country} cur={cur} lang={lang} t={t} />
             <PerPersonSplit result={result} tier={tier} cur={cur} lang={lang} t={t} />
             <GoalMeter result={result} tier={tier} cur={cur} lang={lang} t={t} />
             <DetailPanel result={result} tier={tier} cur={cur} lang={lang} t={t} />
+            <BestSeason country={country} lang={lang} t={t} />
             {mode === 'trip' && <SavingsSimulator baseResult={result} inputs={calcInputs} tier={tier} cur={cur} lang={lang} t={t} />}
             <SurpriseMe originId={origin} budgetUSD={budgetUSD} travelers={travelers} mode={mode} tier={tier} overrides={overrides} lang={lang} t={t} onPick={loadScenario} />
             <ShareButton result={result} tier={tier} origin={origin} country={country} cur={cur} lang={lang} t={t} />
