@@ -1,0 +1,96 @@
+// Server-side (build-time) static HTML for the per-country landing pages and the
+// home page. This is injected INSIDE <div id="root"> so search engines get real,
+// data-backed, bilingual text in the initial HTML; React replaces it with the
+// live app on mount (createRoot().render clears the node), so users still get the
+// full interactive calculator with no hydration mismatch.
+
+import { ORIGINS } from '../data/countries.js';
+import { calculate, visaStatus, defaultFixed } from './calc.js';
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const originName = (id) => ORIGINS.find((o) => o.id === id)?.name.en ?? id;
+
+const VISA_EN = { none: 'domestic (no visa)', free: 'visa-free', idCard: 'ID-card entry', voa: 'visa on arrival / e-visa', required: 'visa required' };
+const VISA_TR = { none: 'yurt içi (vize yok)', free: 'vizesiz', idCard: 'kimlikle giriş', voa: 'kapıda vize / e-vize', required: 'vize gerekli' };
+
+function daysFor(country, originId, budget) {
+  const r = calculate({ budget, originId, country, travelers: 1, overrides: {} });
+  return r.tiers.mid.days;
+}
+
+/** Full static landing content for one destination (English + Turkish). */
+export function countryLandingHtml(country) {
+  const c = country;
+  const nameEn = esc(c.name.en), nameTr = esc(c.name.tr), city = esc(c.city);
+  const refOrigin = c.id === 'TR' ? 'DE' : 'TR'; // audience origin for sample scenarios
+  const vsTR = visaStatus('TR', c);
+  const vsGlobal = visaStatus('GLOBAL', c);
+  const fixTR = defaultFixed('TR', c);
+  const d = c.daily;
+  const tierRow = (key, labelEn) => {
+    const t = d[key];
+    const total = t.lodging + t.food + t.transport + t.activities;
+    return `<tr><th scope="row">${labelEn}</th><td>${usd(t.lodging)}</td><td>${usd(t.food)}</td><td>${usd(t.transport)}</td><td>${usd(t.activities)}</td><td><b>${usd(total)}</b></td></tr>`;
+  };
+  const m = c.monthly;
+  const monthlyTotal = m.rent + m.utilities + m.internet + m.groceries;
+  const flightCell = (id) => `${originName(id)}: <b>${usd(c.flight[id])}</b>`;
+  const scen = (b) => `${usd(b)} → ~${daysFor(c, refOrigin, b)}`;
+
+  return `<div class="seo-landing">
+  <h1>${nameEn} Travel Budget 2026 — How Many Days Can Your Budget Last?</h1>
+  <p>Planning a trip to <b>${nameEn}</b> (${city})? This page breaks down the real cost of travelling to ${nameEn} in 2026 — round-trip flights, visa, travel insurance and daily on-the-ground spending — so you can see exactly how many days your budget covers, backpacker, comfort or VIP. Use the calculator above for your own budget, dates and group size.</p>
+
+  <h2>Visa &amp; entry for ${nameEn}</h2>
+  <p>From Türkiye: <b>${VISA_EN[vsTR]}</b>. For most other passports: <b>${VISA_EN[vsGlobal]}</b>. Visa-free / allowed stay is usually around <b>${c.maxStay} days</b>. Best-value season to visit: <b>${esc(c.season.months.en)}</b> (up to ${c.season.save}% cheaper off-peak). Always confirm current visa rules before booking.</p>
+
+  <h2>Fixed costs (per person, round trip)</h2>
+  <p>Estimated round-trip flights — ${flightCell('TR')}, ${flightCell('DE')}, ${flightCell('GB')}, ${flightCell('US')}. Visa from Türkiye: <b>${usd(fixTR.visa)}</b>. Travel insurance: <b>${usd(c.insurance)}</b>.</p>
+
+  <h2>Daily costs in ${nameEn} (per person, USD)</h2>
+  <table><thead><tr><th>Style</th><th>Stay</th><th>Food</th><th>Transport</th><th>Activities</th><th>Total / day</th></tr></thead><tbody>
+    ${tierRow('eco', 'Backpacker')}
+    ${tierRow('mid', 'Comfort')}
+    ${tierRow('lux', 'VIP')}
+  </tbody></table>
+
+  <h2>Living in ${nameEn} for a month (digital nomad)</h2>
+  <p>A furnished one-bed baseline runs about <b>${usd(monthlyTotal)}/month</b>: rent ${usd(m.rent)}, utilities ${usd(m.utilities)}, internet ${usd(m.internet)}, groceries ${usd(m.groceries)}.</p>
+
+  <h2>How many days can you stay? (comfort, from ${originName(refOrigin)})</h2>
+  <p>${scen(1000)} days · ${scen(2000)} days · ${scen(3500)} days. These subtract flights, visa and insurance first, then divide what is left by the daily comfort cost.</p>
+
+  ${c.guide ? `<h2>Local tips</h2><ul>
+    <li><b>Tipping:</b> ${esc(c.guide.tipping.en)}</li>
+    <li><b>Payment:</b> ${esc(c.guide.payment.en)}</li>
+    <li><b>Airport:</b> ${esc(c.guide.airport.en)}</li>
+  </ul>` : ''}
+  <p>${esc(c.tip.en)}</p>
+
+  <hr>
+  <h2 lang="tr">${nameTr} Tatil Bütçesi 2026 — Bütçen Kaç Gün Yeter?</h2>
+  <div lang="tr">
+    <p><b>${nameTr}</b> (${city}) tatili 2026’da ne kadara mal olur? Bu sayfa gidiş-dönüş uçak, vize, seyahat sigortası ve günlük masrafları ayrı ayrı gösterir; bütçenin kaç gün yettiğini ekonomik, konfor ve VIP olarak görürsün. Kendi bütçen, tarihlerin ve kişi sayına göre yukarıdaki hesaplayıcıyı kullan.</p>
+    <p><b>Vize (Türkiye’den):</b> ${VISA_TR[vsTR]}. Vizesiz/izinli kalış genelde ~<b>${c.maxStay} gün</b>. En uygun sezon: <b>${esc(c.season.months.tr)}</b> (sezon dışı %${c.season.save}’e kadar ucuz).</p>
+    <p><b>Sabit masraflar:</b> Türkiye’den gidiş-dönüş uçak ~<b>${usd(c.flight.TR)}</b>, vize <b>${usd(fixTR.visa)}</b>, sigorta <b>${usd(c.insurance)}</b>. Günlük konfor masrafı ~<b>${usd(d.mid.lodging + d.mid.food + d.mid.transport + d.mid.activities)}</b>, ekonomik ~<b>${usd(d.eco.lodging + d.eco.food + d.eco.transport + d.eco.activities)}</b>.</p>
+    <p><b>Aylık yaşam (eşyalı 1+1):</b> ~${usd(monthlyTotal)}/ay.</p>
+    ${c.guide ? `<p><b>Bahşiş:</b> ${esc(c.guide.tipping.tr)} <b>Ödeme:</b> ${esc(c.guide.payment.tr)} <b>Havalimanı:</b> ${esc(c.guide.airport.tr)}</p>` : ''}
+    <p>${esc(c.tip.tr)}</p>
+  </div>
+</div>`;
+}
+
+/** Static home-page content: intro + links to every destination. */
+export function homeLandingHtml(countries) {
+  const links = countries.map((c) => `<li><a href="go/${c.name.en.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}/">${esc(c.name.en)} / ${esc(c.name.tr)}</a></li>`).join('\n    ');
+  return `<div class="seo-landing">
+  <h1>TatilHesap — Travel Budget &amp; Trip Length Calculator (2026)</h1>
+  <p>How far can your budget take you? TatilHesap subtracts round-trip flights, visa, the Türkiye exit fee and travel insurance, then shows how many days you can stay across ${countries.length} destinations — backpacker, comfort or VIP. Live ECB exchange rates, group cost sharing and a one-month living mode are built in.</p>
+  <p lang="tr">Bütçen seni kaç gün götürür? TatilHesap uçak, vize, yurt dışı çıkış harcı ve sigortayı düşüp kalan parayla ${countries.length} ülkede kaç gün kalabileceğini ekonomik, konfor ve VIP olarak gösterir. Canlı döviz kurları, grup paylaşımı ve 1 aylık yaşam modu dahildir.</p>
+  <h2>Destinations / Ülkeler</h2>
+  <ul>
+    ${links}
+  </ul>
+</div>`;
+}

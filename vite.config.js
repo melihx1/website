@@ -5,6 +5,7 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { COUNTRIES } from './src/data/countries.js';
 import { SITE_URL, slugify } from './src/lib/site.js';
+import { countryLandingHtml, homeLandingHtml } from './src/lib/landing.js';
 
 const YEAR = new Date().getFullYear();
 const BANNER = `/*! TatilHesap © ${YEAR} — All Rights Reserved. Tüm hakları saklıdır. Unauthorized copying or reuse is prohibited. */`;
@@ -81,13 +82,19 @@ function seoPages() {
           .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
           .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
           .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
-          .replace('</head>', `  <script>window.__TRIP__={to:${JSON.stringify(c.id)}};</script>\n  </head>`);
+          .replace('</head>', `  <script>window.__TRIP__={to:${JSON.stringify(c.id)}};</script>\n  </head>`)
+          // Inject pre-render SEO content inside #root (React replaces it on mount).
+          .replace('<div id="root"></div>', `<div id="root">${countryLandingHtml(c)}</div>`);
 
         const dest = resolve(root, 'go', slug, 'index.html');
         mkdirSync(dirname(dest), { recursive: true });
         writeFileSync(dest, html);
         entries.push({ loc: url, priority: '0.8' });
       }
+
+      // Home page: inject its own static content (intro + destination links).
+      const homeHtml = indexHtml.replace('<div id="root"></div>', `<div id="root">${homeLandingHtml(COUNTRIES)}</div>`);
+      writeFileSync(resolve(root, 'index.html'), homeHtml);
 
       const urls = entries.map(({ loc, priority }) => {
         const alt = [
