@@ -71,7 +71,7 @@ export function StatusBadges({ origin, country, lang, t }) {
     <div className="flex flex-wrap gap-2">
       <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${VISA_STYLE[vs]}`}>
         <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-        {t.visaLabel}: {t.visa[vs]}
+        {t.visaLabel}: {t.visaStatuses[vs]}
       </span>
       <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-3 py-1 text-xs font-bold text-violet-800 dark:bg-violet-500/15 dark:text-violet-300">
         <Sun className="h-3.5 w-3.5" aria-hidden="true" />
@@ -488,7 +488,7 @@ export function CountryGuide({ origin, country, cur, lang, t }) {
     flight: money(flightUSD, cur, lang, { decimals: 0 }),
     midDaily: money(country.daily.mid.lodging + country.daily.mid.food + country.daily.mid.transport + country.daily.mid.activities, cur, lang),
     ecoDaily: money(country.daily.eco.lodging + country.daily.eco.food + country.daily.eco.transport + country.daily.eco.activities, cur, lang),
-    visaText: t.visa[visaStatus(origin, country)],
+    visaText: t.visaStatuses[visaStatus(origin, country)],
     exitFee: exitUSD ? money(exitUSD, cur, lang, { decimals: 0 }) : null,
     seasonMonths: country.season.months[lang],
     seasonPct: country.season.save,

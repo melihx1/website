@@ -146,7 +146,7 @@ export const STRINGS = {
     groceries: 'Groceries',
     livingNote: 'Monthly costs assume a furnished 1-bed flat, bills, internet, groceries and a transit pass.',
 
-    visa: { none: 'Domestic', free: 'Visa-free', idCard: 'ID card only', voa: 'Visa on arrival', required: 'Visa required' },
+    visaStatuses: { none: 'Domestic', free: 'Visa-free', idCard: 'ID card only', voa: 'Visa on arrival', required: 'Visa required' },
     visaLabel: 'Visa',
     bestSeason: 'Best value season',
     seasonBadge: (pct, months) => `${months} · up to ${pct}% cheaper`,
@@ -339,7 +339,7 @@ export const STRINGS = {
     groceries: 'Market',
     livingNote: 'Aylık masraflar; eşyalı 1+1 daire, faturalar, internet, market ve ulaşım kartını kapsar.',
 
-    visa: { none: 'Yurt içi', free: 'Vizesiz', idCard: 'Sadece kimlikle', voa: 'Kapıda vize', required: 'Vize gerekli' },
+    visaStatuses: { none: 'Yurt içi', free: 'Vizesiz', idCard: 'Sadece kimlikle', voa: 'Kapıda vize', required: 'Vize gerekli' },
     visaLabel: 'Vize',
     bestSeason: 'En uygun sezon',
     seasonBadge: (pct, months) => `${months} · %${pct}’e kadar ucuz`,
