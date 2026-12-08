@@ -8,6 +8,7 @@ import { ORIGINS } from '../data/countries.js';
 import { calculate, visaStatus, defaultFixed } from './calc.js';
 import { PAGES } from './pages.js';
 import { visaFacts, VISA_LABEL } from './visa.js';
+import { GUIDES, findGuide } from './guides.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -113,6 +114,41 @@ export function staticVisaHtml(country) {
     </ul>
   </div>
   <p><a href="../../go/${c.name.en.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}/">${nameEn} tatil bütçesi →</a></p>
+</div>`;
+}
+
+/** Static blog index (route /blog/), bilingual. */
+export function staticBlogHtml() {
+  const card = (g, lang) => `<li><a href="${esc(g.slug)}/"><b>${esc(g.title[lang])}</b></a><br>${esc(g.desc[lang])}</li>`;
+  return `<div class="seo-landing">
+  <h1>TatilHesap Travel Guides</h1>
+  <p>Practical, no-fluff guides to planning a trip on a budget — where your money goes furthest, visa rules, and the best time to travel.</p>
+  <ul>${GUIDES.map((g) => card(g, 'en')).join('\n    ')}</ul>
+  <hr>
+  <h2 lang="tr">TatilHesap Seyahat Rehberleri</h2>
+  <div lang="tr"><p>Bütçeyle tatil planlamak için pratik rehberler — paranın en çok yettiği yerler, vize kuralları ve en iyi seyahat zamanı.</p>
+  <ul>${GUIDES.map((g) => card(g, 'tr')).join('\n    ')}</ul></div>
+</div>`;
+}
+
+/** Static single-guide article (route /blog/<slug>/), bilingual. */
+export function staticGuideHtml(slug) {
+  const g = findGuide(slug);
+  if (!g) return '';
+  const render = (lang) => g.blocks.map((b) => {
+    if (b.h) return `<h2>${esc(b.h[lang])}</h2>`;
+    if (b.list) return `<ul>${b.list[lang].map((li) => `<li>${esc(li)}</li>`).join('')}</ul>`;
+    return `<p>${esc(b.p[lang])}</p>`;
+  }).join('\n    ');
+  return `<div class="seo-landing">
+  <h1>${esc(g.title.en)}</h1>
+  <p><i>${esc(g.desc.en)}</i></p>
+  ${render('en')}
+  <hr>
+  <div lang="tr"><h2>${esc(g.title.tr)}</h2>
+  <p><i>${esc(g.desc.tr)}</i></p>
+  ${render('tr')}</div>
+  <p><a href="../">← TatilHesap</a></p>
 </div>`;
 }
 

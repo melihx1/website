@@ -5,8 +5,9 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { COUNTRIES } from './src/data/countries.js';
 import { SITE_URL, slugify } from './src/lib/site.js';
-import { countryLandingHtml, homeLandingHtml, staticPageHtml, staticVisaHtml } from './src/lib/landing.js';
+import { countryLandingHtml, homeLandingHtml, staticPageHtml, staticVisaHtml, staticBlogHtml, staticGuideHtml } from './src/lib/landing.js';
 import { PAGES } from './src/lib/pages.js';
+import { GUIDES } from './src/lib/guides.js';
 
 const YEAR = new Date().getFullYear();
 const BANNER = `/*! TatilHesap © ${YEAR} — All Rights Reserved. Tüm hakları saklıdır. Unauthorized copying or reuse is prohibited. */`;
@@ -112,6 +113,47 @@ function seoPages() {
           .replace('</head>', `  <script>window.__VISA__=${JSON.stringify(c.id)};</script>\n  </head>`)
           .replace('<div id="root"></div>', `<div id="root">${staticVisaHtml(c)}</div>`);
         const dest = resolve(root, 'visa', slug, 'index.html');
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, html);
+        entries.push({ loc: url, priority: '0.6' });
+      }
+
+      // Blog index (/blog/, one level deep) + guide articles (/blog/<slug>/, two deep).
+      {
+        const url = `${SITE_URL}/blog/`;
+        const title = 'Travel Guides — Budget Trip Planning | TatilHesap';
+        const desc = 'Practical guides to budget travel: cheapest countries, visa rules and the best time to go.';
+        const html = indexHtml
+          .replace(/(src|href)="\.\/assets\//g, '$1="../assets/')
+          .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${esc(url)}$2`)
+          .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${esc(url)}$2`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace('</head>', `  <script>window.__BLOG__="";</script>\n  </head>`)
+          .replace('<div id="root"></div>', `<div id="root">${staticBlogHtml()}</div>`);
+        const dest = resolve(root, 'blog', 'index.html');
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, html);
+        entries.push({ loc: url, priority: '0.6' });
+      }
+      for (const g of GUIDES) {
+        const url = `${SITE_URL}/blog/${g.slug}/`;
+        const title = `${g.title.en} | TatilHesap`;
+        const html = indexHtml
+          .replace(/(src|href)="\.\/assets\//g, '$1="../../assets/')
+          .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(g.desc.en)}$2`)
+          .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${esc(url)}$2`)
+          .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${esc(url)}$2`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(g.desc.en)}$2`)
+          .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(g.desc.en)}$2`)
+          .replace('</head>', `  <script>window.__BLOG__=${JSON.stringify(g.slug)};</script>\n  </head>`)
+          .replace('<div id="root"></div>', `<div id="root">${staticGuideHtml(g.slug)}</div>`);
+        const dest = resolve(root, 'blog', g.slug, 'index.html');
         mkdirSync(dirname(dest), { recursive: true });
         writeFileSync(dest, html);
         entries.push({ loc: url, priority: '0.6' });

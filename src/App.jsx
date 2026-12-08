@@ -23,6 +23,8 @@ import { PageView } from './components/Pages.jsx';
 import { VisaDetail } from './components/VisaDetail.jsx';
 import { WorldMap } from './components/WorldMap.jsx';
 import { RoutePlanner } from './components/RoutePlanner.jsx';
+import { BlogView } from './components/BlogView.jsx';
+import { GUIDE_SLUGS, findGuide } from './lib/guides.js';
 import { slugify } from './lib/site.js';
 import { PAGES, PAGE_KEYS } from './lib/pages.js';
 
@@ -96,6 +98,17 @@ export default function App() {
       return seg ? (COUNTRIES.find((c) => slugify(c.name.en) === seg)?.id ?? null) : null;
     } catch { return null; }
   });
+  // Blog route: null = not blog, 'index' = blog home, '<slug>' = an article.
+  const [blog, setBlog] = useState(() => {
+    try {
+      const w = typeof window !== 'undefined' ? window.__BLOG__ : undefined;
+      if (w === '') return 'index';
+      if (w && GUIDE_SLUGS.includes(w)) return w;
+      const m = location.pathname.match(/^\/blog\/([^/]*)\/?$/);
+      if (m) return GUIDE_SLUGS.includes(m[1]) ? m[1] : 'index';
+      return null;
+    } catch { return null; }
+  });
   const ratesInfo = useRates();
   const topRef = useRef(null);
 
@@ -104,12 +117,17 @@ export default function App() {
 
   // Dynamic SEO head (title/description/OG/Twitter/JSON-LD), per country & language.
   const visaCountry = visaDest ? (findCountry(visaDest) ?? COUNTRIES[0]) : null;
+  const blogGuide = blog && blog !== 'index' ? findGuide(blog) : null;
   useDynamicHead({
     lang,
-    title: visaCountry ? `${t.visaPageTitle(visaCountry.name[lang])} | TatilHesap`
+    title: blogGuide ? `${blogGuide.title[lang]} | TatilHesap`
+      : blog === 'index' ? `${t.blogTitle} | TatilHesap`
+      : visaCountry ? `${t.visaPageTitle(visaCountry.name[lang])} | TatilHesap`
       : infoPage ? `${PAGES[infoPage].title[lang]} | TatilHesap`
       : tab === 'discover' ? t.metaTitleHome : t.metaTitle(country.name[lang]),
-    description: visaCountry ? t.visaPageSub(visaCountry.name[lang])
+    description: blogGuide ? blogGuide.desc[lang]
+      : blog === 'index' ? t.blogSub
+      : visaCountry ? t.visaPageSub(visaCountry.name[lang])
       : infoPage ? PAGES[infoPage].desc[lang]
       : tab === 'discover' ? t.metaDescHome : t.metaDesc(country.name[lang]),
   });
@@ -143,6 +161,12 @@ export default function App() {
     try { history.pushState(null, '', '/'); } catch { /* ignore */ }
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }, []);
+  // Open the blog index or a specific article (route /blog/ and /blog/<slug>/).
+  const openBlog = useCallback((slug = 'index') => {
+    setInfoPage(null); setVisaDest(null); setBlog(slug);
+    try { history.pushState(null, '', slug === 'index' ? '/blog/' : `/blog/${slug}/`); } catch { /* ignore */ }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   // Persist preferences.
   useEffect(() => { store.set('tr-lang', lang); document.documentElement.lang = lang; }, [lang]);
@@ -157,6 +181,11 @@ export default function App() {
   useEffect(() => {
     const onPop = () => {
       try {
+        const bm = location.pathname.match(/^\/blog\/([^/]*)\/?$/);
+        if (bm) {
+          setBlog(GUIDE_SLUGS.includes(bm[1]) ? bm[1] : 'index'); setInfoPage(null); setVisaDest(null); return;
+        }
+        setBlog(null);
         const vm = location.pathname.match(/^\/visa\/([^/]+)\/?$/);
         if (vm) {
           const id = COUNTRIES.find((c) => slugify(c.name.en) === vm[1])?.id ?? null;
@@ -165,7 +194,7 @@ export default function App() {
         setVisaDest(null);
         const seg = location.pathname.split('/').filter(Boolean).pop();
         setInfoPage(PAGE_KEYS.includes(seg) ? seg : null);
-      } catch { setInfoPage(null); setVisaDest(null); }
+      } catch { setInfoPage(null); setVisaDest(null); setBlog(null); }
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -174,7 +203,7 @@ export default function App() {
   // Keep the address bar as a shareable deep link to the current scenario.
   // Skipped on the info pages so their URLs stay clean (/about/, /privacy/…).
   useEffect(() => {
-    if (infoPage || visaDest) return;
+    if (infoPage || visaDest || blog) return;
     try {
       const q = new URLSearchParams();
       q.set('from', origin); q.set('to', dest);
@@ -183,7 +212,7 @@ export default function App() {
       q.set('lang', lang); q.set('cur', cur);
       history.replaceState(null, '', `${location.pathname}?${q.toString()}`);
     } catch { /* history unavailable */ }
-  }, [origin, dest, budgetUSD, tier, mode, lang, cur, infoPage, visaDest]);
+  }, [origin, dest, budgetUSD, tier, mode, lang, cur, infoPage, visaDest, blog]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -248,7 +277,7 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ocean-900/90 text-white backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
           <a href="/" aria-label={t.home}
-            onClick={(e) => { e.preventDefault(); setInfoPage(null); setVisaDest(null); setTab('calc'); try { history.pushState(null, '', '/'); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            onClick={(e) => { e.preventDefault(); setInfoPage(null); setVisaDest(null); setBlog(null); setTab('calc'); try { history.pushState(null, '', '/'); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="flex items-center gap-2 font-extrabold tracking-tight">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-500 text-ocean-950">
               <PlaneTakeoff className="h-5 w-5" />
@@ -294,7 +323,8 @@ export default function App() {
       <main className="mx-auto -mt-20 max-w-6xl space-y-8 px-4 pb-16">
         {infoPage && <PageView page={infoPage} lang={lang} />}
         {visaDest && <VisaDetail country={visaCountry} cur={cur} lang={lang} t={t} onCalc={() => leaveVisa(visaDest)} />}
-        {!infoPage && !visaDest && <>
+        {blog && <BlogView slug={blog === 'index' ? null : blog} lang={lang} t={t} onOpen={openBlog} onHome={() => openBlog('index')} />}
+        {!infoPage && !visaDest && !blog && <>
         {tab === 'discover' && (
           <div className="space-y-6">
             <WorldMap countries={COUNTRIES} lang={lang} t={t} onPick={loadScenario} />
@@ -494,9 +524,11 @@ export default function App() {
       <footer className="border-t border-slate-200 py-8 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
         <p className="font-bold text-slate-700 dark:text-slate-200">Tatil<span className="text-sunset-500">Hesap</span> © {new Date().getFullYear()}</p>
         <nav className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-semibold">
+          <a href="/blog/" onClick={(e) => { e.preventDefault(); openBlog('index'); }}
+            className="transition hover:text-sunset-600 dark:hover:text-sunset-400">{t.blogTitle}</a>
           {PAGE_KEYS.map((key) => (
             <a key={key} href={`/${PAGES[key].slug}/`}
-              onClick={(e) => { e.preventDefault(); setInfoPage(key); try { history.pushState(null, '', `/${PAGES[key].slug}/`); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onClick={(e) => { e.preventDefault(); setVisaDest(null); setBlog(null); setInfoPage(key); try { history.pushState(null, '', `/${PAGES[key].slug}/`); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               className="transition hover:text-sunset-600 dark:hover:text-sunset-400">
               {PAGES[key].title[lang]}
             </a>
