@@ -333,7 +333,8 @@ export function DiscoverPanel({ cur, lang, t, onPick }) {
   const [origin, setOrigin] = useState('GLOBAL');
   const [budgetUSD, setBudgetUSD] = useState(1500);
   const [budgetText, setBudgetText] = useState(() => String(Math.round(1500 * CURRENCIES[cur].rate)));
-  const [days, setDays] = useState(10);
+  // Kept as a string so the field can be emptied and typed freely (no snap-to-0).
+  const [daysText, setDaysText] = useState('10');
   const [tier, setTier] = useState('eco');
   const [travelers, setTravelers] = useState(1);
   // Keep the displayed amount in the active currency; USD is the source of truth.
@@ -347,9 +348,18 @@ export function DiscoverPanel({ cur, lang, t, onPick }) {
     setBudgetUSD(digits === '' ? 0 : Number(digits) / CURRENCIES[cur].rate);
   };
 
+  // Parsed desired stay: empty / 0 ⇒ no minimum (null). Capped at 90 days.
+  const n = parseInt(daysText, 10);
+  const desired = Number.isFinite(n) && n > 0 ? Math.min(90, n) : null;
+  const onDays = (raw) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 3);
+    // Clamp so the field and the effective value never disagree.
+    setDaysText(digits === '' ? '' : String(Math.min(90, parseInt(digits, 10))));
+  };
+
   const rows = useMemo(
-    () => discover({ countries: COUNTRIES, budget: budgetUSD, originId: origin, travelers, tier, desiredDays: days || null }),
-    [budgetUSD, origin, travelers, tier, days],
+    () => discover({ countries: COUNTRIES, budget: budgetUSD, originId: origin, travelers, tier, desiredDays: desired }),
+    [budgetUSD, origin, travelers, tier, desired],
   );
   const reachable = rows.filter((r) => r.affordable);
 
@@ -376,9 +386,10 @@ export function DiscoverPanel({ cur, lang, t, onPick }) {
           </div>
           <div>
             <label className="label" htmlFor="disc-days">{t.desiredDays}</label>
-            <input id="disc-days" type="number" min="1" max="60" value={days}
-              onChange={(e) => setDays(Math.max(0, Math.min(60, Number(e.target.value) || 0)))}
+            <input id="disc-days" inputMode="numeric" value={daysText} placeholder={t.anyLength}
+              onChange={(e) => onDays(e.target.value)}
               className="field tabular-nums" />
+            <p className="mt-1 text-[11px] text-slate-400">{desired ? t.minStay(desired) : t.anyLengthHint}</p>
           </div>
           <div>
             <span className="label">{t.travelStyle}</span>
@@ -414,7 +425,7 @@ export function DiscoverPanel({ cur, lang, t, onPick }) {
             <div className="flex items-center gap-2">
               <span className="text-2xl" role="img" aria-label={row.country.name[lang]}>{row.country.flag}</span>
               <span className="flex-1 font-bold">{row.country.name[lang]}</span>
-              {row.meetsGoal
+              {desired && row.meetsGoal
                 ? <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">{t.goalMet}</span>
                 : row.affordable
                   ? <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">{t.fits}</span>
@@ -423,7 +434,9 @@ export function DiscoverPanel({ cur, lang, t, onPick }) {
             {row.affordable ? (
               <>
                 <p className="mt-3 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">{num(row.days, lang)} <span className="text-base font-bold text-slate-500 dark:text-slate-400">{t.days}</span></p>
-                {row.extraDays > 0 && <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">{t.extraBudget(moneyCeil(row.leftover, cur, lang))}</p>}
+                {desired && !row.meetsGoal
+                  ? <p className="text-xs font-medium text-amber-600 dark:text-amber-400">{t.shortOfGoal(desired - row.days)}</p>
+                  : row.leftover > 0 && <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">{t.extraBudget(moneyCeil(row.leftover, cur, lang))}</p>}
               </>
             ) : (
               <p className="mt-3 flex items-center gap-1 text-sm font-medium text-rose-600 dark:text-rose-400">
