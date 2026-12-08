@@ -255,7 +255,7 @@ function ShareModal({ result, tier, country, cur, lang, t, onClose }) {
     // Brand
     x.fillStyle = 'rgba(255,255,255,0.85)';
     x.font = '700 42px system-ui, sans-serif';
-    x.fillText('✈  TripRunway', W / 2, 150);
+    x.fillText('✈  TatilHesap', W / 2, 150);
     // Flag
     x.font = '200px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
     x.fillText(country.flag, W / 2, 430);
@@ -284,7 +284,7 @@ function ShareModal({ result, tier, country, cur, lang, t, onClose }) {
     // Footer
     x.fillStyle = 'rgba(255,255,255,0.55)';
     x.font = '500 34px system-ui, sans-serif';
-    x.fillText('triprunway.app', W / 2, 1290);
+    x.fillText('tatilhesap.app', W / 2, 1290);
   }, [country, r.days, budgetStr, countryName, unitIsMonth, lang]);
 
   const download = () => {
@@ -295,13 +295,13 @@ function ShareModal({ result, tier, country, cur, lang, t, onClose }) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `triprunway-${country.id}-${r.days}${unitIsMonth ? 'mo' : 'd'}.png`;
+      a.download = `tatilhesap-${country.id}-${r.days}${unitIsMonth ? 'mo' : 'd'}.png`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }, 'image/png');
   };
   const copy = async () => {
-    try { await navigator.clipboard.writeText(`${headline} — TripRunway`); setCopied(true); setTimeout(() => setCopied(false), 1800); }
+    try { await navigator.clipboard.writeText(`${headline} — TatilHesap`); setCopied(true); setTimeout(() => setCopied(false), 1800); }
     catch { /* clipboard blocked */ }
   };
 

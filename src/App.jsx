@@ -187,7 +187,7 @@ export default function App() {
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500 text-ocean-950">
               <PlaneTakeoff className="h-5 w-5" />
             </span>
-            <span className="text-lg">Trip<span className="text-emerald-400">Runway</span></span>
+            <span className="text-lg">Tatil<span className="text-emerald-400">Hesap</span></span>
           </a>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <div className="flex rounded-full bg-white/10 p-0.5 text-xs font-bold ring-1 ring-emerald-400/50" role="group" aria-label={t.language}>
@@ -396,7 +396,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-slate-200 py-8 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
-        <p className="font-bold text-slate-700 dark:text-slate-200">Trip<span className="text-emerald-500">Runway</span> © {new Date().getFullYear()}</p>
+        <p className="font-bold text-slate-700 dark:text-slate-200">Tatil<span className="text-emerald-500">Hesap</span> © {new Date().getFullYear()}</p>
         <p className="mx-auto mt-1 max-w-xl px-4">{t.footer}</p>
       </footer>
 

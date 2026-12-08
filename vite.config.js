@@ -7,7 +7,7 @@ import { COUNTRIES } from './src/data/countries.js';
 import { SITE_URL, slugify } from './src/lib/site.js';
 
 const YEAR = new Date().getFullYear();
-const BANNER = `/*! TripRunway © ${YEAR} — All Rights Reserved. Tüm hakları saklıdır. Unauthorized copying or reuse is prohibited. */`;
+const BANNER = `/*! TatilHesap © ${YEAR} — All Rights Reserved. Tüm hakları saklıdır. Unauthorized copying or reuse is prohibited. */`;
 
 // Obfuscate only our own application chunk (not the React/vendor chunk) so the
 // app's logic and data are hard to read while the page stays fast.
@@ -66,7 +66,7 @@ function seoPages() {
       for (const c of COUNTRIES) {
         const slug = slugify(c.name.en);
         const url = `${SITE_URL}/go/${slug}/`;
-        const title = `${c.name.en} Travel Budget 2026 — How Many Days Can You Stay? | TripRunway`;
+        const title = `${c.name.en} Travel Budget 2026 — How Many Days Can You Stay? | TatilHesap`;
         const desc = `Plan a trip to ${c.name.en} (${c.city}). Calculate flights, visa, insurance and daily costs, and see how many days your budget covers — backpacker, comfort or VIP.`;
 
         // Rewrite relative asset URLs (base './') up to the site root, swap the

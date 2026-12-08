@@ -1,4 +1,4 @@
-# TripRunway — Global Travel Budget & Trip Length Calculator
+# TatilHesap — Global Travel Budget & Trip Length Calculator
 
 A bilingual (EN / TR) single-page app. It works out how many days a budget covers in 19 destinations, in three travel styles: Backpacker, Comfort and VIP.
 
