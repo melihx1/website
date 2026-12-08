@@ -232,6 +232,72 @@ export const COUNTRIES = [
       tr: 'Sokak tacoları tanesi bir doların altında; Mexico City metrosu birkaç sent.',
     },
   },
+  {
+    id: 'CZ', flag: '🇨🇿', iata: 'PRG', city: 'Prague',
+    name: { en: 'Czechia', tr: 'Çekya' },
+    flight: f(160, 90, 110, 700, 450), visa: SCHENGEN_VISA, insurance: 22, maxStay: 90,
+    daily: { eco: d(25, 22, 5, 10), mid: d(90, 45, 12, 25), lux: d(260, 120, 45, 90) },
+    prices: p(2.5, 5, 9, 8, 1.2, 8, 0.8),
+    tip: {
+      en: 'Tram & metro day passes are cheap; drink local beer — it is often cheaper than water.',
+      tr: 'Tramvay ve metro günlük biletleri ucuz; yerel bira için — çoğu zaman sudan ucuz.',
+    },
+  },
+  {
+    id: 'VN', flag: '🇻🇳', iata: 'HAN', city: 'Hanoi',
+    name: { en: 'Vietnam', tr: 'Vietnam' },
+    flight: f(700, 750, 780, 1050, 750), visa: f(25, 25, 25, 25, 25), insurance: 35, maxStay: 90,
+    daily: { eco: d(12, 12, 4, 8), mid: d(45, 28, 8, 18), lux: d(160, 75, 30, 70) },
+    prices: p(1.5, 1.2, 4, 5, 0.5, 3, 0.4),
+    tip: {
+      en: 'Grab bikes beat taxis; a bowl of phở on a plastic stool costs a dollar or two.',
+      tr: 'Grab motorları taksiyi geçer; plastik tabureli bir kâse phở bir-iki dolar.',
+    },
+  },
+  {
+    id: 'MA', flag: '🇲🇦', iata: 'RAK', city: 'Marrakech',
+    name: { en: 'Morocco', tr: 'Fas' },
+    flight: f(250, 130, 120, 700, 500), visa: FREE, insurance: 28, maxStay: 90,
+    daily: { eco: d(20, 16, 4, 10), mid: d(70, 38, 10, 25), lux: d(230, 100, 40, 90) },
+    prices: p(1.2, 2, 8, 7, 0.5, 4, 0.4),
+    tip: {
+      en: 'Haggle in the souks — start at a third of the asking price; mint tea is a social ritual.',
+      tr: 'Çarşılarda pazarlık yapın — istenenin üçte birinden başlayın; nane çayı sosyal bir ritüel.',
+    },
+  },
+  {
+    id: 'AL', flag: '🇦🇱', iata: 'TIA', city: 'Tirana',
+    name: { en: 'Albania', tr: 'Arnavutluk' },
+    flight: f(120, 90, 110, 750, 450), visa: FREE, insurance: 20, maxStay: 90,
+    daily: { eco: d(16, 15, 4, 8), mid: d(55, 32, 9, 20), lux: d(170, 80, 35, 70) },
+    prices: p(1.5, 3, 8, 7, 0.5, 4, 0.6),
+    tip: {
+      en: 'The Riviera (Himarë, Ksamil) is cheapest in June & September; furgon minibuses cost a few euros.',
+      tr: 'Riviera (Himarë, Ksamil) Haziran ve Eylül’de en ucuz; furgon minibüsleri birkaç euro.',
+    },
+  },
+  {
+    id: 'NL', flag: '🇳🇱', iata: 'AMS', city: 'Amsterdam',
+    name: { en: 'Netherlands', tr: 'Hollanda' },
+    flight: f(200, 90, 90, 650, 500), visa: SCHENGEN_VISA, insurance: 25, maxStay: 90,
+    daily: { eco: d(45, 32, 7, 15), mid: d(150, 65, 15, 40), lux: d(400, 170, 55, 130) },
+    prices: p(3, 6, 18, 11, 3.4, 20, 1.0),
+    tip: {
+      en: 'Rent a bike instead of taxis; museumkaart pays off fast if you visit three-plus museums.',
+      tr: 'Taksi yerine bisiklet kiralayın; üç+ müze gezecekseniz müze kartı hızla amorti eder.',
+    },
+  },
+  {
+    id: 'TR', flag: '🇹🇷', iata: 'IST', city: 'Istanbul',
+    name: { en: 'Türkiye', tr: 'Türkiye' },
+    flight: f(60, 150, 160, 900, 500), visa: FREE, insurance: 25, maxStay: 90,
+    daily: { eco: d(18, 16, 4, 10), mid: d(65, 38, 10, 25), lux: d(210, 95, 40, 90) },
+    prices: p(1.5, 3, 8, 7, 0.6, 5, 0.4),
+    tip: {
+      en: 'Use an İstanbulkart for ferries, trams and buses; a simit and çay breakfast costs almost nothing.',
+      tr: 'Vapur, tramvay ve otobüs için İstanbulkart alın; simit-çay kahvaltısı neredeyse bedava.',
+    },
+  },
 ];
 
 // Merge the additional data layer (visa status inputs, season, monthly living,

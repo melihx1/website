@@ -1,6 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import JavaScriptObfuscator from 'javascript-obfuscator';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { COUNTRIES } from './src/data/countries.js';
+import { SITE_URL, slugify } from './src/lib/site.js';
 
 const YEAR = new Date().getFullYear();
 const BANNER = `/*! TripRunway © ${YEAR} — All Rights Reserved. Tüm hakları saklıdır. Unauthorized copying or reuse is prohibited. */`;
@@ -42,8 +46,65 @@ function obfuscate() {
   };
 }
 
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Build a per-destination static landing page from the compiled index.html so
+// each country has its own indexable URL, unique <title>/description/canonical
+// and OpenGraph, and boots the app straight into that destination. Also writes
+// sitemap.xml with EN/TR hreflang alternates.
+function seoPages() {
+  let outDir = 'dist';
+  return {
+    name: 'seo-landing-pages',
+    apply: 'build',
+    configResolved(cfg) { outDir = cfg.build.outDir; },
+    closeBundle() {
+      const root = resolve(outDir);
+      const indexHtml = readFileSync(resolve(root, 'index.html'), 'utf8');
+      const entries = [{ loc: `${SITE_URL}/`, priority: '1.0' }];
+
+      for (const c of COUNTRIES) {
+        const slug = slugify(c.name.en);
+        const url = `${SITE_URL}/go/${slug}/`;
+        const title = `${c.name.en} Travel Budget 2026 — How Many Days Can You Stay? | TripRunway`;
+        const desc = `Plan a trip to ${c.name.en} (${c.city}). Calculate flights, visa, insurance and daily costs, and see how many days your budget covers — backpacker, comfort or VIP.`;
+
+        // Rewrite relative asset URLs (base './') up to the site root, swap the
+        // meta tags, and inject the destination the app should open with.
+        const html = indexHtml
+          .replace(/(src|href)="\.\/assets\//g, '$1="../../assets/')
+          .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${esc(url)}$2`)
+          .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${esc(url)}$2`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+          .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+          .replace('</head>', `  <script>window.__TRIP__={to:${JSON.stringify(c.id)}};</script>\n  </head>`);
+
+        const dest = resolve(root, 'go', slug, 'index.html');
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, html);
+        entries.push({ loc: url, priority: '0.8' });
+      }
+
+      const urls = entries.map(({ loc, priority }) => {
+        const alt = [
+          `    <xhtml:link rel="alternate" hreflang="en" href="${esc(loc)}?lang=en"/>`,
+          `    <xhtml:link rel="alternate" hreflang="tr" href="${esc(loc)}?lang=tr"/>`,
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(loc)}"/>`,
+        ].join('\n');
+        return `  <url>\n    <loc>${esc(loc)}</loc>\n${alt}\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+      }).join('\n');
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
+      writeFileSync(resolve(root, 'sitemap.xml'), sitemap);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), obfuscate()],
+  plugins: [react(), obfuscate(), seoPages()],
   base: './',
   build: {
     sourcemap: false,

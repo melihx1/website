@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle, ArrowRight, BadgeCheck, CalendarDays, CalendarRange, Check, ChevronDown, Compass,
-  Copy, CreditCard, Download, Hand, Home, Image as ImageIcon, PlaneLanding, Search, Share2, Sparkles,
+  Copy, CreditCard, Download, Hand, Home, Image as ImageIcon, PlaneLanding, Scale, Search, Share2, Sparkles,
   Sun, TrendingUp, User, Users, UsersRound, Wallet, X,
 } from 'lucide-react';
 import { COUNTRIES, ORIGINS, findOrigin } from '../data/countries.js';
@@ -21,6 +21,7 @@ export function Tabs({ tab, setTab, t }) {
   const items = [
     { id: 'calc', icon: Wallet, label: t.tabCalc },
     { id: 'discover', icon: Compass, label: t.tabDiscover },
+    { id: 'compare', icon: Scale, label: t.tabCompare },
   ];
   return (
     <div className="flex gap-1 rounded-2xl bg-white/10 p-1 backdrop-blur" role="tablist">
@@ -108,15 +109,18 @@ export function PerPersonSplit({ result, tier, cur, lang, t }) {
 export function SavingsSimulator({ baseResult, inputs, tier, cur, lang, t }) {
   const [open, setOpen] = useState(false);
   const [on, setOn] = useState({ flight: false, food: false, lodging: false });
+  // Stack these savings on top of any base adjustment already applied (e.g. the
+  // low-season discount) rather than replacing it.
+  const baseAdj = inputs.adjust || {};
   const adjust = {
-    flight: on.flight ? 0.8 : 1,
-    food: on.food ? 0.75 : 1,
-    lodging: on.lodging ? 0.8 : 1,
+    flight: (baseAdj.flight ?? 1) * (on.flight ? 0.8 : 1),
+    food: (baseAdj.food ?? 1) * (on.food ? 0.75 : 1),
+    lodging: (baseAdj.lodging ?? 1) * (on.lodging ? 0.8 : 1),
   };
   const saved = useMemo(
     () => calculate({ ...inputs, adjust }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [inputs.budget, inputs.originId, inputs.country, inputs.travelers, inputs.overrides, inputs.mode, on.flight, on.food, on.lodging],
+    [inputs.budget, inputs.originId, inputs.country, inputs.travelers, inputs.overrides, inputs.mode, inputs.adjust, on.flight, on.food, on.lodging],
   );
   const base = baseResult.tiers[tier];
   const now = saved.tiers[tier];

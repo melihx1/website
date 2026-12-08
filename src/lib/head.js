@@ -12,6 +12,19 @@ function setMeta(selector, attr, value) {
   el.setAttribute(attr, value);
 }
 
+// Create or update a <link> by a stable key (rel + optional hreflang).
+function setLink(key, rel, href, hreflang) {
+  let el = document.head.querySelector(`link[data-k="${key}"]`);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('data-k', key);
+    el.setAttribute('rel', rel);
+    if (hreflang) el.setAttribute('hreflang', hreflang);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
 /**
  * Dynamic <head> management for SEO: title, description, OpenGraph, Twitter,
  * html lang, and the FAQPage JSON-LD (so Google can show rich results).
@@ -26,8 +39,15 @@ export function useDynamicHead({ lang, title, description }) {
     setMeta('meta[property="og:locale"]', 'content', lang === 'tr' ? 'tr_TR' : 'en_US');
     setMeta('meta[name="twitter:title"]', 'content', title);
     setMeta('meta[name="twitter:description"]', 'content', description);
+    setMeta('meta[property="og:locale"]', 'content', lang === 'tr' ? 'tr_TR' : 'en_US');
     try {
-      setMeta('meta[property="og:url"]', 'content', location.href);
+      // Clean canonical (current path, no volatile query/hash) + hreflang pair.
+      const base = location.origin + location.pathname;
+      setMeta('meta[property="og:url"]', 'content', base);
+      setLink('canonical', 'canonical', base);
+      setLink('alt-en', 'alternate', `${base}?lang=en`, 'en');
+      setLink('alt-tr', 'alternate', `${base}?lang=tr`, 'tr');
+      setLink('alt-x', 'alternate', base, 'x-default');
     } catch { /* ignore */ }
   }, [lang, title, description]);
 

@@ -3,7 +3,8 @@ import { CURRENCIES } from '../data/rates.js';
 /** Formats a USD amount in the chosen currency and UI language. */
 export function money(usd, cur, lang, { decimals } = {}) {
   const value = usd * CURRENCIES[cur].rate;
-  const d = decimals ?? (Math.abs(value) < 100 && cur !== 'TRY' ? (Number.isInteger(value) ? 0 : 2) : 0);
+  const noDecimals = cur === 'TRY' || cur === 'JPY';
+  const d = decimals ?? (Math.abs(value) < 100 && !noDecimals ? (Number.isInteger(value) ? 0 : 2) : 0);
   return new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-US', {
     style: 'currency', currency: cur, minimumFractionDigits: d, maximumFractionDigits: d,
   }).format(value);

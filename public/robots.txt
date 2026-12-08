@@ -1,0 +1,5 @@
+# TripRunway — https://melihx1.github.io/website
+User-agent: *
+Allow: /
+
+Sitemap: https://melihx1.github.io/website/sitemap.xml

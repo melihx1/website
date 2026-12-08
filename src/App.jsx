@@ -15,6 +15,9 @@ import {
   CountryGuide, DiscoverPanel, LocalGuide, ModeToggle, PerPersonSplit, PopularRoutes,
   SavingsSimulator, SeoFaq, ShareButton, StatusBadges, Tabs,
 } from './components/Features.jsx';
+import {
+  CompareView, CurrencyConverter, GoalMeter, SavedTrips, SeasonToggle, SurpriseMe, TripChecklist,
+} from './components/Features2.jsx';
 
 const store = {
   get(k, fallback) {
@@ -28,19 +31,48 @@ const store = {
 const browserTR = typeof navigator !== 'undefined' && /^tr\b/i.test(navigator.language || '');
 const ROUTE_FIELDS = ['flight', 'visa', 'insurance'];
 
+// Read a shareable deep link (?from=&to=&budget=&tier=&mode=&lang=&cur=) and the
+// per-country static landing page's injected window.__TRIP__. Values are
+// validated against the data so a bad link can never crash the app.
+function readInitialRoute() {
+  const out = {};
+  try {
+    const q = new URLSearchParams(location.search);
+    const trip = (typeof window !== 'undefined' && window.__TRIP__) || {};
+    const get = (k) => q.get(k);
+    const to = get('to') || trip.to;
+    if (to && COUNTRIES.some((c) => c.id === to)) out.dest = to;
+    const from = get('from');
+    if (from && ORIGINS.some((o) => o.id === from)) out.origin = from;
+    const tier = get('tier');
+    if (['eco', 'mid', 'lux'].includes(tier)) out.tier = tier;
+    const mode = get('mode');
+    if (mode === 'trip' || mode === 'living') out.mode = mode;
+    const lang = get('lang');
+    if (lang === 'en' || lang === 'tr') out.lang = lang;
+    const cur = get('cur');
+    if (cur && CURRENCIES[cur]) out.cur = cur;
+    const b = Number(get('budget'));
+    if (Number.isFinite(b) && b > 0) out.budgetUSD = Math.min(b, 1e9);
+  } catch { /* no URL access */ }
+  return out;
+}
+
 export default function App() {
-  const [lang, setLang] = useState(() => store.get('tr-lang', browserTR ? 'tr' : 'en'));
-  const [cur, setCur] = useState(() => store.get('tr-cur', browserTR ? 'TRY' : 'USD'));
+  const route = useRef(readInitialRoute()).current;
+  const [lang, setLang] = useState(() => route.lang ?? store.get('tr-lang', browserTR ? 'tr' : 'en'));
+  const [cur, setCur] = useState(() => route.cur ?? store.get('tr-cur', browserTR ? 'TRY' : 'USD'));
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
-  const [origin, setOrigin] = useState(() => store.get('tr-origin', browserTR ? 'TR' : 'GLOBAL'));
-  const [dest, setDest] = useState(() => store.get('tr-dest', 'GE'));
-  const [budgetUSD, setBudgetUSD] = useState(() => store.get('tr-budget', 1500));
+  const [origin, setOrigin] = useState(() => route.origin ?? store.get('tr-origin', browserTR ? 'TR' : 'GLOBAL'));
+  const [dest, setDest] = useState(() => route.dest ?? store.get('tr-dest', 'GE'));
+  const [budgetUSD, setBudgetUSD] = useState(() => route.budgetUSD ?? store.get('tr-budget', 1500));
   const [travelers, setTravelers] = useState(() => store.get('tr-travelers', 1));
   const [overrides, setOverrides] = useState({});
-  const [tier, setTier] = useState('mid');
+  const [tier, setTier] = useState(() => route.tier ?? 'mid');
   const [proOpen, setProOpen] = useState(false);
   const [tab, setTab] = useState('calc');
-  const [mode, setMode] = useState('trip');
+  const [mode, setMode] = useState(() => route.mode ?? 'trip');
+  const [lowSeason, setLowSeason] = useState(false);
   const ratesInfo = useRates();
   const topRef = useRef(null);
 
@@ -76,6 +108,19 @@ export default function App() {
   useEffect(() => store.set('tr-dest', dest), [dest]);
   useEffect(() => store.set('tr-budget', budgetUSD), [budgetUSD]);
   useEffect(() => store.set('tr-travelers', travelers), [travelers]);
+
+  // Keep the address bar as a shareable deep link to the current scenario.
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams();
+      q.set('from', origin); q.set('to', dest);
+      q.set('budget', String(Math.round(budgetUSD)));
+      q.set('tier', tier); q.set('mode', mode);
+      q.set('lang', lang); q.set('cur', cur);
+      history.replaceState(null, '', `${location.pathname}?${q.toString()}`);
+    } catch { /* history unavailable */ }
+  }, [origin, dest, budgetUSD, tier, mode, lang, cur]);
+
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
     try { localStorage.setItem('tr-theme', dark ? 'dark' : 'light'); } catch { /* ignore */ }
@@ -113,12 +158,20 @@ export default function App() {
     setOverrides((o) => ({ ...o, [field]: usd }));
   }, []);
 
-  const calcInputs = { budget: budgetUSD, originId: origin, country, travelers, overrides, mode };
+  // Low-season pricing: discount flights (both modes) and nightly lodging (trip
+  // mode) by the destination's typical off-peak saving.
+  const seasonAdjust = useMemo(() => {
+    if (!lowSeason) return null;
+    const f = Math.max(0, 1 - (country.season?.save ?? 0) / 100);
+    return { flight: f, lodging: f };
+  }, [lowSeason, country]);
+
+  const calcInputs = { budget: budgetUSD, originId: origin, country, travelers, overrides, mode, adjust: seasonAdjust };
   const result = useMemo(
     () => calculate(calcInputs),
     // ratesInfo affects the exit fee (TRY-denominated) when live rates arrive.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [budgetUSD, origin, country, travelers, overrides, mode, ratesInfo],
+    [budgetUSD, origin, country, travelers, overrides, mode, seasonAdjust, ratesInfo],
   );
 
   const travelerMode = travelers === 1 ? 'solo' : travelers === 2 ? 'couple' : 'group';
@@ -176,12 +229,17 @@ export default function App() {
         {tab === 'discover' && (
           <DiscoverPanel cur={cur} lang={lang} t={t} initialOrigin={origin} onPick={loadScenario} />
         )}
+        {tab === 'compare' && (
+          <CompareView originId={origin} budgetUSD={budgetUSD} travelers={travelers} mode={mode} tier={tier}
+            overrides={overrides} cur={cur} lang={lang} t={t} initialDest={dest} />
+        )}
         {tab === 'calc' && (
         <div className="space-y-8">
         <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
           {/* Input panel */}
           <section className="card h-fit space-y-5 p-5 lg:sticky lg:top-20">
             <ModeToggle mode={mode} setMode={setMode} t={t} />
+            <SeasonToggle country={country} on={lowSeason} setOn={setLowSeason} lang={lang} t={t} />
             <div>
               <span className="label"><PlaneTakeoff className="mr-1 inline h-3.5 w-3.5" />{t.from}</span>
               <div className="grid grid-cols-5 gap-1.5" id="origin" role="radiogroup" aria-label={t.from}>
@@ -280,6 +338,11 @@ export default function App() {
                 <p className="mt-1 leading-relaxed">
                   1 USD = {Object.values(CURRENCIES).filter((c) => c.code !== 'USD').map((c) => `${c.symbol}${num(c.rate, lang)}`).join(' · ')}
                 </p>
+                {cur !== 'USD' && Number.isFinite(ratesInfo.trend?.[cur]) && (
+                  <p className={`mt-1 flex items-center gap-1 text-[11px] font-semibold ${ratesInfo.trend[cur] > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                    {t.fxTrend(cur, Math.abs(ratesInfo.trend[cur] * 100).toFixed(1), ratesInfo.trend[cur] > 0)}
+                  </p>
+                )}
                 <p className="mt-1 leading-relaxed text-ocean-700/80 dark:text-sky-200/70">{ratesInfo.status === 'live' ? t.ratesNote : t.ratesOffline}</p>
               </div>
             </div>
@@ -302,14 +365,22 @@ export default function App() {
             <StatusBadges origin={origin} country={country} lang={lang} t={t} />
             <TierCards result={result} selected={tier} onSelect={setTier} country={country} cur={cur} lang={lang} t={t} />
             <PerPersonSplit result={result} tier={tier} cur={cur} lang={lang} t={t} />
+            <GoalMeter result={result} tier={tier} cur={cur} lang={lang} t={t} />
             <DetailPanel result={result} tier={tier} cur={cur} lang={lang} t={t} />
             {mode === 'trip' && <SavingsSimulator baseResult={result} inputs={calcInputs} tier={tier} cur={cur} lang={lang} t={t} />}
+            <SurpriseMe originId={origin} budgetUSD={budgetUSD} travelers={travelers} mode={mode} tier={tier} overrides={overrides} lang={lang} t={t} onPick={loadScenario} />
             <ShareButton result={result} tier={tier} origin={origin} country={country} cur={cur} lang={lang} t={t} />
+            <SavedTrips current={{ origin, dest, budgetUSD, tier, mode }} lang={lang} t={t}
+              onLoad={(x) => loadScenario({ originId: x.origin, dest: x.dest, budgetUSD: x.budgetUSD, tier: x.tier, mode: x.mode })} />
             <AffiliateButtons t={t} />
             <AdSlot t={t} />
           </div>
         </div>
 
+        <div className="grid gap-6 lg:grid-cols-2">
+          <TripChecklist origin={origin} country={country} lang={lang} t={t} />
+          <CurrencyConverter cur={cur} lang={lang} t={t} />
+        </div>
         <PriceTags country={country} cur={cur} lang={lang} t={t} />
         <LocalGuide country={country} lang={lang} t={t} />
         <CountryGuide origin={origin} country={country} cur={cur} lang={lang} t={t} />
