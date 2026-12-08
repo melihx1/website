@@ -38,6 +38,6 @@ jobs:
           # Upload to the domain's document root (one level above the FTP
           # account's Dekbeyi landing folder). Override with the FTP_DIR repo
           # variable if the server rejects this absolute path.
-          server-dir: ${{ vars.FTP_DIR || '/home/public_html/tatilhesap.com/' }}
+          server-dir: ${{ vars.FTP_DIR || '/home/melihcan/public_html/tatilhesap.com/' }}
           # Keeps the upload fast: only changed files are sent after the first run.
           dangerous-clean-slate: false
