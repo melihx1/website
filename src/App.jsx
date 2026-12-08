@@ -21,6 +21,7 @@ import {
 import { ScrollChrome } from './components/Chrome.jsx';
 import { PageView } from './components/Pages.jsx';
 import { VisaDetail } from './components/VisaDetail.jsx';
+import { WorldMap } from './components/WorldMap.jsx';
 import { slugify } from './lib/site.js';
 import { PAGES, PAGE_KEYS } from './lib/pages.js';
 
@@ -294,7 +295,10 @@ export default function App() {
         {visaDest && <VisaDetail country={visaCountry} cur={cur} lang={lang} t={t} onCalc={() => leaveVisa(visaDest)} />}
         {!infoPage && !visaDest && <>
         {tab === 'discover' && (
-          <DiscoverPanel cur={cur} lang={lang} t={t} initialOrigin={origin} onPick={loadScenario} />
+          <div className="space-y-6">
+            <WorldMap countries={COUNTRIES} lang={lang} t={t} onPick={loadScenario} />
+            <DiscoverPanel cur={cur} lang={lang} t={t} initialOrigin={origin} onPick={loadScenario} />
+          </div>
         )}
         {tab === 'compare' && (
           <CompareView originId={origin} budgetUSD={budgetUSD} travelers={travelers} mode={mode} tier={tier}

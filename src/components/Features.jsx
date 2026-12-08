@@ -256,37 +256,64 @@ function ShareModal({ result, tier, country, cur, lang, t, onClose }) {
     // Brand
     x.fillStyle = 'rgba(255,255,255,0.85)';
     x.font = '700 42px system-ui, sans-serif';
-    x.fillText('✈  TatilHesap', W / 2, 150);
+    x.fillText('✈  TatilHesap', W / 2, 120);
     // Flag
-    x.font = '200px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
-    x.fillText(country.flag, W / 2, 430);
+    x.font = '150px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+    x.fillText(country.flag, W / 2, 310);
     // Big days/months number
     x.fillStyle = '#ff7a54';
-    x.font = '900 230px system-ui, sans-serif';
-    x.fillText(String(r.days), W / 2, 760);
+    x.font = '900 200px system-ui, sans-serif';
+    x.fillText(String(r.days), W / 2, 520);
     x.fillStyle = 'rgba(255,255,255,0.95)';
-    x.font = '800 70px system-ui, sans-serif';
-    x.fillText(unitIsMonth ? (lang === 'tr' ? 'AY' : (r.days === 1 ? 'MONTH' : 'MONTHS')) : (lang === 'tr' ? 'GÜN' : 'DAYS'), W / 2, 850);
+    x.font = '800 60px system-ui, sans-serif';
+    x.fillText(unitIsMonth ? (lang === 'tr' ? 'AY' : (r.days === 1 ? 'MONTH' : 'MONTHS')) : (lang === 'tr' ? 'GÜN' : 'DAYS'), W / 2, 595);
     // Country name
     x.fillStyle = '#fff';
-    x.font = '800 86px system-ui, sans-serif';
-    x.fillText(countryName, W / 2, 985);
+    x.font = '800 76px system-ui, sans-serif';
+    x.fillText(countryName, W / 2, 700);
     // Budget pill
     x.fillStyle = 'rgba(255,255,255,0.12)';
-    const pillW = 620, pillH = 120, pillX = (W - pillW) / 2, pillY = 1055;
-    if (x.roundRect) { x.beginPath(); x.roundRect(pillX, pillY, pillW, pillH, 60); x.fill(); }
+    const pillW = 560, pillH = 100, pillX = (W - pillW) / 2, pillY = 745;
+    if (x.roundRect) { x.beginPath(); x.roundRect(pillX, pillY, pillW, pillH, 50); x.fill(); }
     else x.fillRect(pillX, pillY, pillW, pillH);
     x.fillStyle = 'rgba(255,255,255,0.7)';
-    x.font = '600 36px system-ui, sans-serif';
-    x.fillText(lang === 'tr' ? 'BÜTÇE' : 'BUDGET', W / 2, pillY + 48);
+    x.font = '600 30px system-ui, sans-serif';
+    x.fillText(lang === 'tr' ? 'BÜTÇE' : 'BUDGET', W / 2 - 120, pillY + 63);
     x.fillStyle = '#fff';
-    x.font = '800 60px system-ui, sans-serif';
-    x.fillText(budgetStr, W / 2, pillY + 100);
+    x.font = '800 52px system-ui, sans-serif';
+    x.fillText(budgetStr, W / 2 + 70, pillY + 66);
+    // Cost breakdown panel (the one-page budget summary)
+    const money0 = (usd) => money(usd, cur, lang, { decimals: 0 });
+    const rows = [
+      [lang === 'tr' ? 'Uçak (gidiş-dönüş)' : 'Flights (round trip)', money0(result.fixed.flight)],
+      [lang === 'tr' ? 'Vize & harçlar' : 'Visa & fees', money0(result.fixed.visa + result.fixed.exitFee)],
+      [lang === 'tr' ? 'Seyahat sigortası' : 'Travel insurance', money0(result.fixed.insurance)],
+      [unitIsMonth ? (lang === 'tr' ? `Yaşam × ${r.days} ay` : `Living × ${r.days} mo`)
+        : (lang === 'tr' ? `Günlük × ${r.days} gün` : `On-ground × ${r.days} d`), money0(r.living)],
+    ];
+    let yy = 930;
+    const lx = 150, rx = W - 150;
+    for (const [label, val] of rows) {
+      x.textAlign = 'left'; x.fillStyle = 'rgba(255,255,255,0.80)'; x.font = '500 40px system-ui, sans-serif';
+      x.fillText(label, lx, yy);
+      x.textAlign = 'right'; x.fillStyle = '#fff'; x.font = '700 40px system-ui, sans-serif';
+      x.fillText(val, rx, yy);
+      yy += 66;
+    }
+    // Divider + per-person total
+    x.strokeStyle = 'rgba(255,255,255,0.18)'; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(lx, yy - 20); x.lineTo(rx, yy - 20); x.stroke();
+    yy += 36;
+    x.textAlign = 'left'; x.fillStyle = 'rgba(255,255,255,0.80)'; x.font = '600 42px system-ui, sans-serif';
+    x.fillText(lang === 'tr' ? 'Kişi başı toplam' : 'Per person total', lx, yy);
+    x.textAlign = 'right'; x.fillStyle = '#ff7a54'; x.font = '800 46px system-ui, sans-serif';
+    x.fillText(money0(r.perPersonTotal), rx, yy);
     // Footer
+    x.textAlign = 'center';
     x.fillStyle = 'rgba(255,255,255,0.55)';
     x.font = '500 34px system-ui, sans-serif';
-    x.fillText('tatilhesap.app', W / 2, 1290);
-  }, [country, r.days, budgetStr, countryName, unitIsMonth, lang]);
+    x.fillText('tatilhesap.com', W / 2, 1300);
+  }, [country, r, result.fixed, budgetStr, countryName, unitIsMonth, cur, lang]);
 
   const download = () => {
     const c = canvasRef.current;
