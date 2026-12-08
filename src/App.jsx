@@ -1,15 +1,20 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Info, MapPin, Moon, PlaneTakeoff, RefreshCw, Sun, WifiOff, User, Users, UsersRound, Wallet } from 'lucide-react';
 import { COUNTRIES, ORIGINS, findCountry } from './data/countries.js';
 import { BUDGET_PRESETS, CURRENCIES } from './data/rates.js';
 import { useRates } from './lib/useRates.js';
 import { calculate, fromUSD, isDomestic, toUSD } from './lib/calc.js';
 import { money, num } from './lib/format.js';
+import { useDynamicHead } from './lib/head.js';
 import { STRINGS } from './i18n.js';
 import CountrySelect from './components/CountrySelect.jsx';
 import FixedCosts from './components/FixedCosts.jsx';
 import { DetailPanel, TierCards } from './components/Results.jsx';
 import { AdSlot, AffiliateButtons, Faq, PriceTags, ProFeatures, UpgradeModal } from './components/Extras.jsx';
+import {
+  CountryGuide, DiscoverPanel, LocalGuide, ModeToggle, PerPersonSplit, PopularRoutes,
+  SavingsSimulator, SeoFaq, ShareButton, StatusBadges, Tabs,
+} from './components/Features.jsx';
 
 const store = {
   get(k, fallback) {
@@ -34,10 +39,35 @@ export default function App() {
   const [overrides, setOverrides] = useState({});
   const [tier, setTier] = useState('mid');
   const [proOpen, setProOpen] = useState(false);
+  const [tab, setTab] = useState('calc');
+  const [mode, setMode] = useState('trip');
   const ratesInfo = useRates();
+  const topRef = useRef(null);
 
   const t = STRINGS[lang];
   const country = findCountry(dest) ?? COUNTRIES[0];
+
+  // Dynamic SEO head (title/description/OG/Twitter/JSON-LD), per country & language.
+  useDynamicHead({
+    lang,
+    title: tab === 'discover' ? t.metaTitleHome : t.metaTitle(country.name[lang]),
+    description: tab === 'discover' ? t.metaDescHome : t.metaDesc(country.name[lang]),
+  });
+
+  // Load a saved scenario (popular route / discover pick) into the calculator.
+  const loadScenario = useCallback(({ originId, dest: d, budgetUSD: b, tier: ti, mode: m }) => {
+    if (originId) setOrigin(originId);
+    if (d) setDest(d);
+    if (ti) setTier(ti);
+    setMode(m === 'living' ? 'living' : 'trip');
+    if (Number.isFinite(b)) {
+      setBudgetUSD(b);
+      setBudgetText(String(Math.round(fromUSD(b, cur))));
+    }
+    setTab('calc');
+    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cur]);
 
   // Persist preferences.
   useEffect(() => { store.set('tr-lang', lang); document.documentElement.lang = lang; }, [lang]);
@@ -83,11 +113,12 @@ export default function App() {
     setOverrides((o) => ({ ...o, [field]: usd }));
   }, []);
 
+  const calcInputs = { budget: budgetUSD, originId: origin, country, travelers, overrides, mode };
   const result = useMemo(
-    () => calculate({ budget: budgetUSD, originId: origin, country, travelers, overrides }),
+    () => calculate(calcInputs),
     // ratesInfo affects the exit fee (TRY-denominated) when live rates arrive.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [budgetUSD, origin, country, travelers, overrides, ratesInfo],
+    [budgetUSD, origin, country, travelers, overrides, mode, ratesInfo],
   );
 
   const travelerMode = travelers === 1 ? 'solo' : travelers === 2 ? 'couple' : 'group';
@@ -130,18 +161,27 @@ export default function App() {
       </header>
 
       {/* Hero */}
-      <div className="bg-hero pb-28 pt-10 text-white sm:pt-14">
+      <div ref={topRef} className="bg-hero pb-28 pt-10 text-white sm:pt-14">
         <div className="mx-auto max-w-6xl px-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">{t.tagline}</p>
           <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{t.heroTitle}</h1>
           <p className="mt-3 max-w-2xl text-sm text-sky-100/80 sm:text-base">{t.heroSub}</p>
+          <div className="mt-5 max-w-md">
+            <Tabs tab={tab} setTab={setTab} t={t} />
+          </div>
         </div>
       </div>
 
       <main className="mx-auto -mt-20 max-w-6xl space-y-8 px-4 pb-16">
+        {tab === 'discover' && (
+          <DiscoverPanel cur={cur} lang={lang} t={t} onPick={loadScenario} />
+        )}
+        {tab === 'calc' && (
+        <div className="space-y-8">
         <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
           {/* Input panel */}
           <section className="card h-fit space-y-5 p-5 lg:sticky lg:top-20">
+            <ModeToggle mode={mode} setMode={setMode} t={t} />
             <div>
               <span className="label"><PlaneTakeoff className="mr-1 inline h-3.5 w-3.5" />{t.from}</span>
               <div className="grid grid-cols-5 gap-1.5" id="origin" role="radiogroup" aria-label={t.from}>
@@ -248,10 +288,10 @@ export default function App() {
           {/* Results */}
           <div className="space-y-6">
             <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-white/95 px-4 py-3 text-sm font-semibold shadow-card dark:bg-ocean-900/80">
-              <span className="text-lg">{ORIGINS.find((o) => o.id === origin)?.flag}</span>
+              <span className="text-lg" role="img" aria-label={ORIGINS.find((o) => o.id === origin)?.name[lang]}>{ORIGINS.find((o) => o.id === origin)?.flag}</span>
               <span>{ORIGINS.find((o) => o.id === origin)?.name[lang]}</span>
-              <span className="text-slate-400">→</span>
-              <span className="text-lg">{country.flag}</span>
+              <span className="text-slate-400" aria-hidden="true">→</span>
+              <span className="text-lg" role="img" aria-label={country.name[lang]}>{country.flag}</span>
               <span>{country.name[lang]}</span>
               <span className="ml-auto flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                 <Info className="h-3.5 w-3.5" />
@@ -259,17 +299,29 @@ export default function App() {
               </span>
             </div>
 
+            <StatusBadges origin={origin} country={country} lang={lang} t={t} />
             <TierCards result={result} selected={tier} onSelect={setTier} country={country} cur={cur} lang={lang} t={t} />
+            <PerPersonSplit result={result} tier={tier} cur={cur} lang={lang} t={t} />
             <DetailPanel result={result} tier={tier} cur={cur} lang={lang} t={t} />
+            {mode === 'trip' && <SavingsSimulator baseResult={result} inputs={calcInputs} tier={tier} cur={cur} lang={lang} t={t} />}
+            <ShareButton result={result} tier={tier} origin={origin} country={country} cur={cur} lang={lang} t={t} />
             <AffiliateButtons t={t} />
             <AdSlot t={t} />
           </div>
         </div>
 
         <PriceTags country={country} cur={cur} lang={lang} t={t} />
+        <LocalGuide country={country} lang={lang} t={t} />
+        <CountryGuide origin={origin} country={country} cur={cur} lang={lang} t={t} />
         <ProFeatures onUpgrade={() => setProOpen(true)} t={t} />
         <AdSlot t={t} />
         <Faq t={t} />
+        </div>
+        )}
+
+        {/* Always visible (both tabs) for SEO & discovery */}
+        <PopularRoutes lang={lang} t={t} onPick={loadScenario} />
+        <SeoFaq lang={lang} t={t} />
       </main>
 
       <footer className="border-t border-slate-200 py-8 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">

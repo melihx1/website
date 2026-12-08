@@ -1,4 +1,4 @@
-import { AlertTriangle, Backpack, BedDouble, Bus, Gem, Hotel, PartyPopper, Plane, ShieldCheck, Stamp, Ticket, Utensils, Wallet } from 'lucide-react';
+import { AlertTriangle, Backpack, BedDouble, Bus, Gem, Hotel, Home, PartyPopper, Plane, Plug, ShieldCheck, ShoppingCart, Stamp, Ticket, Utensils, Wallet, Wifi } from 'lucide-react';
 import { TIERS } from '../lib/calc.js';
 import { money, moneyCeil, num } from '../lib/format.js';
 
@@ -29,7 +29,7 @@ function TierCard({ tier, r, result, selected, onSelect, country, cur, lang, t }
         <div className={`min-w-0 flex-1 ${selected ? 'pr-14' : ''}`}>
           <h3 className="font-bold">{info.name}</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            {money(r.daily.total, cur, lang)} {t.perDay}
+            {money(r.daily.total, cur, lang)} {r.unit === 'month' ? t.perMonth : t.perDay}
           </p>
         </div>
         {selected && (
@@ -44,7 +44,9 @@ function TierCard({ tier, r, result, selected, onSelect, country, cur, lang, t }
           <>
             {lang === 'en' && <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t.daysLabel}</p>}
             <p className={`text-4xl font-extrabold tracking-tight sm:text-5xl ${s.accent}`}>
-              {lang === 'tr' ? `${num(r.days, lang)} Gün` : t.daysEnough(r.days)}
+              {r.unit === 'month'
+                ? (lang === 'tr' ? `${num(r.days, lang)} Ay` : t.monthsEnough(r.days))
+                : (lang === 'tr' ? `${num(r.days, lang)} Gün` : t.daysEnough(r.days))}
             </p>
             {lang === 'tr' && <p className="text-sm font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Yeter</p>}
             {r.exceedsStay && (
@@ -61,7 +63,9 @@ function TierCard({ tier, r, result, selected, onSelect, country, cur, lang, t }
               <AlertTriangle className="h-4 w-4" /> {t.shortTitle}
             </p>
             <p className="mt-1 text-rose-700/90 dark:text-rose-200/90">
-              {r.status === 'short' ? t.shortFixed(moneyCeil(r.shortfall, cur, lang)) : t.shortDay(moneyCeil(r.shortfall, cur, lang))}
+              {r.status === 'short'
+                ? t.shortFixed(moneyCeil(r.shortfall, cur, lang))
+                : (r.unit === 'month' ? t.shortMonth : t.shortDay)(moneyCeil(r.shortfall, cur, lang))}
             </p>
           </div>
         )}
@@ -76,7 +80,7 @@ function TierCard({ tier, r, result, selected, onSelect, country, cur, lang, t }
       <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{info.desc}</p>
       <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs dark:border-white/10">
         <span className="text-slate-500 dark:text-slate-400">
-          {money(r.perPersonDaily, cur, lang)} {t.perPersonDay}
+          {money(r.perPersonDaily, cur, lang)} {r.unit === 'month' ? t.perPersonMonth : t.perPersonDay}
         </span>
         <span className={`font-semibold ${s.accent} group-hover:underline`}>{t.viewDetails} →</span>
       </div>
@@ -110,10 +114,17 @@ const SEGMENTS = [
   { key: 'visa', icon: Stamp, color: 'bg-ocean-500', group: 'fixed' },
   { key: 'exitFee', icon: Ticket, color: 'bg-ocean-400', group: 'fixed' },
   { key: 'insurance', icon: ShieldCheck, color: 'bg-sky-300', group: 'fixed' },
-  { key: 'lodging', icon: BedDouble, color: 'bg-emerald-600', group: 'living' },
-  { key: 'food', icon: Utensils, color: 'bg-emerald-500', group: 'living' },
-  { key: 'transport', icon: Bus, color: 'bg-teal-400', group: 'living' },
-  { key: 'activities', icon: PartyPopper, color: 'bg-lime-400', group: 'living' },
+  // Trip-mode living parts
+  { key: 'lodging', icon: BedDouble, color: 'bg-emerald-600', group: 'living', suffix: 'nightly' },
+  { key: 'food', icon: Utensils, color: 'bg-emerald-500', group: 'living', suffix: 'daily' },
+  { key: 'activities', icon: PartyPopper, color: 'bg-lime-400', group: 'living', suffix: 'daily' },
+  // Living-mode parts
+  { key: 'rent', icon: Home, color: 'bg-emerald-600', group: 'living', suffix: 'monthly' },
+  { key: 'utilities', icon: Plug, color: 'bg-emerald-500', group: 'living', suffix: 'monthly' },
+  { key: 'internet', icon: Wifi, color: 'bg-teal-500', group: 'living', suffix: 'monthly' },
+  { key: 'groceries', icon: ShoppingCart, color: 'bg-lime-500', group: 'living', suffix: 'monthly' },
+  // Shared by both
+  { key: 'transport', icon: Bus, color: 'bg-teal-400', group: 'living', suffix: 'daily' },
 ];
 
 export function DetailPanel({ result, tier, cur, lang, t }) {
@@ -154,8 +165,9 @@ export function DetailPanel({ result, tier, cur, lang, t }) {
               </span>
             </div>
             <ul className="space-y-1.5 text-sm">
-              {SEGMENTS.filter((s) => s.group === g && (g === 'living' || values[s.key] > 0.004)).map((s) => {
+              {SEGMENTS.filter((s) => s.group === g && (g === 'fixed' ? values[s.key] > 0.004 : r.daily[s.key] != null)).map((s) => {
                 const Icon = s.icon;
+                const suffix = s.suffix === 'nightly' ? t.nightly : s.suffix === 'monthly' ? t.perMonthShort : t.daily;
                 return (
                   <li key={s.key} className="flex items-center gap-2">
                     <span className={`h-2.5 w-2.5 rounded-full ${s.color}`} />
@@ -163,8 +175,7 @@ export function DetailPanel({ result, tier, cur, lang, t }) {
                     <span className="flex-1 text-slate-600 dark:text-slate-300">{t[s.key]}</span>
                     {g === 'living' && (
                       <span className="text-xs text-slate-400 tabular-nums">
-                        {money(r.daily[s.key], cur, lang)}
-                        {s.key === 'lodging' ? t.nightly : t.daily}
+                        {money(r.daily[s.key], cur, lang)}{suffix}
                       </span>
                     )}
                     <span className="w-24 text-right font-semibold tabular-nums">{money(values[s.key], cur, lang, { decimals: 0 })}</span>

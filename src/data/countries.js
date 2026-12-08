@@ -234,5 +234,17 @@ export const COUNTRIES = [
   },
 ];
 
+// Merge the additional data layer (visa status inputs, season, monthly living,
+// local guide) onto each country. Purely additive — numeric core is unchanged.
+import { EXTRA } from './extra.js';
+for (const c of COUNTRIES) {
+  const e = EXTRA[c.id] ?? {};
+  c.voa = e.voa ?? false;
+  c.idCardTR = e.idCardTR ?? false;
+  c.season = e.season ?? { save: 20, months: { en: 'the low season', tr: 'düşük sezon' } };
+  c.monthly = e.monthly ?? { rent: 800, utilities: 120, internet: 30, groceries: 300 };
+  c.guide = e.guide ?? null;
+}
+
 export const findCountry = (id) => COUNTRIES.find((c) => c.id === id);
 export const findOrigin = (id) => ORIGINS.find((o) => o.id === id);
