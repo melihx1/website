@@ -22,6 +22,7 @@ import { ScrollChrome } from './components/Chrome.jsx';
 import { PageView } from './components/Pages.jsx';
 import { VisaDetail } from './components/VisaDetail.jsx';
 import { WorldMap } from './components/WorldMap.jsx';
+import { RoutePlanner } from './components/RoutePlanner.jsx';
 import { slugify } from './lib/site.js';
 import { PAGES, PAGE_KEYS } from './lib/pages.js';
 
@@ -303,6 +304,9 @@ export default function App() {
         {tab === 'compare' && (
           <CompareView originId={origin} budgetUSD={budgetUSD} travelers={travelers} mode={mode} tier={tier}
             overrides={overrides} cur={cur} lang={lang} t={t} initialDest={dest} />
+        )}
+        {tab === 'route' && (
+          <RoutePlanner initialOrigin={origin === 'GLOBAL' ? 'TR' : origin} cur={cur} lang={lang} t={t} />
         )}
         {tab === 'calc' && (
         <div className="space-y-8">

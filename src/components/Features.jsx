@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle, ArrowRight, BadgeCheck, CalendarDays, CalendarRange, Check, ChevronDown, Compass,
   Copy, CreditCard, Download, Hand, Home, Image as ImageIcon, PlaneLanding, Scale, Search, Share2, Sparkles,
-  Sun, TrendingUp, User, Users, UsersRound, Wallet, X,
+  Route, Sun, TrendingUp, User, Users, UsersRound, Wallet, X,
 } from 'lucide-react';
 import { COUNTRIES, ORIGINS, findOrigin } from '../data/countries.js';
 import { CONTINENTS } from '../data/geo.js';
@@ -23,6 +23,7 @@ export function Tabs({ tab, setTab, t }) {
     { id: 'calc', icon: Wallet, label: t.tabCalc },
     { id: 'discover', icon: Compass, label: t.tabDiscover },
     { id: 'compare', icon: Scale, label: t.tabCompare },
+    { id: 'route', icon: Route, label: t.tabRoute },
   ];
   return (
     <div className="flex gap-1 rounded-2xl bg-white/10 p-1 backdrop-blur" role="tablist">
