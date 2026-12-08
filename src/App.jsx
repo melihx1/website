@@ -1,0 +1,284 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Info, MapPin, Moon, PlaneTakeoff, RefreshCw, Sun, User, Users, UsersRound, Wallet } from 'lucide-react';
+import { COUNTRIES, ORIGINS, findCountry } from './data/countries.js';
+import { BUDGET_PRESETS, CURRENCIES, LIVE_RATES_ENDPOINT, RATES_UPDATED } from './data/rates.js';
+import { calculate, fromUSD, isDomestic, toUSD } from './lib/calc.js';
+import { money, num } from './lib/format.js';
+import { STRINGS } from './i18n.js';
+import CountrySelect from './components/CountrySelect.jsx';
+import FixedCosts from './components/FixedCosts.jsx';
+import { DetailPanel, TierCards } from './components/Results.jsx';
+import { AdSlot, AffiliateButtons, Faq, PriceTags, ProFeatures, UpgradeModal } from './components/Extras.jsx';
+
+const store = {
+  get(k, fallback) {
+    try { const v = localStorage.getItem(k); return v == null ? fallback : JSON.parse(v); } catch { return fallback; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ }
+  },
+};
+
+const browserTR = typeof navigator !== 'undefined' && /^tr\b/i.test(navigator.language || '');
+const ROUTE_FIELDS = ['flight', 'visa', 'insurance'];
+
+export default function App() {
+  const [lang, setLang] = useState(() => store.get('tr-lang', browserTR ? 'tr' : 'en'));
+  const [cur, setCur] = useState(() => store.get('tr-cur', browserTR ? 'TRY' : 'USD'));
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const [origin, setOrigin] = useState(() => store.get('tr-origin', browserTR ? 'TR' : 'GLOBAL'));
+  const [dest, setDest] = useState(() => store.get('tr-dest', 'GE'));
+  const [budgetUSD, setBudgetUSD] = useState(() => store.get('tr-budget', 1500));
+  const [travelers, setTravelers] = useState(() => store.get('tr-travelers', 1));
+  const [overrides, setOverrides] = useState({});
+  const [tier, setTier] = useState('mid');
+  const [proOpen, setProOpen] = useState(false);
+  const [ratesInfo, setRatesInfo] = useState({ date: RATES_UPDATED, live: false });
+
+  const t = STRINGS[lang];
+  const country = findCountry(dest) ?? COUNTRIES[0];
+
+  // Persist preferences.
+  useEffect(() => { store.set('tr-lang', lang); document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => store.set('tr-cur', cur), [cur]);
+  useEffect(() => store.set('tr-origin', origin), [origin]);
+  useEffect(() => store.set('tr-dest', dest), [dest]);
+  useEffect(() => store.set('tr-budget', budgetUSD), [budgetUSD]);
+  useEffect(() => store.set('tr-travelers', travelers), [travelers]);
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    try { localStorage.setItem('tr-theme', dark ? 'dark' : 'light'); } catch { /* ignore */ }
+  }, [dark]);
+
+  // Route-specific overrides (flight/visa/insurance) reset when the route changes; exit fee edits are kept.
+  useEffect(() => {
+    setOverrides((o) => Object.fromEntries(Object.entries(o).filter(([k]) => !ROUTE_FIELDS.includes(k))));
+  }, [origin, dest]);
+
+  // Optional live FX: set LIVE_RATES_ENDPOINT in src/data/rates.js.
+  useEffect(() => {
+    if (!LIVE_RATES_ENDPOINT) return;
+    fetch(LIVE_RATES_ENDPOINT)
+      .then((r) => r.json())
+      .then((data) => {
+        for (const code of ['EUR', 'GBP', 'TRY']) {
+          const v = Number(data?.rates?.[code]);
+          if (v > 0) CURRENCIES[code].rate = v;
+        }
+        setRatesInfo({ date: new Date().toISOString().slice(0, 10), live: true });
+      })
+      .catch(() => { /* keep built-in rates */ });
+  }, []);
+
+  // Budget text shown in the input, in the active currency. USD is the source of truth.
+  const [budgetText, setBudgetText] = useState(() => String(Math.round(fromUSD(budgetUSD, cur))));
+  useEffect(() => {
+    setBudgetText(budgetUSD > 0 ? String(Math.round(fromUSD(budgetUSD, cur))) : '');
+    // Only re-sync when the currency (or live rate) changes, not while typing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cur, ratesInfo]);
+
+  const onBudgetInput = (raw) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 10);
+    setBudgetText(digits);
+    setBudgetUSD(digits === '' ? 0 : toUSD(Number(digits), cur));
+  };
+  const setPreset = (v) => {
+    setBudgetText(String(v));
+    setBudgetUSD(toUSD(v, cur));
+  };
+
+  const setOverride = useCallback((field, usd) => {
+    setOverrides((o) => ({ ...o, [field]: usd }));
+  }, []);
+
+  const result = useMemo(
+    () => calculate({ budget: budgetUSD, originId: origin, country, travelers, overrides }),
+    // ratesInfo affects the exit fee (TRY-denominated) when live rates arrive.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [budgetUSD, origin, country, travelers, overrides, ratesInfo],
+  );
+
+  const travelerMode = travelers === 1 ? 'solo' : travelers === 2 ? 'couple' : 'group';
+  const domestic = isDomestic(origin, country);
+  const currentPreset = Number(budgetText);
+
+  return (
+    <div className="min-h-screen">
+      {/* Header */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-ocean-900/90 text-white backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
+          <a href="#" className="flex items-center gap-2 font-extrabold tracking-tight">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500 text-ocean-950">
+              <PlaneTakeoff className="h-5 w-5" />
+            </span>
+            <span className="text-lg">Trip<span className="text-emerald-400">Runway</span></span>
+          </a>
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+            <div className="flex rounded-full bg-white/10 p-0.5 text-xs font-bold ring-1 ring-emerald-400/50" role="group" aria-label={t.language}>
+              {['en', 'tr'].map((l) => (
+                <button key={l} type="button" onClick={() => setLang(l)} aria-pressed={lang === l}
+                  className={`rounded-full px-2.5 py-1 transition sm:px-3 ${lang === l ? 'bg-emerald-400 text-ocean-950' : 'text-white/70 hover:text-white'}`}>
+                  {l.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <label className="sr-only" htmlFor="currency">{t.currency}</label>
+            <select id="currency" value={cur} onChange={(e) => setCur(e.target.value)}
+              className="rounded-full border-0 bg-white/10 py-1.5 pl-3 pr-7 text-xs font-bold text-white outline-none ring-1 ring-white/15 focus:ring-emerald-400 [&>option]:text-slate-900">
+              {Object.values(CURRENCIES).map((c) => (
+                <option key={c.code} value={c.code}>{c.symbol} {c.code}</option>
+              ))}
+            </select>
+            <button type="button" onClick={() => setDark((d) => !d)} aria-label={t.theme} title={t.theme}
+              className="grid h-8 w-8 place-items-center rounded-full bg-white/10 ring-1 ring-white/15 transition hover:bg-white/20">
+              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <div className="bg-hero pb-28 pt-10 text-white sm:pt-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">{t.tagline}</p>
+          <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{t.heroTitle}</h1>
+          <p className="mt-3 max-w-2xl text-sm text-sky-100/80 sm:text-base">{t.heroSub}</p>
+        </div>
+      </div>
+
+      <main className="mx-auto -mt-20 max-w-6xl space-y-8 px-4 pb-16">
+        <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
+          {/* Input panel */}
+          <section className="card h-fit space-y-5 p-5 lg:sticky lg:top-20">
+            <div>
+              <span className="label"><PlaneTakeoff className="mr-1 inline h-3.5 w-3.5" />{t.from}</span>
+              <div className="grid grid-cols-5 gap-1.5" id="origin" role="radiogroup" aria-label={t.from}>
+                {ORIGINS.map((o) => (
+                  <button key={o.id} type="button" role="radio" aria-checked={origin === o.id} onClick={() => setOrigin(o.id)}
+                    title={o.name[lang]}
+                    className={`flex flex-col items-center gap-0.5 rounded-xl border px-1 py-2 text-[10px] font-semibold leading-tight transition ${
+                      origin === o.id ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200' : 'border-slate-200 hover:border-emerald-300 dark:border-white/10'
+                    }`}>
+                    <span className="text-xl leading-none">{o.flag}</span>
+                    <span className="w-full truncate text-center">{o.id === 'GLOBAL' ? 'Global' : o.name[lang]}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="label" htmlFor="dest"><MapPin className="mr-1 inline h-3.5 w-3.5" />{t.to}</label>
+              <CountrySelect id="dest" countries={COUNTRIES} value={dest} onChange={setDest} lang={lang} t={t} />
+            </div>
+
+            <div>
+              <label className="label" htmlFor="budget"><Wallet className="mr-1 inline h-3.5 w-3.5" />{t.budget}</label>
+              <div className="relative">
+                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg font-bold text-slate-400">{CURRENCIES[cur].symbol}</span>
+                <input id="budget" inputMode="numeric" autoComplete="off" value={budgetText} placeholder="0"
+                  onChange={(e) => onBudgetInput(e.target.value)}
+                  className="field py-3 pl-10 text-2xl font-extrabold tabular-nums" />
+              </div>
+              <p className="mt-1 text-xs text-slate-400">
+                {budgetUSD > 0 && cur !== 'USD' ? `≈ ${money(budgetUSD, 'USD', lang, { decimals: 0 })} · ` : ''}{t.budgetHint}
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {BUDGET_PRESETS[cur].map((v) => (
+                  <button key={v} type="button" onClick={() => setPreset(v)}
+                    className={`chip ${currentPreset === v ? 'chip-on' : 'chip-off'}`}>
+                    {CURRENCIES[cur].symbol}{num(v, lang)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <span className="label">{t.travelers}</span>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { id: 'solo', icon: User, n: 1, label: t.solo },
+                  { id: 'couple', icon: Users, n: 2, label: t.couple },
+                  { id: 'group', icon: UsersRound, n: 4, label: t.group },
+                ].map(({ id, icon: Icon, n, label }) => (
+                  <button key={id} type="button" aria-pressed={travelerMode === id}
+                    onClick={() => travelerMode !== id && setTravelers(n)}
+                    className={`flex flex-col items-center gap-1 rounded-xl border py-2.5 text-xs font-semibold transition ${
+                      travelerMode === id ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200' : 'border-slate-200 hover:border-emerald-300 dark:border-white/10'
+                    }`}>
+                    <Icon className="h-4 w-4" />{label}
+                  </button>
+                ))}
+              </div>
+              {travelerMode === 'group' && (
+                <div className="mt-2.5 flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-white/5">
+                  <span className="text-sm font-medium">{t.groupSize}</span>
+                  <div className="flex items-center gap-2">
+                    <button type="button" aria-label="-" onClick={() => setTravelers((n) => Math.max(3, n - 1))}
+                      disabled={travelers <= 3}
+                      className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 font-bold disabled:opacity-40 dark:border-white/10">−</button>
+                    <span className="w-6 text-center font-bold tabular-nums">{travelers}</span>
+                    <button type="button" aria-label="+" onClick={() => setTravelers((n) => Math.min(12, n + 1))}
+                      disabled={travelers >= 12}
+                      className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 font-bold disabled:opacity-40 dark:border-white/10">+</button>
+                  </div>
+                </div>
+              )}
+              {travelers > 1 && <p className="mt-1.5 text-xs text-slate-400">{t.sharingNote}</p>}
+            </div>
+
+            <FixedCosts perPerson={result.perPerson} overrides={overrides} setOverride={setOverride}
+              showExitFee={origin === 'TR'} domestic={domestic} travelers={result.travelers}
+              totalUSD={result.fixed.total} cur={cur} lang={lang} t={t} />
+
+            <div className="flex items-start gap-2 rounded-xl bg-ocean-50 p-3 text-xs text-ocean-800 dark:bg-white/5 dark:text-sky-200">
+              <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <div>
+                <span className="mr-1.5 inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 font-bold text-emerald-700 dark:text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  {ratesInfo.live ? t.liveRates : t.ratesUpdated}: {new Date(ratesInfo.date).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                </span>
+                <p className="mt-1.5 leading-relaxed">
+                  1 USD = {Object.values(CURRENCIES).filter((c) => c.code !== 'USD').map((c) => `${c.symbol}${num(c.rate, lang)}`).join(' · ')}
+                </p>
+                <p className="mt-1 leading-relaxed text-ocean-700/80 dark:text-sky-200/70">{t.ratesNote}</p>
+              </div>
+            </div>
+          </section>
+
+          {/* Results */}
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-white/95 px-4 py-3 text-sm font-semibold shadow-card dark:bg-ocean-900/80">
+              <span className="text-lg">{ORIGINS.find((o) => o.id === origin)?.flag}</span>
+              <span>{ORIGINS.find((o) => o.id === origin)?.name[lang]}</span>
+              <span className="text-slate-400">→</span>
+              <span className="text-lg">{country.flag}</span>
+              <span>{country.name[lang]}</span>
+              <span className="ml-auto flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                <Info className="h-3.5 w-3.5" />
+                {result.travelers} × · {money(result.budget, cur, lang, { decimals: 0 })}
+              </span>
+            </div>
+
+            <TierCards result={result} selected={tier} onSelect={setTier} country={country} cur={cur} lang={lang} t={t} />
+            <DetailPanel result={result} tier={tier} cur={cur} lang={lang} t={t} />
+            <AffiliateButtons originId={origin} country={country} travelers={result.travelers} t={t} />
+            <AdSlot t={t} />
+          </div>
+        </div>
+
+        <PriceTags country={country} cur={cur} lang={lang} t={t} />
+        <ProFeatures onUpgrade={() => setProOpen(true)} t={t} />
+        <AdSlot t={t} />
+        <Faq t={t} />
+      </main>
+
+      <footer className="border-t border-slate-200 py-8 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+        <p className="font-bold text-slate-700 dark:text-slate-200">Trip<span className="text-emerald-500">Runway</span> © {new Date().getFullYear()}</p>
+        <p className="mx-auto mt-1 max-w-xl px-4">{t.footer}</p>
+      </footer>
+
+      <UpgradeModal open={proOpen} onClose={() => setProOpen(false)} t={t} />
+    </div>
+  );
+}

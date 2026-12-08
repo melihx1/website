@@ -1,0 +1,30 @@
+# TripRunway — Global Travel Budget & Trip Length Calculator
+
+A bilingual (EN / TR) single-page app. It works out how many days a budget covers in 19 destinations, in three travel styles: Backpacker, Comfort and VIP.
+
+**Stack:** React 18 · Vite · Tailwind CSS 3 · Lucide React. No backend.
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build → dist/
+npm test         # calculation unit tests
+```
+
+## How the calculation works
+1. **Fixed costs (per person × travelers):** round-trip flight (by origin), visa (by origin passport), Türkiye exit fee (1,250 TL in 2026, only when departing from Türkiye) and travel insurance. All of them can be edited in the "Fixed costs" drawer.
+2. **Daily cost (group):** lodging + food + local transport + activities. Each day includes one night of accommodation.
+   - Mid/lux rooms hold 2 people (⌈n/2⌉ rooms). Two or more backpackers move from dorm beds to shared budget rooms (1.6× a bed).
+   - On comfort trips, taxis are shared (each extra person adds 60%). On VIP trips, one private car carries up to 4 people.
+3. `days = floor((budget − fixed) / daily)`. Edge cases: no budget, budget below the fixed costs (shows the shortfall), and fixed costs covered but not a full day.
+
+## Where to configure things
+| What | File |
+|---|---|
+| Country data (USD) | `src/data/countries.js` |
+| FX rates, exit fee, live-rate endpoint | `src/data/rates.js` (`LIVE_RATES_ENDPOINT`) |
+| Skyscanner / Booking affiliate IDs, AdSense client | `src/config.js` |
+| UI copy (EN/TR) | `src/i18n.js` |
+| Calculation engine | `src/lib/calc.js` |
+
+All prices are estimates. Check visa rules and live prices before you book.
