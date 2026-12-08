@@ -329,8 +329,8 @@ function ShareModal({ result, tier, country, cur, lang, t, onClose }) {
 
 /* 1 (cont.) — Discover by budget panel */
 const STYLE_ICONS = { eco: '🎒', mid: '🏨', lux: '💎' };
-export function DiscoverPanel({ cur, lang, t, onPick }) {
-  const [origin, setOrigin] = useState('GLOBAL');
+export function DiscoverPanel({ cur, lang, t, initialOrigin = 'GLOBAL', onPick }) {
+  const [origin, setOrigin] = useState(initialOrigin);
   const [budgetUSD, setBudgetUSD] = useState(1500);
   const [budgetText, setBudgetText] = useState(() => String(Math.round(1500 * CURRENCIES[cur].rate)));
   // Kept as a string so the field can be emptied and typed freely (no snap-to-0).

@@ -174,7 +174,7 @@ export default function App() {
 
       <main className="mx-auto -mt-20 max-w-6xl space-y-8 px-4 pb-16">
         {tab === 'discover' && (
-          <DiscoverPanel cur={cur} lang={lang} t={t} onPick={loadScenario} />
+          <DiscoverPanel cur={cur} lang={lang} t={t} initialOrigin={origin} onPick={loadScenario} />
         )}
         {tab === 'calc' && (
         <div className="space-y-8">
