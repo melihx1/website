@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { COUNTRIES } from './src/data/countries.js';
 import { SITE_URL, slugify } from './src/lib/site.js';
-import { countryLandingHtml, homeLandingHtml, staticPageHtml, staticVisaHtml, staticBlogHtml, staticGuideHtml } from './src/lib/landing.js';
+import { countryLandingHtml, homeLandingHtml, staticPageHtml, staticVisaHtml, staticBlogHtml, staticGuideHtml, faqJsonLd } from './src/lib/landing.js';
 import { PAGES } from './src/lib/pages.js';
 import { GUIDES } from './src/lib/guides.js';
 
@@ -151,7 +151,7 @@ function seoPages() {
           .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(g.desc.en)}$2`)
           .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
           .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(g.desc.en)}$2`)
-          .replace('</head>', `  <script>window.__BLOG__=${JSON.stringify(g.slug)};</script>\n  </head>`)
+          .replace('</head>', `  <script>window.__BLOG__=${JSON.stringify(g.slug)};</script>\n  ${faqJsonLd(g.slug)}\n  </head>`)
           .replace('<div id="root"></div>', `<div id="root">${staticGuideHtml(g.slug)}</div>`);
         const dest = resolve(root, 'blog', g.slug, 'index.html');
         mkdirSync(dirname(dest), { recursive: true });

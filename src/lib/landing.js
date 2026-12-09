@@ -139,6 +139,11 @@ export function staticGuideHtml(slug) {
   const render = (lang) => g.blocks.map((b) => {
     if (b.h) return `<h2>${esc(b.h[lang])}</h2>`;
     if (b.list) return `<ul>${b.list[lang].map((li) => `<li>${esc(li)}</li>`).join('')}</ul>`;
+    if (b.table) {
+      const tb = b.table[lang];
+      return `<table><thead><tr>${tb.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+    if (b.faq) return b.faq[lang].map((f) => `<h3>${esc(f.q)}</h3>\n    <p>${esc(f.a)}</p>`).join('\n    ');
     if (b.links) return `<ul>${b.links[lang].map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a></li>`).join('')}</ul>`;
     return `<p>${esc(b.p[lang])}</p>`;
   }).join('\n    ');
@@ -152,6 +157,27 @@ export function staticGuideHtml(slug) {
   ${render('tr')}</div>
   <p><a href="../">← TatilHesap</a></p>
 </div>`;
+}
+
+/** FAQPage JSON-LD for a guide's FAQ block (EN), for rich results / "People also ask".
+ *  Returns a ready <script> tag, or '' when the guide has no FAQ. */
+export function faqJsonLd(slug) {
+  const g = findGuide(slug);
+  if (!g) return '';
+  const faqBlock = g.blocks.find((b) => b.faq);
+  if (!faqBlock) return '';
+  const items = faqBlock.faq.en || [];
+  if (!items.length) return '';
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }
 
 /** Static content for an info page (About / Contact / Privacy), bilingual. */

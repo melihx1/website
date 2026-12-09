@@ -13,6 +13,35 @@ function Block({ b, lang }) {
       {b.list[lang].map((li, i) => <li key={i}>{li}</li>)}
     </ul>
   );
+  // Comparison table block.
+  if (b.table) {
+    const tb = b.table[lang];
+    return (
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-sm">
+          <thead>
+            <tr>{tb.head.map((h, i) => <th key={i} className="border-b-2 border-sunset-200 px-3 py-2 text-left font-bold dark:border-sunset-500/30">{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {tb.rows.map((r, i) => (
+              <tr key={i}>{r.map((c, j) => <td key={j} className="border-b border-slate-100 px-3 py-2 text-slate-600 dark:border-white/5 dark:text-slate-300">{c}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  // FAQ block — collapsible, targets Google's "People also ask".
+  if (b.faq) return (
+    <div className="space-y-2.5">
+      {b.faq[lang].map((f, i) => (
+        <details key={i} className="rounded-xl border border-slate-200 p-3 dark:border-white/10">
+          <summary className="cursor-pointer font-semibold text-slate-800 dark:text-slate-100">{f.q}</summary>
+          <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
   // Internal links block — real crawlable <a href> so Google can follow them.
   if (b.links) return (
     <ul className="space-y-1.5 border-l-2 border-sunset-200 pl-4 dark:border-sunset-500/30">
