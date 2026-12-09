@@ -243,6 +243,156 @@ export const GUIDES = [
       } },
     ],
   },
+  {
+    slug: 'where-to-travel-on-1500-dollars-from-turkiye-2026-12-09',
+    date: '2026-12-09',
+    title: { en: 'Where to Travel on $1500 from Türkiye', tr: '1500 Dolara Nereye Tatil Yapılır (Türkiye’den)' },
+    desc: {
+      en: 'Where to travel on $1500 from Türkiye: Georgia, Vietnam and Thailand compared — how many days you get, what to see, what to eat and daily costs.',
+      tr: '1500 dolara Türkiye’den nereye tatil yapılır: Gürcistan, Vietnam ve Tayland karşılaştırması — kaç gün kalırsın, ne gezilir, ne yenir ve günlük masraf.',
+    },
+    blocks: [
+      { p: { en: 'With $1500 from Türkiye you can travel comfortably for roughly 8–18 days, depending on the destination. The money stretches furthest in Georgia (close, so little goes to the flight), Vietnam and Thailand (long flights but very cheap days). Below we show how many days $1500 buys in each, plus what to see, what to eat and the daily cost.', tr: '1500 dolarla Türkiye’den, ülkeye göre kabaca 8–18 gün rahat tatil yapabilirsin. Para en çok Gürcistan (yakın, uçağa az gider), Vietnam ve Tayland’da (uzun uçuş ama çok ucuz günler) uzar. Aşağıda 1500 doların her birinde kaç gün aldığını; ayrıca ne gezilir, ne yenir ve günlük masrafı gösteriyoruz.' } },
+
+      { h: { en: 'How many days does $1500 last abroad?', tr: '1500 dolar yurt dışında kaç gün yeter?' } },
+      { p: { en: 'The rule is simple: subtract the round-trip flight, visa and insurance from $1500, then divide the rest by the daily cost. A nearby country like Georgia loses little to the flight, so almost all $1500 becomes on-ground days; a far country like Thailand loses more to the ticket but makes it back with very cheap days over a longer stay.', tr: 'Kural basit: 1500 dolardan gidiş-dönüş uçağı, vizeyi ve sigortayı düş, kalanı günlük masrafa böl. Gürcistan gibi yakın bir ülke uçağa az kaptırır, yani 1500 doların neredeyse tamamı sahadaki günlere döner; Tayland gibi uzak bir ülke bilete daha çok kaptırır ama uzun kalışta çok ucuz günlerle bunu geri kazandırır.' } },
+
+      { h: { en: 'Georgia: the most days for $1500', tr: 'Gürcistan: 1500 dolara en çok gün' } },
+      { p: { en: 'Visa-free and a short flight, Georgia is where $1500 lasts longest — often 14–18 days in comfort. What to see: Tbilisi’s old town and sulfur baths, the Narikala fortress cable car, and a day trip to Kazbegi’s mountains. What to eat: khinkali (soup dumplings), khachapuri (cheese bread) and Georgian wine. Daily cost: about $25–40 per person.', tr: 'Vizesiz ve kısa uçuşuyla Gürcistan, 1500 doların en uzun gittiği yer — çoğu zaman konforlu 14–18 gün. Ne gezilir: Tiflis’in eski şehri ve kükürtlü hamamları, Narikala kalesi teleferiği ve Kazbegi dağlarına günübirlik tur. Ne yenir: hinkali (çorbalı mantı), haçapuri (peynirli ekmek) ve Gürcü şarabı. Günlük masraf: kişi başı yaklaşık 25–40$.' } },
+
+      { h: { en: 'Vietnam: long trip, tiny daily budget', tr: 'Vietnam: uzun gezi, minik günlük bütçe' } },
+      { p: { en: 'The flight is long, but Vietnam has some of the lowest daily costs anywhere, so $1500 still buys a rich 10–14 day trip. What to see: Hanoi’s old quarter, a Ha Long Bay cruise, the lanterns of Hoi An. What to eat: pho, banh mi and egg coffee — street meals are often $1.5–3. Daily cost: about $25–35 per person.', tr: 'Uçuş uzun ama Vietnam’ın günlük masrafı dünyanın en düşüklerinden, yani 1500 dolar yine de dolu dolu 10–14 günlük bir gezi alır. Ne gezilir: Hanoi’nin eski mahallesi, Ha Long Körfezi teknesi, Hoi An’ın fenerleri. Ne yenir: pho, banh mi ve yumurtalı kahve — sokak yemekleri çoğu zaman 1,5–3$. Günlük masraf: kişi başı yaklaşık 25–35$.' } },
+
+      { h: { en: 'Thailand: beaches on a mid budget', tr: 'Tayland: orta bütçeyle plajlar' } },
+      { p: { en: 'Thailand balances a long flight with cheap, fun days, so $1500 is good for about 8–12 days including islands. What to see: Bangkok’s temples and markets, Chiang Mai’s old city, a beach stop on Krabi. What to eat: pad thai, green curry and mango sticky rice. Daily cost: about $25–40 per person including a guesthouse.', tr: 'Tayland uzun uçuşu ucuz ve eğlenceli günlerle dengeler, yani 1500 dolar adalar dâhil yaklaşık 8–12 güne iyi gelir. Ne gezilir: Bangkok’un tapınakları ve pazarları, Chiang Mai’nin eski şehri, Krabi’de plaj molası. Ne yenir: pad thai, yeşil köri ve mango sticky rice. Günlük masraf: misafirhane dâhil kişi başı yaklaşık 25–40$.' } },
+
+      { h: { en: '$1500 trip: a quick comparison', tr: '1500 dolarlık tatil: hızlı karşılaştırma' } },
+      { table: {
+        en: {
+          head: ['Destination', 'Days for ~$1500', 'Flight', 'Daily cost / person'],
+          rows: [
+            ['Georgia', '14–18 days', 'Short', '$25–40'],
+            ['Vietnam', '10–14 days', 'Long', '$25–35'],
+            ['Thailand', '8–12 days', 'Long', '$25–40'],
+          ],
+        },
+        tr: {
+          head: ['Rota', '~1500$ ile gün', 'Uçuş', 'Günlük / kişi'],
+          rows: [
+            ['Gürcistan', '14–18 gün', 'Kısa', '25–40$'],
+            ['Vietnam', '10–14 gün', 'Uzun', '25–35$'],
+            ['Tayland', '8–12 gün', 'Uzun', '25–40$'],
+          ],
+        },
+      } },
+
+      { h: { en: 'How to make $1500 go further', tr: '1500 doları nasıl daha uzatırsın' } },
+      { p: { en: 'Travel in the shoulder season, share rooms and transfers, and book the flight early — the ticket is the one cost that can wreck a $1500 budget. Enter $1500 into our calculator with your destination to see your exact trip length instantly.', tr: 'Ara sezonda git, oda ve transferleri paylaş ve uçağı erken al — bileti 1500 dolarlık bütçeyi bozabilecek tek kalemdir. Hesaplayıcımıza ülkeyle birlikte 1500 dolar gir, tam tatil süreni anında gör.' } },
+      { links: {
+        en: [
+          { href: '/go/georgia/', text: 'See how many days $1500 lasts in Georgia' },
+          { href: '/go/vietnam/', text: 'See how many days $1500 lasts in Vietnam' },
+          { href: '/go/thailand/', text: 'Calculate your Thailand trip on $1500' },
+          { href: '/blog/cheapest-countries-from-turkiye/', text: 'Cheapest countries to travel from Türkiye' },
+        ],
+        tr: [
+          { href: '/go/georgia/', text: '1500 dolar Gürcistan’da kaç gün yeter, hesapla' },
+          { href: '/go/vietnam/', text: '1500 dolar Vietnam’da kaç gün yeter, hesapla' },
+          { href: '/go/thailand/', text: 'Tayland tatilini 1500 dolara hesapla' },
+          { href: '/blog/cheapest-countries-from-turkiye/', text: 'Türkiye’den en ucuz gidilecek ülkeler' },
+        ],
+      } },
+
+      { h: { en: 'Frequently asked questions', tr: 'Sık sorulan sorular' } },
+      { faq: {
+        en: [
+          { q: 'Is $1500 enough for a trip abroad from Türkiye?', a: 'Yes. $1500 covers a comfortable 8–18 day trip depending on the destination — longest in nearby, cheap Georgia, and still generous in Vietnam or Thailand despite the longer flight.' },
+          { q: 'Where does $1500 last the longest?', a: 'In Georgia, because the short flight leaves almost the whole budget for on-ground days — often 14–18 days in comfort style.' },
+          { q: 'Does $1500 include the flight?', a: 'Treat $1500 as your total. Subtract the round-trip flight, visa and insurance first; what remains is your daily spending money. The calculator does this split for you.' },
+        ],
+        tr: [
+          { q: '1500 dolar Türkiye’den yurt dışı tatili için yeter mi?', a: 'Evet. 1500 dolar, ülkeye göre konforlu 8–18 günlük bir tatili karşılar — en uzunu yakın ve ucuz Gürcistan’da, uzun uçuşa rağmen Vietnam veya Tayland’da da bol.' },
+          { q: '1500 dolar en uzun nerede gider?', a: 'Gürcistan’da, çünkü kısa uçuş bütçenin neredeyse tamamını sahadaki günlere bırakır — konfor tarzında çoğu zaman 14–18 gün.' },
+          { q: '1500 dolara uçak dâhil mi?', a: '1500 doları toplam olarak düşün. Önce gidiş-dönüş uçağı, vizeyi ve sigortayı düş; kalan, günlük harcama paran olur. Hesaplayıcı bu ayrımı senin için yapar.' },
+        ],
+      } },
+    ],
+  },
+  {
+    slug: 'cheap-honeymoon-destinations-from-turkiye-2026-12-09',
+    date: '2026-12-09',
+    title: { en: 'Cheap Honeymoon Destinations from Türkiye', tr: 'Türkiye’den Ucuz Balayı Ülkeleri' },
+    desc: {
+      en: 'The best cheap honeymoon destinations from Türkiye: Bali, Montenegro and Greece compared — romance, what to see, what to eat and daily costs.',
+      tr: 'Türkiye’den en iyi ucuz balayı ülkeleri: Bali, Karadağ ve Yunanistan karşılaştırması — romantizm, ne gezilir, ne yenir ve günlük masraf.',
+    },
+    blocks: [
+      { p: { en: 'The best cheap honeymoon destinations from Türkiye are Bali, Montenegro and Greece — each pairs real romance with a manageable budget. Bali offers luxury villas for less, Montenegro is a short-flight Adriatic gem, and Greece turns on the postcard charm. Below we compare the romance, what to see, what to eat and the daily cost of each.', tr: 'Türkiye’den en iyi ucuz balayı ülkeleri Bali, Karadağ ve Yunanistan’dır — her biri gerçek romantizmi makul bir bütçeyle birleştirir. Bali daha ucuza lüks villa sunar, Karadağ kısa uçuşlu bir Adriyatik incisidir, Yunanistan ise kartpostal cazibesini açar. Aşağıda her birinin romantizmini, ne gezileceğini, ne yeneceğini ve günlük masrafını karşılaştırdık.' } },
+
+      { h: { en: 'What is the cheapest honeymoon from Türkiye?', tr: 'Türkiye’den en ucuz balayı hangisi?' } },
+      { p: { en: 'Montenegro is the cheapest overall for a romantic trip — visa-free, a short flight and Adriatic scenery at roughly $45–70 a day for two-in-comfort. Bali is cheap once you arrive but has a long flight; Greece is pricier per day but unbeatable for island romance.', tr: 'Romantik bir gezi için en ucuzu genelde Karadağ’dır — vizesiz, kısa uçuş ve günlük kabaca 45–70$’a (konforlu, çift) Adriyatik manzarası. Bali varınca ucuzdur ama uçuşu uzundur; Yunanistan günlük daha pahalıdır ama ada romantizminde rakipsizdir.' } },
+
+      { h: { en: 'Bali: luxury villas for less', tr: 'Bali: daha ucuza lüks villa' } },
+      { p: { en: 'Bali is the honeymoon classic because your money buys private-pool villas and spa days that cost a fortune elsewhere. What to see: the Ubud rice terraces and temples, Uluwatu’s clifftop sunset, a day on the Nusa islands. What to eat: nasi goreng, satay and fresh seafood on the beach. Daily cost: about $50–80 for two, villa included if you book smart. The long flight is the main cost.', tr: 'Bali balayı klasiğidir çünkü paran başka yerde servet tutan özel havuzlu villalar ve spa günleri alır. Ne gezilir: Ubud pirinç terasları ve tapınakları, Uluwatu’da uçurum üstü gün batımı, Nusa adalarında bir gün. Ne yenir: nasi goreng, satay ve plajda taze deniz ürünleri. Günlük masraf: çift için yaklaşık 50–80$, akıllı rezervasyonla villa dâhil. Asıl masraf uzun uçuş.' } },
+
+      { h: { en: 'Montenegro: Adriatic romance, short flight', tr: 'Karadağ: Adriyatik romantizmi, kısa uçuş' } },
+      { p: { en: 'Visa-free and just a short hop away, Montenegro gives you fjord-like bays and medieval towns without the Western-Europe price tag. What to see: the walled old town of Kotor, the island church of Sveti Stefan, a boat on the Bay of Kotor. What to eat: fresh Adriatic fish, njeguški pršut (smoked ham) and local wine. Daily cost: about $45–70 for two.', tr: 'Vizesiz ve kısacık uçuşuyla Karadağ, Batı Avrupa fiyatı olmadan fiyort benzeri koylar ve ortaçağ kasabaları sunar. Ne gezilir: Kotor’un surlu eski şehri, Sveti Stefan ada kilisesi, Kotor Körfezi’nde tekne. Ne yenir: taze Adriyatik balığı, njeguški pršut (füme et) ve yerel şarap. Günlük masraf: çift için yaklaşık 45–70$.' } },
+
+      { h: { en: 'Greece: island romance on a budget', tr: 'Yunanistan: bütçeyle ada romantizmi' } },
+      { p: { en: 'For the classic blue-and-white honeymoon, Greece is worth the slightly higher daily cost — and smaller islands are far cheaper than Santorini. What to see: a sunset in the Cyclades, old-town Rhodes, quiet beaches on Naxos or Milos. What to eat: fresh grilled fish, moussaka, and a long seaside dinner. Daily cost: about $70–110 for two; pick a lesser-known island to save.', tr: 'Klasik mavi-beyaz balayı için Yunanistan biraz daha yüksek günlük masrafa değer — ve küçük adalar Santorini’den çok daha ucuz. Ne gezilir: Kiklad Adaları’nda gün batımı, Rodos eski şehri, Naksos veya Milos’ta sakin plajlar. Ne yenir: taze ızgara balık, musakka ve uzun bir sahil akşam yemeği. Günlük masraf: çift için yaklaşık 70–110$; tasarruf için az bilinen bir ada seç.' } },
+
+      { h: { en: 'Honeymoon budgets compared', tr: 'Balayı bütçeleri karşılaştırması' } },
+      { table: {
+        en: {
+          head: ['Destination', 'Daily cost (two)', 'Flight', 'Best for'],
+          rows: [
+            ['Montenegro', '$45–70', 'Short', 'Cheapest, Adriatic bays'],
+            ['Bali', '$50–80', 'Long', 'Luxury villas for less'],
+            ['Greece', '$70–110', 'Short', 'Classic island sunsets'],
+          ],
+        },
+        tr: {
+          head: ['Rota', 'Günlük (çift)', 'Uçuş', 'En uygun'],
+          rows: [
+            ['Karadağ', '45–70$', 'Kısa', 'En ucuz, Adriyatik koyları'],
+            ['Bali', '50–80$', 'Uzun', 'Daha ucuza lüks villa'],
+            ['Yunanistan', '70–110$', 'Kısa', 'Klasik ada gün batımları'],
+          ],
+        },
+      } },
+
+      { h: { en: 'How do you plan a honeymoon budget?', tr: 'Balayı bütçesi nasıl planlanır?' } },
+      { p: { en: 'Decide your total, subtract the flights and any special splurge (a villa night, a private boat), then divide the rest across your days. Travelling just after peak season saves a lot without losing the weather. Enter your budget into our calculator to see how many romantic days each destination gives you.', tr: 'Toplamı belirle, uçakları ve özel bir lüksü (villa gecesi, özel tekne) düş, kalanı günlere böl. Zirve sezonun hemen sonrasında gitmek, havayı kaybetmeden çok tasarruf ettirir. Bütçeni hesaplayıcımıza gir, her ülkenin sana kaç romantik gün verdiğini gör.' } },
+      { links: {
+        en: [
+          { href: '/go/montenegro/', text: 'Calculate your Montenegro honeymoon budget' },
+          { href: '/go/bali-indonesia/', text: 'Calculate your Bali honeymoon budget' },
+          { href: '/go/greece/', text: 'Calculate your Greece honeymoon budget' },
+          { href: '/blog/best-time-to-travel/', text: 'Best time to travel: a season guide' },
+        ],
+        tr: [
+          { href: '/go/montenegro/', text: 'Karadağ balayı bütçeni hesapla' },
+          { href: '/go/bali-indonesia/', text: 'Bali balayı bütçeni hesapla' },
+          { href: '/go/greece/', text: 'Yunanistan balayı bütçeni hesapla' },
+          { href: '/blog/best-time-to-travel/', text: 'En iyi seyahat zamanı: sezon rehberi' },
+        ],
+      } },
+
+      { h: { en: 'Frequently asked questions', tr: 'Sık sorulan sorular' } },
+      { faq: {
+        en: [
+          { q: 'What is the cheapest honeymoon destination from Türkiye?', a: 'Montenegro is usually the cheapest for a romantic trip: visa-free, a short flight and roughly $45–70 a day for two, with Adriatic bays and old towns.' },
+          { q: 'Is Bali good for a budget honeymoon?', a: 'Yes — once you arrive, Bali is very affordable and famous for private-pool villas at prices that would be luxury elsewhere. The main cost is the long flight, so a 7–10 day stay makes it worthwhile.' },
+          { q: 'Which Greek islands are cheapest for a honeymoon?', a: 'Lesser-known islands like Naxos or Milos are far cheaper than Santorini while offering the same blue-and-white romance. Travelling just after peak season lowers the cost further.' },
+        ],
+        tr: [
+          { q: 'Türkiye’den en ucuz balayı ülkesi hangisi?', a: 'Romantik bir gezi için genelde en ucuzu Karadağ: vizesiz, kısa uçuş ve çift için günlük kabaca 45–70$, Adriyatik koyları ve eski kasabalarıyla.' },
+          { q: 'Bali bütçe balayısı için iyi mi?', a: 'Evet — varınca Bali çok uygundur ve başka yerde lüks sayılacak fiyatlara özel havuzlu villalarıyla ünlüdür. Asıl masraf uzun uçuş, bu yüzden 7–10 günlük kalış onu değerli kılar.' },
+          { q: 'Balayı için en ucuz Yunan adaları hangileri?', a: 'Naksos veya Milos gibi az bilinen adalar, aynı mavi-beyaz romantizmi sunarken Santorini’den çok daha ucuzdur. Zirve sezonun hemen sonrasında gitmek masrafı daha da düşürür.' },
+        ],
+      } },
+    ],
+  },
 ];
 
 export const GUIDE_SLUGS = GUIDES.map((g) => g.slug);
