@@ -244,136 +244,61 @@ export const GUIDES = [
     ],
   },
   {
-    slug: 'where-to-travel-on-1500-dollars-from-turkiye-2026-12-09',
+    slug: 'budget-ski-holiday-from-turkiye-2026-12-09',
     date: '2026-12-09',
-    title: { en: 'Where to Travel on $1500 from Türkiye', tr: '1500 Dolara Nereye Tatil Yapılır (Türkiye’den)' },
+    title: { en: 'Budget Ski Holiday from Türkiye: Best Cheap Resorts', tr: 'Bütçe Dostu Kayak Tatili: Türkiye’den En Ucuz Pistler' },
     desc: {
-      en: 'Where to travel on $1500 from Türkiye: Georgia, Vietnam and Thailand compared — how many days you get, what to see, what to eat and daily costs.',
-      tr: '1500 dolara Türkiye’den nereye tatil yapılır: Gürcistan, Vietnam ve Tayland karşılaştırması — kaç gün kalırsın, ne gezilir, ne yenir ve günlük masraf.',
+      en: 'The best budget ski holiday options from Türkiye: Bansko, Gudauri and Erzurum compared — lift passes, what to eat, daily costs and how many days your budget lasts.',
+      tr: 'Türkiye’den en iyi bütçe dostu kayak tatili seçenekleri: Bansko, Gudauri ve Erzurum karşılaştırması — lift kartı, ne yenir, günlük masraf ve bütçen kaç gün yeter.',
     },
     blocks: [
-      { p: { en: 'With $1500 from Türkiye you can travel comfortably for roughly 8–18 days, depending on the destination. The money stretches furthest in Georgia (close, so little goes to the flight), Vietnam and Thailand (long flights but very cheap days). Below we show how many days $1500 buys in each, plus what to see, what to eat and the daily cost.', tr: '1500 dolarla Türkiye’den, ülkeye göre kabaca 8–18 gün rahat tatil yapabilirsin. Para en çok Gürcistan (yakın, uçağa az gider), Vietnam ve Tayland’da (uzun uçuş ama çok ucuz günler) uzar. Aşağıda 1500 doların her birinde kaç gün aldığını; ayrıca ne gezilir, ne yenir ve günlük masrafı gösteriyoruz.' } },
+      { p: { en: 'The best budget ski holiday from Türkiye is Bansko (Bulgaria), Gudauri (Georgia) or Erzurum at home — all three give you real snow and cheap lift passes without Alpine prices. Bansko and Gudauri cost roughly $40–70 a day with the lift pass, and Erzurum skips the flight entirely. Below we compare the slopes, the food and the daily cost.', tr: 'Türkiye’den en iyi bütçe dostu kayak tatili Bansko (Bulgaristan), Gudauri (Gürcistan) veya yurt içinde Erzurum’dur — üçü de Alp fiyatları olmadan gerçek kar ve ucuz lift kartı sunar. Bansko ve Gudauri lift kartıyla günlük kabaca 40–70$, Erzurum ise uçağı tamamen atlatır. Aşağıda pistleri, yemeği ve günlük masrafı karşılaştırdık.' } },
 
-      { h: { en: 'How many days does $1500 last abroad?', tr: '1500 dolar yurt dışında kaç gün yeter?' } },
-      { p: { en: 'The rule is simple: subtract the round-trip flight, visa and insurance from $1500, then divide the rest by the daily cost. A nearby country like Georgia loses little to the flight, so almost all $1500 becomes on-ground days; a far country like Thailand loses more to the ticket but makes it back with very cheap days over a longer stay.', tr: 'Kural basit: 1500 dolardan gidiş-dönüş uçağı, vizeyi ve sigortayı düş, kalanı günlük masrafa böl. Gürcistan gibi yakın bir ülke uçağa az kaptırır, yani 1500 doların neredeyse tamamı sahadaki günlere döner; Tayland gibi uzak bir ülke bilete daha çok kaptırır ama uzun kalışta çok ucuz günlerle bunu geri kazandırır.' } },
+      { h: { en: 'Where is the cheapest place to ski from Türkiye?', tr: 'Türkiye’den en ucuz kayak nerede yapılır?' } },
+      { p: { en: 'For value, Bansko and Gudauri lead: lift passes are a fraction of Alpine prices and daily costs stay low. Erzurum (Palandöken) is the cheapest to reach because there is no international flight, though hotel prices rise in peak weeks. The flight (or lack of one) is the biggest swing in your budget.', tr: 'Değer açısından Bansko ve Gudauri önde: lift kartları Alp fiyatlarının çok altında ve günlük masraf düşük. Erzurum (Palandöken) ulaşımda en ucuzu çünkü uluslararası uçuş yok, ama yoğun haftalarda otel fiyatı yükselir. Uçak (ya da uçağın olmaması) bütçendeki en büyük değişkendir.' } },
 
-      { h: { en: 'Georgia: the most days for $1500', tr: 'Gürcistan: 1500 dolara en çok gün' } },
-      { p: { en: 'Visa-free and a short flight, Georgia is where $1500 lasts longest — often 14–18 days in comfort. What to see: Tbilisi’s old town and sulfur baths, the Narikala fortress cable car, and a day trip to Kazbegi’s mountains. What to eat: khinkali (soup dumplings), khachapuri (cheese bread) and Georgian wine. Daily cost: about $25–40 per person.', tr: 'Vizesiz ve kısa uçuşuyla Gürcistan, 1500 doların en uzun gittiği yer — çoğu zaman konforlu 14–18 gün. Ne gezilir: Tiflis’in eski şehri ve kükürtlü hamamları, Narikala kalesi teleferiği ve Kazbegi dağlarına günübirlik tur. Ne yenir: hinkali (çorbalı mantı), haçapuri (peynirli ekmek) ve Gürcü şarabı. Günlük masraf: kişi başı yaklaşık 25–40$.' } },
+      { h: { en: 'Bansko, Bulgaria: cheap lift passes, lively town', tr: 'Bansko, Bulgaristan: ucuz lift kartı, canlı kasaba' } },
+      { p: { en: 'Bansko is the budget skier’s favourite: a modern gondola, long runs and après-ski that costs little. Turkish citizens can enter Bulgaria with an ID card. What to see/do: the Pirin mountain runs, the cobbled old town, cheap spa hotels. What to eat: banitsa, grilled kebapche and shopska salad with a cheap local rakia. Daily cost: about $45–70 per person with the lift pass.', tr: 'Bansko bütçeci kayakçının favorisi: modern gondol, uzun pistler ve az tutan après-ski. Türk vatandaşları Bulgaristan’a kimlikle girebilir. Ne yapılır: Pirin dağı pistleri, arnavut kaldırımlı eski kasaba, ucuz spa otelleri. Ne yenir: banitsa, ızgara kebapçe ve ucuz yerel rakıyla şopska salata. Günlük masraf: lift kartı dâhil kişi başı yaklaşık 45–70$.' } },
 
-      { h: { en: 'Vietnam: long trip, tiny daily budget', tr: 'Vietnam: uzun gezi, minik günlük bütçe' } },
-      { p: { en: 'The flight is long, but Vietnam has some of the lowest daily costs anywhere, so $1500 still buys a rich 10–14 day trip. What to see: Hanoi’s old quarter, a Ha Long Bay cruise, the lanterns of Hoi An. What to eat: pho, banh mi and egg coffee — street meals are often $1.5–3. Daily cost: about $25–35 per person.', tr: 'Uçuş uzun ama Vietnam’ın günlük masrafı dünyanın en düşüklerinden, yani 1500 dolar yine de dolu dolu 10–14 günlük bir gezi alır. Ne gezilir: Hanoi’nin eski mahallesi, Ha Long Körfezi teknesi, Hoi An’ın fenerleri. Ne yenir: pho, banh mi ve yumurtalı kahve — sokak yemekleri çoğu zaman 1,5–3$. Günlük masraf: kişi başı yaklaşık 25–35$.' } },
+      { h: { en: 'Gudauri, Georgia: big mountains, visa-free', tr: 'Gudauri, Gürcistan: büyük dağlar, vizesiz' } },
+      { p: { en: 'Visa-free and a short flight to Tbilisi (then a scenic drive up), Gudauri has wide, high slopes and famously cheap lift tickets. What to see/do: open bowls for intermediates, paragliding over the snow, the Russia–Georgia Friendship panorama nearby. What to eat: khinkali and khachapuri after the slopes, with Georgian wine. Daily cost: about $40–65 per person with the pass.', tr: 'Vizesiz ve Tiflis’e kısa uçuş (sonra manzaralı bir tırmanış) ile Gudauri geniş, yüksek pistlere ve ünlü ucuz lift biletlerine sahip. Ne yapılır: orta seviye için açık yamaçlar, kar üzerinde yamaç paraşütü, yakındaki Rusya–Gürcistan Dostluk panoraması. Ne yenir: pistten sonra hinkali ve haçapuri, yanında Gürcü şarabı. Günlük masraf: kart dâhil kişi başı yaklaşık 40–65$.' } },
 
-      { h: { en: 'Thailand: beaches on a mid budget', tr: 'Tayland: orta bütçeyle plajlar' } },
-      { p: { en: 'Thailand balances a long flight with cheap, fun days, so $1500 is good for about 8–12 days including islands. What to see: Bangkok’s temples and markets, Chiang Mai’s old city, a beach stop on Krabi. What to eat: pad thai, green curry and mango sticky rice. Daily cost: about $25–40 per person including a guesthouse.', tr: 'Tayland uzun uçuşu ucuz ve eğlenceli günlerle dengeler, yani 1500 dolar adalar dâhil yaklaşık 8–12 güne iyi gelir. Ne gezilir: Bangkok’un tapınakları ve pazarları, Chiang Mai’nin eski şehri, Krabi’de plaj molası. Ne yenir: pad thai, yeşil köri ve mango sticky rice. Günlük masraf: misafirhane dâhil kişi başı yaklaşık 25–40$.' } },
+      { h: { en: 'Erzurum (Palandöken): no flight needed', tr: 'Erzurum (Palandöken): uçak gerekmez' } },
+      { p: { en: 'If you want to skip flights and visas entirely, Palandöken above Erzurum has long, snow-sure runs right by the city. What to see/do: ski-in/ski-out hotels, night skiing, a city trip to the historic medreses. What to eat: Erzurum cağ kebabı and kadayıf dolması. Daily cost: varies with the hotel, but with no international flight the total trip is often the cheapest of the three.', tr: 'Uçak ve vizeyi tamamen atlamak istiyorsan, Erzurum’un üzerindeki Palandöken şehrin hemen yanında uzun, karı garanti pistlere sahip. Ne yapılır: pistin dibinde oteller, gece kayağı, tarihi medreselere şehir turu. Ne yenir: Erzurum cağ kebabı ve kadayıf dolması. Günlük masraf: otele göre değişir ama uluslararası uçuş olmadığından toplam gezi çoğu zaman üçünün en ucuzu olur.' } },
 
-      { h: { en: '$1500 trip: a quick comparison', tr: '1500 dolarlık tatil: hızlı karşılaştırma' } },
+      { h: { en: 'Ski resorts compared', tr: 'Kayak merkezleri karşılaştırması' } },
       { table: {
         en: {
-          head: ['Destination', 'Days for ~$1500', 'Flight', 'Daily cost / person'],
+          head: ['Resort', 'Daily cost / person', 'Flight', 'Best for'],
           rows: [
-            ['Georgia', '14–18 days', 'Short', '$25–40'],
-            ['Vietnam', '10–14 days', 'Long', '$25–35'],
-            ['Thailand', '8–12 days', 'Long', '$25–40'],
+            ['Bansko (Bulgaria)', '$45–70', 'Short / ID card', 'Lively town, cheap après-ski'],
+            ['Gudauri (Georgia)', '$40–65', 'Short, visa-free', 'Big open slopes, lowest passes'],
+            ['Erzurum (Türkiye)', 'Hotel-based', 'None', 'No flight/visa, ski-in hotels'],
           ],
         },
         tr: {
-          head: ['Rota', '~1500$ ile gün', 'Uçuş', 'Günlük / kişi'],
+          head: ['Merkez', 'Günlük / kişi', 'Uçuş', 'En uygun'],
           rows: [
-            ['Gürcistan', '14–18 gün', 'Kısa', '25–40$'],
-            ['Vietnam', '10–14 gün', 'Uzun', '25–35$'],
-            ['Tayland', '8–12 gün', 'Uzun', '25–40$'],
+            ['Bansko (Bulgaristan)', '45–70$', 'Kısa / kimlik', 'Canlı kasaba, ucuz après-ski'],
+            ['Gudauri (Gürcistan)', '40–65$', 'Kısa, vizesiz', 'Geniş açık pistler, en ucuz kart'],
+            ['Erzurum (Türkiye)', 'Otele göre', 'Yok', 'Uçak/vize yok, pist dibi otel'],
           ],
         },
       } },
 
-      { h: { en: 'How to make $1500 go further', tr: '1500 doları nasıl daha uzatırsın' } },
-      { p: { en: 'Travel in the shoulder season, share rooms and transfers, and book the flight early — the ticket is the one cost that can wreck a $1500 budget. Enter $1500 into our calculator with your destination to see your exact trip length instantly.', tr: 'Ara sezonda git, oda ve transferleri paylaş ve uçağı erken al — bileti 1500 dolarlık bütçeyi bozabilecek tek kalemdir. Hesaplayıcımıza ülkeyle birlikte 1500 dolar gir, tam tatil süreni anında gör.' } },
+      { h: { en: 'How much is a week of skiing on a budget?', tr: 'Bütçeyle bir haftalık kayak ne kadar?' } },
+      { p: { en: 'Roughly: flight + hotel + (daily cost × days), where the daily cost already includes the lift pass and food above. Booking the lift pass as a multi-day bundle and travelling outside the school holidays saves the most. Enter your budget into our calculator to see how many ski days each resort gives you.', tr: 'Kabaca: uçak + otel + (günlük masraf × gün), ki günlük masrafa yukarıdaki lift kartı ve yemek zaten dâhil. Lift kartını çok günlük paket almak ve okul tatili dışında gitmek en çok tasarruf ettirir. Bütçeni hesaplayıcımıza gir, her merkezin sana kaç kayak günü verdiğini gör.' } },
       { links: {
         en: [
-          { href: '/go/georgia/', text: 'See how many days $1500 lasts in Georgia' },
-          { href: '/go/vietnam/', text: 'See how many days $1500 lasts in Vietnam' },
-          { href: '/go/thailand/', text: 'Calculate your Thailand trip on $1500' },
-          { href: '/blog/cheapest-countries-from-turkiye/', text: 'Cheapest countries to travel from Türkiye' },
-        ],
-        tr: [
-          { href: '/go/georgia/', text: '1500 dolar Gürcistan’da kaç gün yeter, hesapla' },
-          { href: '/go/vietnam/', text: '1500 dolar Vietnam’da kaç gün yeter, hesapla' },
-          { href: '/go/thailand/', text: 'Tayland tatilini 1500 dolara hesapla' },
-          { href: '/blog/cheapest-countries-from-turkiye/', text: 'Türkiye’den en ucuz gidilecek ülkeler' },
-        ],
-      } },
-
-      { h: { en: 'Frequently asked questions', tr: 'Sık sorulan sorular' } },
-      { faq: {
-        en: [
-          { q: 'Is $1500 enough for a trip abroad from Türkiye?', a: 'Yes. $1500 covers a comfortable 8–18 day trip depending on the destination — longest in nearby, cheap Georgia, and still generous in Vietnam or Thailand despite the longer flight.' },
-          { q: 'Where does $1500 last the longest?', a: 'In Georgia, because the short flight leaves almost the whole budget for on-ground days — often 14–18 days in comfort style.' },
-          { q: 'Does $1500 include the flight?', a: 'Treat $1500 as your total. Subtract the round-trip flight, visa and insurance first; what remains is your daily spending money. The calculator does this split for you.' },
-        ],
-        tr: [
-          { q: '1500 dolar Türkiye’den yurt dışı tatili için yeter mi?', a: 'Evet. 1500 dolar, ülkeye göre konforlu 8–18 günlük bir tatili karşılar — en uzunu yakın ve ucuz Gürcistan’da, uzun uçuşa rağmen Vietnam veya Tayland’da da bol.' },
-          { q: '1500 dolar en uzun nerede gider?', a: 'Gürcistan’da, çünkü kısa uçuş bütçenin neredeyse tamamını sahadaki günlere bırakır — konfor tarzında çoğu zaman 14–18 gün.' },
-          { q: '1500 dolara uçak dâhil mi?', a: '1500 doları toplam olarak düşün. Önce gidiş-dönüş uçağı, vizeyi ve sigortayı düş; kalan, günlük harcama paran olur. Hesaplayıcı bu ayrımı senin için yapar.' },
-        ],
-      } },
-    ],
-  },
-  {
-    slug: 'cheap-honeymoon-destinations-from-turkiye-2026-12-09',
-    date: '2026-12-09',
-    title: { en: 'Cheap Honeymoon Destinations from Türkiye', tr: 'Türkiye’den Ucuz Balayı Ülkeleri' },
-    desc: {
-      en: 'The best cheap honeymoon destinations from Türkiye: Bali, Montenegro and Greece compared — romance, what to see, what to eat and daily costs.',
-      tr: 'Türkiye’den en iyi ucuz balayı ülkeleri: Bali, Karadağ ve Yunanistan karşılaştırması — romantizm, ne gezilir, ne yenir ve günlük masraf.',
-    },
-    blocks: [
-      { p: { en: 'The best cheap honeymoon destinations from Türkiye are Bali, Montenegro and Greece — each pairs real romance with a manageable budget. Bali offers luxury villas for less, Montenegro is a short-flight Adriatic gem, and Greece turns on the postcard charm. Below we compare the romance, what to see, what to eat and the daily cost of each.', tr: 'Türkiye’den en iyi ucuz balayı ülkeleri Bali, Karadağ ve Yunanistan’dır — her biri gerçek romantizmi makul bir bütçeyle birleştirir. Bali daha ucuza lüks villa sunar, Karadağ kısa uçuşlu bir Adriyatik incisidir, Yunanistan ise kartpostal cazibesini açar. Aşağıda her birinin romantizmini, ne gezileceğini, ne yeneceğini ve günlük masrafını karşılaştırdık.' } },
-
-      { h: { en: 'What is the cheapest honeymoon from Türkiye?', tr: 'Türkiye’den en ucuz balayı hangisi?' } },
-      { p: { en: 'Montenegro is the cheapest overall for a romantic trip — visa-free, a short flight and Adriatic scenery at roughly $45–70 a day for two-in-comfort. Bali is cheap once you arrive but has a long flight; Greece is pricier per day but unbeatable for island romance.', tr: 'Romantik bir gezi için en ucuzu genelde Karadağ’dır — vizesiz, kısa uçuş ve günlük kabaca 45–70$’a (konforlu, çift) Adriyatik manzarası. Bali varınca ucuzdur ama uçuşu uzundur; Yunanistan günlük daha pahalıdır ama ada romantizminde rakipsizdir.' } },
-
-      { h: { en: 'Bali: luxury villas for less', tr: 'Bali: daha ucuza lüks villa' } },
-      { p: { en: 'Bali is the honeymoon classic because your money buys private-pool villas and spa days that cost a fortune elsewhere. What to see: the Ubud rice terraces and temples, Uluwatu’s clifftop sunset, a day on the Nusa islands. What to eat: nasi goreng, satay and fresh seafood on the beach. Daily cost: about $50–80 for two, villa included if you book smart. The long flight is the main cost.', tr: 'Bali balayı klasiğidir çünkü paran başka yerde servet tutan özel havuzlu villalar ve spa günleri alır. Ne gezilir: Ubud pirinç terasları ve tapınakları, Uluwatu’da uçurum üstü gün batımı, Nusa adalarında bir gün. Ne yenir: nasi goreng, satay ve plajda taze deniz ürünleri. Günlük masraf: çift için yaklaşık 50–80$, akıllı rezervasyonla villa dâhil. Asıl masraf uzun uçuş.' } },
-
-      { h: { en: 'Montenegro: Adriatic romance, short flight', tr: 'Karadağ: Adriyatik romantizmi, kısa uçuş' } },
-      { p: { en: 'Visa-free and just a short hop away, Montenegro gives you fjord-like bays and medieval towns without the Western-Europe price tag. What to see: the walled old town of Kotor, the island church of Sveti Stefan, a boat on the Bay of Kotor. What to eat: fresh Adriatic fish, njeguški pršut (smoked ham) and local wine. Daily cost: about $45–70 for two.', tr: 'Vizesiz ve kısacık uçuşuyla Karadağ, Batı Avrupa fiyatı olmadan fiyort benzeri koylar ve ortaçağ kasabaları sunar. Ne gezilir: Kotor’un surlu eski şehri, Sveti Stefan ada kilisesi, Kotor Körfezi’nde tekne. Ne yenir: taze Adriyatik balığı, njeguški pršut (füme et) ve yerel şarap. Günlük masraf: çift için yaklaşık 45–70$.' } },
-
-      { h: { en: 'Greece: island romance on a budget', tr: 'Yunanistan: bütçeyle ada romantizmi' } },
-      { p: { en: 'For the classic blue-and-white honeymoon, Greece is worth the slightly higher daily cost — and smaller islands are far cheaper than Santorini. What to see: a sunset in the Cyclades, old-town Rhodes, quiet beaches on Naxos or Milos. What to eat: fresh grilled fish, moussaka, and a long seaside dinner. Daily cost: about $70–110 for two; pick a lesser-known island to save.', tr: 'Klasik mavi-beyaz balayı için Yunanistan biraz daha yüksek günlük masrafa değer — ve küçük adalar Santorini’den çok daha ucuz. Ne gezilir: Kiklad Adaları’nda gün batımı, Rodos eski şehri, Naksos veya Milos’ta sakin plajlar. Ne yenir: taze ızgara balık, musakka ve uzun bir sahil akşam yemeği. Günlük masraf: çift için yaklaşık 70–110$; tasarruf için az bilinen bir ada seç.' } },
-
-      { h: { en: 'Honeymoon budgets compared', tr: 'Balayı bütçeleri karşılaştırması' } },
-      { table: {
-        en: {
-          head: ['Destination', 'Daily cost (two)', 'Flight', 'Best for'],
-          rows: [
-            ['Montenegro', '$45–70', 'Short', 'Cheapest, Adriatic bays'],
-            ['Bali', '$50–80', 'Long', 'Luxury villas for less'],
-            ['Greece', '$70–110', 'Short', 'Classic island sunsets'],
-          ],
-        },
-        tr: {
-          head: ['Rota', 'Günlük (çift)', 'Uçuş', 'En uygun'],
-          rows: [
-            ['Karadağ', '45–70$', 'Kısa', 'En ucuz, Adriyatik koyları'],
-            ['Bali', '50–80$', 'Uzun', 'Daha ucuza lüks villa'],
-            ['Yunanistan', '70–110$', 'Kısa', 'Klasik ada gün batımları'],
-          ],
-        },
-      } },
-
-      { h: { en: 'How do you plan a honeymoon budget?', tr: 'Balayı bütçesi nasıl planlanır?' } },
-      { p: { en: 'Decide your total, subtract the flights and any special splurge (a villa night, a private boat), then divide the rest across your days. Travelling just after peak season saves a lot without losing the weather. Enter your budget into our calculator to see how many romantic days each destination gives you.', tr: 'Toplamı belirle, uçakları ve özel bir lüksü (villa gecesi, özel tekne) düş, kalanı günlere böl. Zirve sezonun hemen sonrasında gitmek, havayı kaybetmeden çok tasarruf ettirir. Bütçeni hesaplayıcımıza gir, her ülkenin sana kaç romantik gün verdiğini gör.' } },
-      { links: {
-        en: [
-          { href: '/go/montenegro/', text: 'Calculate your Montenegro honeymoon budget' },
-          { href: '/go/bali-indonesia/', text: 'Calculate your Bali honeymoon budget' },
-          { href: '/go/greece/', text: 'Calculate your Greece honeymoon budget' },
+          { href: '/go/bulgaria/', text: 'Calculate your Bansko (Bulgaria) ski budget' },
+          { href: '/go/georgia/', text: 'Calculate your Gudauri (Georgia) ski budget' },
+          { href: '/go/turkiye/', text: 'Plan an Erzurum ski trip budget' },
           { href: '/blog/best-time-to-travel/', text: 'Best time to travel: a season guide' },
         ],
         tr: [
-          { href: '/go/montenegro/', text: 'Karadağ balayı bütçeni hesapla' },
-          { href: '/go/bali-indonesia/', text: 'Bali balayı bütçeni hesapla' },
-          { href: '/go/greece/', text: 'Yunanistan balayı bütçeni hesapla' },
+          { href: '/go/bulgaria/', text: 'Bansko (Bulgaristan) kayak bütçeni hesapla' },
+          { href: '/go/georgia/', text: 'Gudauri (Gürcistan) kayak bütçeni hesapla' },
+          { href: '/go/turkiye/', text: 'Erzurum kayak tatili bütçesini planla' },
           { href: '/blog/best-time-to-travel/', text: 'En iyi seyahat zamanı: sezon rehberi' },
         ],
       } },
@@ -381,14 +306,89 @@ export const GUIDES = [
       { h: { en: 'Frequently asked questions', tr: 'Sık sorulan sorular' } },
       { faq: {
         en: [
-          { q: 'What is the cheapest honeymoon destination from Türkiye?', a: 'Montenegro is usually the cheapest for a romantic trip: visa-free, a short flight and roughly $45–70 a day for two, with Adriatic bays and old towns.' },
-          { q: 'Is Bali good for a budget honeymoon?', a: 'Yes — once you arrive, Bali is very affordable and famous for private-pool villas at prices that would be luxury elsewhere. The main cost is the long flight, so a 7–10 day stay makes it worthwhile.' },
-          { q: 'Which Greek islands are cheapest for a honeymoon?', a: 'Lesser-known islands like Naxos or Milos are far cheaper than Santorini while offering the same blue-and-white romance. Travelling just after peak season lowers the cost further.' },
+          { q: 'What is the cheapest ski holiday from Türkiye?', a: 'For an overseas trip, Gudauri (Georgia) and Bansko (Bulgaria) are cheapest, at roughly $40–70 a day including the lift pass. If you skip the flight, Erzurum (Palandöken) is often the cheapest total.' },
+          { q: 'Do I need a visa to ski in Bulgaria or Georgia?', a: 'Georgia is visa-free for Turkish passport holders, and Turkish citizens can enter Bulgaria with a national ID card. Always confirm the current rule before booking.' },
+          { q: 'When is the ski season at these resorts?', a: 'Roughly December to March, with the most reliable snow in January and February. Avoid the school-holiday peak weeks for cheaper hotels and lift passes.' },
         ],
         tr: [
-          { q: 'Türkiye’den en ucuz balayı ülkesi hangisi?', a: 'Romantik bir gezi için genelde en ucuzu Karadağ: vizesiz, kısa uçuş ve çift için günlük kabaca 45–70$, Adriyatik koyları ve eski kasabalarıyla.' },
-          { q: 'Bali bütçe balayısı için iyi mi?', a: 'Evet — varınca Bali çok uygundur ve başka yerde lüks sayılacak fiyatlara özel havuzlu villalarıyla ünlüdür. Asıl masraf uzun uçuş, bu yüzden 7–10 günlük kalış onu değerli kılar.' },
-          { q: 'Balayı için en ucuz Yunan adaları hangileri?', a: 'Naksos veya Milos gibi az bilinen adalar, aynı mavi-beyaz romantizmi sunarken Santorini’den çok daha ucuzdur. Zirve sezonun hemen sonrasında gitmek masrafı daha da düşürür.' },
+          { q: 'Türkiye’den en ucuz kayak tatili hangisi?', a: 'Yurt dışı gezi için en ucuzu, lift kartı dâhil günlük kabaca 40–70$ ile Gudauri (Gürcistan) ve Bansko (Bulgaristan). Uçağı atlarsan toplamda çoğu zaman Erzurum (Palandöken) en ucuzudur.' },
+          { q: 'Bulgaristan veya Gürcistan’da kayak için vize gerekli mi?', a: 'Gürcistan Türk pasaportuna vizesiz, Bulgaristan’a ise Türk vatandaşları kimlik kartıyla girebilir. Rezervasyondan önce güncel kuralı mutlaka teyit et.' },
+          { q: 'Bu merkezlerde kayak sezonu ne zaman?', a: 'Kabaca Aralık–Mart, en garantili kar Ocak ve Şubat’ta. Daha ucuz otel ve lift kartı için okul tatili yoğun haftalarından kaçın.' },
+        ],
+      } },
+    ],
+  },
+  {
+    slug: 'cheapest-city-breaks-in-europe-from-turkiye-2026-12-09',
+    date: '2026-12-09',
+    title: { en: 'Cheapest City Breaks in Europe from Türkiye', tr: 'Türkiye’den Avrupa’nın En Ucuz Şehir Kaçamakları' },
+    desc: {
+      en: 'The cheapest city breaks in Europe from Türkiye: Lisbon, Prague and Tirana compared — what to see, what to eat, daily costs and how to keep a weekend cheap.',
+      tr: 'Türkiye’den Avrupa’nın en ucuz şehir kaçamakları: Lizbon, Prag ve Tiran karşılaştırması — ne gezilir, ne yenir, günlük masraf ve hafta sonunu nasıl ucuza getirirsin.',
+    },
+    blocks: [
+      { p: { en: 'The cheapest city breaks in Europe from Türkiye are Tirana, Prague and Lisbon — each gives you a walkable old town, great food and a weekend that does not drain your account. Tirana is the bargain (visa-free, $35–55 a day), Prague the fairytale, and Lisbon the best value in Western Europe. Below we compare what to see, what to eat and the daily cost.', tr: 'Türkiye’den Avrupa’nın en ucuz şehir kaçamakları Tiran, Prag ve Lizbon’dur — her biri sana yürünebilir bir eski şehir, güzel yemek ve hesabını boşaltmayan bir hafta sonu verir. Tiran kelepir (vizesiz, günlük 35–55$), Prag masal gibi, Lizbon ise Batı Avrupa’nın en iyi değeri. Aşağıda ne gezilir, ne yenir ve günlük masrafı karşılaştırdık.' } },
+
+      { h: { en: 'Which European city is cheapest from Türkiye?', tr: 'Türkiye’den en ucuz Avrupa şehri hangisi?' } },
+      { p: { en: 'Tirana is the cheapest and visa-free, so it is the easiest low-cost weekend. Prague sits in the middle — still well under Western-Europe prices. Lisbon costs a bit more per day but is the cheapest of the big Western capitals. The flight is usually the biggest cost for a short city break, so a cheap ticket matters most.', tr: 'Tiran en ucuzu ve vizesiz, yani en kolay düşük bütçeli hafta sonu. Prag ortada — yine de Batı Avrupa fiyatlarının epey altında. Lizbon günlük biraz daha pahalı ama büyük Batı başkentlerinin en ucuzu. Kısa şehir kaçamağında en büyük masraf genelde uçaktır, yani ucuz bilet en çok önemlidir.' } },
+
+      { h: { en: 'Tirana, Albania: Europe’s bargain capital', tr: 'Tiran, Arnavutluk: Avrupa’nın kelepir başkenti' } },
+      { p: { en: 'Visa-free and still under the radar, Tirana is one of the cheapest capitals in Europe. What to see: the colourful buildings of the Blloku district, Skanderbeg Square, the Dajti Express cable car for mountain views. What to eat: byrek, grilled seafood and strong cheap espresso. Daily cost: about $35–55 per person.', tr: 'Vizesiz ve hâlâ radar altında olan Tiran, Avrupa’nın en ucuz başkentlerinden. Ne gezilir: Blloku semtinin rengârenk binaları, Skanderbeg Meydanı, dağ manzarası için Dajti Express teleferiği. Ne yenir: byrek, ızgara deniz ürünleri ve ucuz sert espresso. Günlük masraf: kişi başı yaklaşık 35–55$.' } },
+
+      { h: { en: 'Prague, Czechia: fairytale for less', tr: 'Prag, Çekya: daha ucuza masal' } },
+      { p: { en: 'Prague delivers a storybook old town at prices far below Paris or Vienna. What to see: Charles Bridge at dawn, the Astronomical Clock, Prague Castle and the riverside. What to eat: goulash in a bread bowl, svíčková and famously cheap Czech beer. Daily cost: about $45–65 per person; skip the tourist-trap main square for meals.', tr: 'Prag, Paris veya Viyana’nın çok altında fiyatlarla masal kitabı gibi bir eski şehir sunar. Ne gezilir: şafakta Karlov Köprüsü, Astronomik Saat, Prag Kalesi ve nehir kıyısı. Ne yenir: ekmek kâsesinde gulaş, svíčková ve ünlü ucuz Çek birası. Günlük masraf: kişi başı yaklaşık 45–65$; yemek için turist tuzağı ana meydanı atla.' } },
+
+      { h: { en: 'Lisbon, Portugal: best value in the west', tr: 'Lizbon, Portekiz: batının en iyi değeri' } },
+      { p: { en: 'Lisbon is the cheapest of the big Western-European capitals, with hills, trams and ocean light. What to see: the Alfama lanes, Tram 28, Belém’s tower and monastery, a day trip to Sintra. What to eat: pastéis de nata, grilled sardines and bacalhau. Daily cost: about $60–90 per person. Note: Portugal is in the Schengen area, so Turkish citizens need a visa in advance.', tr: 'Lizbon, tepeleri, tramvayları ve okyanus ışığıyla büyük Batı Avrupa başkentlerinin en ucuzu. Ne gezilir: Alfama sokakları, 28 numaralı tramvay, Belém kulesi ve manastırı, Sintra’ya günübirlik tur. Ne yenir: pastéis de nata, ızgara sardalya ve bacalhau. Günlük masraf: kişi başı yaklaşık 60–90$. Not: Portekiz Schengen bölgesinde, bu yüzden Türk vatandaşları önceden vize almalı.' } },
+
+      { h: { en: 'City breaks compared', tr: 'Şehir kaçamakları karşılaştırması' } },
+      { table: {
+        en: {
+          head: ['City', 'Daily cost / person', 'Entry', 'Best for'],
+          rows: [
+            ['Tirana (Albania)', '$35–55', 'Visa-free', 'Cheapest, under the radar'],
+            ['Prague (Czechia)', '$45–65', 'Schengen visa', 'Fairytale old town'],
+            ['Lisbon (Portugal)', '$60–90', 'Schengen visa', 'Best value in the west'],
+          ],
+        },
+        tr: {
+          head: ['Şehir', 'Günlük / kişi', 'Giriş', 'En uygun'],
+          rows: [
+            ['Tiran (Arnavutluk)', '35–55$', 'Vizesiz', 'En ucuz, radar altında'],
+            ['Prag (Çekya)', '45–65$', 'Schengen vizesi', 'Masal gibi eski şehir'],
+            ['Lizbon (Portekiz)', '60–90$', 'Schengen vizesi', 'Batının en iyi değeri'],
+          ],
+        },
+      } },
+
+      { h: { en: 'How do you keep a city weekend cheap?', tr: 'Şehir hafta sonunu nasıl ucuza getirirsin?' } },
+      { p: { en: 'Book the flight early, stay a short walk from the centre rather than on the main square, eat where locals eat, and use day transit passes. A visa-free city (like Tirana) also saves the Schengen fee and wait. Enter your budget into our calculator to see how many nights each city gives you.', tr: 'Uçağı erken al, ana meydan yerine merkeze yürüme mesafesinde kal, yerlilerin yediği yerde ye ve günlük ulaşım kartı kullan. Vizesiz bir şehir (Tiran gibi) ayrıca Schengen ücreti ve beklemesini de kurtarır. Bütçeni hesaplayıcımıza gir, her şehrin sana kaç gece verdiğini gör.' } },
+      { links: {
+        en: [
+          { href: '/go/albania/', text: 'Calculate your Tirana (Albania) city break' },
+          { href: '/go/czechia/', text: 'Calculate your Prague (Czechia) city break' },
+          { href: '/go/portugal/', text: 'Calculate your Lisbon (Portugal) city break' },
+          { href: '/blog/visa-free-turkish-passport/', text: 'Easy-entry countries for Turkish passport holders' },
+        ],
+        tr: [
+          { href: '/go/albania/', text: 'Tiran (Arnavutluk) şehir kaçamağını hesapla' },
+          { href: '/go/czechia/', text: 'Prag (Çekya) şehir kaçamağını hesapla' },
+          { href: '/go/portugal/', text: 'Lizbon (Portekiz) şehir kaçamağını hesapla' },
+          { href: '/blog/visa-free-turkish-passport/', text: 'Türk pasaportuyla kolay girilen ülkeler' },
+        ],
+      } },
+
+      { h: { en: 'Frequently asked questions', tr: 'Sık sorulan sorular' } },
+      { faq: {
+        en: [
+          { q: 'What is the cheapest city break in Europe from Türkiye?', a: 'Tirana (Albania) is the cheapest and visa-free, at roughly $35–55 per person a day, making it the easiest low-cost European weekend.' },
+          { q: 'Which cheap European cities are visa-free for Turkish citizens?', a: 'Tirana (Albania) and the wider Balkans are visa-free. Prague and Lisbon are in the Schengen area, so they need a visa arranged in advance.' },
+          { q: 'How many days do I need for a European city break?', a: 'Two to four nights is ideal for one city. Fly out early and keep daily costs in check; the calculator shows exactly how many nights your budget covers in each city.' },
+        ],
+        tr: [
+          { q: 'Türkiye’den Avrupa’nın en ucuz şehir kaçamağı hangisi?', a: 'Tiran (Arnavutluk) en ucuzu ve vizesiz, günlük kişi başı kabaca 35–55$ — en kolay düşük bütçeli Avrupa hafta sonu.' },
+          { q: 'Hangi ucuz Avrupa şehirleri Türk vatandaşına vizesiz?', a: 'Tiran (Arnavutluk) ve genel olarak Balkanlar vizesiz. Prag ve Lizbon Schengen bölgesinde, bu yüzden önceden vize gerekir.' },
+          { q: 'Avrupa şehir kaçamağı için kaç gün gerekir?', a: 'Bir şehir için 2–4 gece idealdir. Erken uç ve günlük masrafı kontrol et; hesaplayıcı bütçenin her şehirde tam kaç gece karşıladığını gösterir.' },
         ],
       } },
     ],
