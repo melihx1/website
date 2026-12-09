@@ -209,19 +209,11 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // Keep the address bar as a shareable deep link to the current scenario.
-  // Skipped on the info pages so their URLs stay clean (/about/, /privacy/…).
-  useEffect(() => {
-    if (infoPage || visaDest || blog) return;
-    try {
-      const q = new URLSearchParams();
-      q.set('from', origin); q.set('to', dest);
-      q.set('budget', String(Math.round(budgetUSD)));
-      q.set('tier', tier); q.set('mode', mode);
-      q.set('lang', lang); q.set('cur', cur);
-      history.replaceState(null, '', `${location.pathname}?${q.toString()}`);
-    } catch { /* history unavailable */ }
-  }, [origin, dest, budgetUSD, tier, mode, lang, cur, infoPage, visaDest, blog]);
+  // The address bar is deliberately NOT synced to the current scenario, so a
+  // normal visit stays at a clean "/" (better image, and cleaner for Google
+  // Search Console). Inbound ?from=…&to=… deep links are still honoured on
+  // load by readInitialRoute(), and ShareButton shares a budget image, so
+  // nothing user-facing depends on the query string being in the address bar.
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
