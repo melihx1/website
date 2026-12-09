@@ -67,25 +67,47 @@ export function AffiliateButtons({ t }) {
   );
 }
 
+// Injects the AdSense loader script once, as soon as a publisher ID is set in
+// src/config.js — so enabling ads needs no edit to index.html.
+function ensureAdsenseScript() {
+  if (!ADSENSE_CLIENT || typeof document === 'undefined') return;
+  if (document.querySelector('script[data-adsense-loader]')) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+  s.crossOrigin = 'anonymous';
+  s.setAttribute('data-adsense-loader', '');
+  document.head.appendChild(s);
+}
+
 /** Responsive ad placeholder. Set ADSENSE_CLIENT in src/config.js to render a real unit. */
 export function AdSlot({ t, slot = 'auto', className = '' }) {
   useEffect(() => {
     if (!ADSENSE_CLIENT) return;
+    ensureAdsenseScript();
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* ad blocked */ }
   }, []);
+
+  // No publisher ID yet: show a labelled placeholder while developing, but
+  // render nothing on the live site so visitors never see an empty ad box.
+  if (!ADSENSE_CLIENT) {
+    if (!import.meta.env.DEV) return null;
+    return (
+      <aside aria-label={t.ad} className={`relative ${className}`}>
+        <span className="absolute -top-2 left-3 bg-slate-50 px-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:bg-ocean-950">{t.ad}</span>
+        <div className="grid min-h-[90px] place-items-center rounded-2xl border border-dashed border-slate-300 bg-slate-100/60 text-xs font-medium text-slate-400 dark:border-white/10 dark:bg-white/[0.02]">
+          [AdSense Responsive Banner]
+        </div>
+      </aside>
+    );
+  }
 
   return (
     <aside aria-label={t.ad} className={`relative ${className}`}>
       <span className="absolute -top-2 left-3 bg-slate-50 px-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:bg-ocean-950">
         {t.ad}
       </span>
-      {ADSENSE_CLIENT ? (
-        <ins className="adsbygoogle block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true" />
-      ) : (
-        <div className="grid min-h-[90px] place-items-center rounded-2xl border border-dashed border-slate-300 bg-slate-100/60 text-xs font-medium text-slate-400 dark:border-white/10 dark:bg-white/[0.02]">
-          [AdSense Responsive Banner]
-        </div>
-      )}
+      <ins className="adsbygoogle block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true" />
     </aside>
   );
 }
