@@ -83,6 +83,72 @@ export const GUIDES = [
       { p: { en: 'Every destination page shows a 12-month “best time to visit” strip — check it before you lock in dates.', tr: 'Her ülke sayfasında 12 aylık “ne zaman gitmeli” şeridi var — tarihleri kesinleştirmeden önce bak.' } },
     ],
   },
+  {
+    slug: 'winter-sun-escapes-from-turkiye',
+    date: '2026-12-09',
+    title: { en: 'Winter Sun Escapes from Türkiye on a Budget', tr: 'Türkiye’den Bütçeyle Kış Güneşi Kaçamakları' },
+    desc: {
+      en: 'Where to chase warm weather in December–February without wrecking your budget — short flights, easy entry and low daily costs.',
+      tr: 'Aralık–Şubat arası bütçeni bozmadan sıcak hava aramak için en iyi yerler — kısa uçuş, kolay giriş ve düşük günlük masraf.',
+    },
+    blocks: [
+      { p: { en: 'When Türkiye turns grey in December, a week of sun is the best value escape you can buy — if you pick a destination where winter is actually high season and prices stay sane.', tr: 'Aralıkta Türkiye griye dönünce bir haftalık güneş alabileceğin en kârlı kaçamaktır — tabii kışın gerçekten sezon olan ve fiyatların makul kaldığı bir yer seçersen.' } },
+      { h: { en: 'Best-value winter sun picks', tr: 'En iyi değerli kış güneşi seçimleri' } },
+      { list: {
+        en: ['Dubai (UAE) — reliably warm, visa-free, and December is its most comfortable month.', 'Egypt — the Red Sea coast is warm, cheap and short-haul from Türkiye.', 'Thailand — the dry season peaks now; low daily costs reward a longer stay.'],
+        tr: ['Dubai (BAE) — kesin sıcak, vizesiz ve Aralık en konforlu ayı.', 'Mısır — Kızıldeniz kıyısı sıcak, ucuz ve Türkiye’ye yakın.', 'Tayland — kuru sezon şimdi zirvede; düşük günlük masraf uzun kalışı ödüllendirir.'],
+      } },
+      { h: { en: 'Run the numbers before you book', tr: 'Rezervasyondan önce hesabı yap' } },
+      { p: { en: 'Winter flights to sun destinations swing a lot in price, so the flight is usually your biggest variable. Subtract it first, then see how many days your budget buys on the ground.', tr: 'Güneş ülkelerine kış uçuşları fiyatça çok oynar, yani uçak genelde en büyük değişkenindir. Önce onu düş, sonra bütçenin sahada kaç gün aldığını gör.' } },
+      { links: {
+        en: [
+          { href: '/go/united-arab-emirates/', text: 'Dubai trip budget calculator' },
+          { href: '/go/egypt/', text: 'Egypt trip budget calculator' },
+          { href: '/go/thailand/', text: 'Thailand trip budget calculator' },
+          { href: '/blog/best-time-to-travel/', text: 'Best time to travel: a season guide' },
+        ],
+        tr: [
+          { href: '/go/united-arab-emirates/', text: 'Dubai tatil bütçesi hesaplama' },
+          { href: '/go/egypt/', text: 'Mısır tatil bütçesi hesaplama' },
+          { href: '/go/thailand/', text: 'Tayland tatil bütçesi hesaplama' },
+          { href: '/blog/best-time-to-travel/', text: 'En iyi seyahat zamanı: sezon rehberi' },
+        ],
+      } },
+    ],
+  },
+  {
+    slug: 'new-year-trip-on-a-budget-2027',
+    date: '2026-12-09',
+    title: { en: 'Where to Spend New Year 2027 on a Budget', tr: '2027 Yılbaşını Bütçeyle Nerede Geçirmeli' },
+    desc: {
+      en: 'Festive New Year destinations that stay affordable from Türkiye — plus how to dodge the holiday price spike.',
+      tr: 'Türkiye’den uygun kalan şenlikli yılbaşı rotaları — ve tatil zammından nasıl kaçılır.',
+    },
+    blocks: [
+      { p: { en: 'New Year is the single priciest week to travel, but a few destinations give you fireworks, atmosphere and a bill you can actually afford — if you book the flight early and keep the daily spend in check.', tr: 'Yılbaşı seyahat için en pahalı haftadır ama birkaç rota sana havai fişek, atmosfer ve gerçekten karşılayabileceğin bir hesap verir — tabii uçağı erken alıp günlük harcamayı kontrol edersen.' } },
+      { h: { en: 'Affordable New Year atmospheres', tr: 'Uygun yılbaşı atmosferleri' } },
+      { list: {
+        en: ['Georgia (Tbilisi) — visa-free, lively, and one of the cheapest city breaks around.', 'Serbia (Belgrade) — famous for New Year street concerts and low prices.', 'Czechia (Prague) — a fairytale old town; go a few days before the 31st to save.'],
+        tr: ['Gürcistan (Tiflis) — vizesiz, canlı ve en ucuz şehir kaçamaklarından.', 'Sırbistan (Belgrad) — yılbaşı sokak konserleriyle ünlü ve ucuz.', 'Çekya (Prag) — masal gibi bir eski şehir; tasarruf için 31’den birkaç gün önce git.'],
+      } },
+      { h: { en: 'How to dodge the holiday spike', tr: 'Tatil zammından nasıl kaçılır' } },
+      { p: { en: 'Fly out a day or two before the crowd and come back after the 2nd — mid-holiday dates cost far less. Keep 10–15% of your budget as a buffer for pricey New Year’s Eve dinners and surge-priced taxis.', tr: 'Kalabalıktan bir iki gün önce çık, 2’sinden sonra dön — tatil ortası tarihleri çok daha ucuz. Pahalı yılbaşı yemekleri ve zamlı taksiler için bütçenin %10–15’ini tampon tut.' } },
+      { links: {
+        en: [
+          { href: '/go/georgia/', text: 'Georgia trip budget calculator' },
+          { href: '/go/serbia/', text: 'Serbia trip budget calculator' },
+          { href: '/go/czechia/', text: 'Czechia trip budget calculator' },
+          { href: '/blog/cheapest-countries-from-turkiye/', text: 'Cheapest countries to travel from Türkiye' },
+        ],
+        tr: [
+          { href: '/go/georgia/', text: 'Gürcistan tatil bütçesi hesaplama' },
+          { href: '/go/serbia/', text: 'Sırbistan tatil bütçesi hesaplama' },
+          { href: '/go/czechia/', text: 'Çekya tatil bütçesi hesaplama' },
+          { href: '/blog/cheapest-countries-from-turkiye/', text: 'Türkiye’den en ucuz gidilecek ülkeler' },
+        ],
+      } },
+    ],
+  },
 ];
 
 export const GUIDE_SLUGS = GUIDES.map((g) => g.slug);

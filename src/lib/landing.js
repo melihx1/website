@@ -120,14 +120,15 @@ export function staticVisaHtml(country) {
 /** Static blog index (route /blog/), bilingual. */
 export function staticBlogHtml() {
   const card = (g, lang) => `<li><a href="${esc(g.slug)}/"><b>${esc(g.title[lang])}</b></a><br>${esc(g.desc[lang])}</li>`;
+  const byNewest = [...GUIDES].sort((a, b) => (a.date < b.date ? 1 : -1));
   return `<div class="seo-landing">
   <h1>TatilHesap Travel Guides</h1>
   <p>Practical, no-fluff guides to planning a trip on a budget — where your money goes furthest, visa rules, and the best time to travel.</p>
-  <ul>${GUIDES.map((g) => card(g, 'en')).join('\n    ')}</ul>
+  <ul>${byNewest.map((g) => card(g, 'en')).join('\n    ')}</ul>
   <hr>
   <h2 lang="tr">TatilHesap Seyahat Rehberleri</h2>
   <div lang="tr"><p>Bütçeyle tatil planlamak için pratik rehberler — paranın en çok yettiği yerler, vize kuralları ve en iyi seyahat zamanı.</p>
-  <ul>${GUIDES.map((g) => card(g, 'tr')).join('\n    ')}</ul></div>
+  <ul>${byNewest.map((g) => card(g, 'tr')).join('\n    ')}</ul></div>
 </div>`;
 }
 
@@ -138,6 +139,7 @@ export function staticGuideHtml(slug) {
   const render = (lang) => g.blocks.map((b) => {
     if (b.h) return `<h2>${esc(b.h[lang])}</h2>`;
     if (b.list) return `<ul>${b.list[lang].map((li) => `<li>${esc(li)}</li>`).join('')}</ul>`;
+    if (b.links) return `<ul>${b.links[lang].map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a></li>`).join('')}</ul>`;
     return `<p>${esc(b.p[lang])}</p>`;
   }).join('\n    ');
   return `<div class="seo-landing">

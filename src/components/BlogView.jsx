@@ -13,6 +13,16 @@ function Block({ b, lang }) {
       {b.list[lang].map((li, i) => <li key={i}>{li}</li>)}
     </ul>
   );
+  // Internal links block — real crawlable <a href> so Google can follow them.
+  if (b.links) return (
+    <ul className="space-y-1.5 border-l-2 border-sunset-200 pl-4 dark:border-sunset-500/30">
+      {b.links[lang].map((l, i) => (
+        <li key={i}>
+          <a href={l.href} className="font-semibold text-ocean-600 hover:underline dark:text-ocean-400">{l.text} →</a>
+        </li>
+      ))}
+    </ul>
+  );
   return <p className="leading-relaxed text-slate-600 dark:text-slate-300">{b.p[lang]}</p>;
 }
 
@@ -41,7 +51,7 @@ export function BlogView({ slug, lang, t, onOpen, onHome }) {
       </div>
       <p className="mt-1 text-slate-500 dark:text-slate-400">{t.blogSub}</p>
       <div className="mt-6 grid gap-4">
-        {GUIDES.map((g) => (
+        {[...GUIDES].sort((a, b) => (a.date < b.date ? 1 : -1)).map((g) => (
           <button key={g.slug} type="button" onClick={() => onOpen(g.slug)}
             className="card flex flex-col p-5 text-left transition hover:-translate-y-0.5">
             <p className="flex items-center gap-1.5 text-xs text-slate-400"><CalendarDays className="h-3.5 w-3.5" />{fmtDate(g.date, lang)}</p>
