@@ -393,6 +393,154 @@ export const GUIDES = [
       } },
     ],
   },
+  {
+    slug: 'where-to-go-school-break-from-turkiye-2026-12-10',
+    date: '2026-12-10',
+    title: { en: 'Where to Go on the School Break from Türkiye with Kids', tr: 'Sömestr Tatilinde Çocuklarla Nereye Gidilir' },
+    desc: {
+      en: 'Where to go on the school break from Türkiye with kids: Dubai, Spain and Italy compared — family sights, what to eat, daily costs and how to budget a family trip.',
+      tr: 'Sömestr tatilinde çocuklarla nereye gidilir: Dubai, İspanya ve İtalya karşılaştırması — çocuk dostu yerler, ne yenir, günlük masraf ve aile bütçesi nasıl planlanır.',
+    },
+    blocks: [
+      { p: { en: 'The best places to go on the school break from Türkiye with kids are Dubai, Spain and Italy — each mixes easy logistics, family-friendly sights and food children actually eat. Dubai is the sunny theme-park pick, Spain balances city and beach, and Italy turns history into an adventure. Below we compare family sights, food and the daily cost per person.', tr: 'Sömestr tatilinde çocuklarla gidilecek en iyi yerler Dubai, İspanya ve İtalya’dır — her biri kolay ulaşımı, çocuk dostu yerleri ve çocukların gerçekten yediği yemekleri birleştirir. Dubai güneşli tema-park seçeneği, İspanya şehir ve plajı dengeler, İtalya ise tarihi bir maceraya çevirir. Aşağıda çocuk dostu yerleri, yemeği ve kişi başı günlük masrafı karşılaştırdık.' } },
+
+      { h: { en: 'Where should families go on the winter school break?', tr: 'Aileler sömestr tatilinde nereye gitmeli?' } },
+      { p: { en: 'For guaranteed sun and theme parks, Dubai wins; for a mix of culture, parks and mild weather, Spain; for an older child who likes history, Italy. The flight plus a family of four is the budget driver, so a short flight and an apartment (not two hotel rooms) make the biggest difference.', tr: 'Garantili güneş ve tema parkları için Dubai kazanır; kültür, park ve ılıman hava karışımı için İspanya; tarihi seven büyük çocuk için İtalya. Dört kişilik aile + uçak bütçeyi belirler, bu yüzden kısa uçuş ve (iki otel odası yerine) bir daire en büyük farkı yaratır.' } },
+
+      { h: { en: 'Dubai with kids: theme parks and beaches', tr: 'Çocuklarla Dubai: tema parkları ve plajlar' } },
+      { p: { en: 'Visa-free and warm in winter, Dubai is built for families. What to see/do: the aquarium at Dubai Mall, a dune-safari afternoon, the free Dubai Fountain show, and a beach day at Kite Beach with a cheap metro ride there. What to eat: shawarma wraps, mild biryani and plenty of familiar fast food for picky eaters. Daily cost: about $55–85 per person; apartments and the metro keep a family trip down.', tr: 'Vizesiz ve kışın sıcak olan Dubai aileler için kurulmuş gibidir. Ne yapılır: Dubai Mall’daki akvaryum, öğleden sonra çöl safarisi, ücretsiz Dubai Fıskiyesi gösterisi ve ucuz metroyla Kite Beach’te plaj günü. Ne yenir: şavarma dürüm, acısız biryani ve seçici çocuklar için bol tanıdık fast food. Günlük masraf: kişi başı yaklaşık 55–85$; daireler ve metro aile masrafını düşürür.' } },
+
+      { h: { en: 'Spain with kids: city meets beach', tr: 'Çocuklarla İspanya: şehir ve plaj bir arada' } },
+      { p: { en: 'Spain is mild in winter and endlessly family-friendly. What to see/do: Barcelona’s aquarium and Park Güell, a FC Barcelona or football stadium tour, playgrounds and plazas everywhere, and the science museums in Valencia. What to eat: tortilla, churros con chocolate, and simple grilled chicken or paella kids love. Daily cost: about $60–95 per person. Note: Spain is Schengen, so Turkish citizens need a visa in advance.', tr: 'İspanya kışın ılıman ve sonsuz derecede aile dostudur. Ne yapılır: Barselona’da akvaryum ve Park Güell, bir FC Barcelona/stadyum turu, her yerde oyun alanları ve meydanlar, Valencia’da bilim müzeleri. Ne yenir: tortilla, churros con chocolate ve çocukların sevdiği sade ızgara tavuk ya da paella. Günlük masraf: kişi başı yaklaşık 60–95$. Not: İspanya Schengen, bu yüzden Türk vatandaşları önceden vize almalı.' } },
+
+      { h: { en: 'Italy with kids: history as an adventure', tr: 'Çocuklarla İtalya: macera gibi tarih' } },
+      { p: { en: 'For a slightly older child, Italy makes history exciting. What to see/do: the Colosseum and a gelato walk in Rome, the canals and a boat ride in Venice, pizza-making near Naples. What to eat: pizza margherita, pasta and endless gelato — the easiest kids’ menu in Europe. Daily cost: about $65–100 per person. Italy is Schengen, so plan the visa ahead.', tr: 'Biraz daha büyük bir çocuk için İtalya tarihi heyecanlı kılar. Ne yapılır: Roma’da Kolezyum ve dondurma yürüyüşü, Venedik’te kanallar ve tekne turu, Napoli yakınında pizza yapımı. Ne yenir: pizza margherita, makarna ve bitmeyen dondurma — Avrupa’nın en kolay çocuk menüsü. Günlük masraf: kişi başı yaklaşık 65–100$. İtalya Schengen, vizeyi önceden planla.' } },
+
+      { h: { en: 'Family destinations compared', tr: 'Aile rotaları karşılaştırması' } },
+      { table: {
+        en: {
+          head: ['Destination', 'Daily cost / person', 'Entry', 'Best for'],
+          rows: [
+            ['Dubai (UAE)', '$55–85', 'Visa-free', 'Theme parks, winter sun'],
+            ['Spain', '$60–95', 'Schengen visa', 'City + beach, mild weather'],
+            ['Italy', '$65–100', 'Schengen visa', 'History, easy kids’ food'],
+          ],
+        },
+        tr: {
+          head: ['Rota', 'Günlük / kişi', 'Giriş', 'En uygun'],
+          rows: [
+            ['Dubai (BAE)', '55–85$', 'Vizesiz', 'Tema parkları, kış güneşi'],
+            ['İspanya', '60–95$', 'Schengen vizesi', 'Şehir + plaj, ılıman hava'],
+            ['İtalya', '65–100$', 'Schengen vizesi', 'Tarih, kolay çocuk yemeği'],
+          ],
+        },
+      } },
+
+      { h: { en: 'How do you budget a family school-break trip?', tr: 'Aile sömestr tatili bütçesi nasıl yapılır?' } },
+      { p: { en: 'Count per person, not per couple: multiply the daily cost by everyone, then add the four flights and visas up front. Choosing an apartment over two hotel rooms, cooking breakfast, and using city transit cards saves the most. Enter your family budget into our calculator to see how many days it covers at each destination.', tr: 'Çift başına değil kişi başına hesapla: günlük masrafı herkesle çarp, sonra dört uçak ve vizeyi baştan ekle. İki otel odası yerine daire seçmek, kahvaltıyı evde yapmak ve şehir ulaşım kartı kullanmak en çok tasarruf ettirir. Aile bütçeni hesaplayıcımıza gir, her rotada kaç gün yettiğini gör.' } },
+      { links: {
+        en: [
+          { href: '/go/united-arab-emirates/', text: 'Calculate your Dubai family trip budget' },
+          { href: '/go/spain/', text: 'Calculate your Spain family trip budget' },
+          { href: '/go/italy/', text: 'Calculate your Italy family trip budget' },
+          { href: '/blog/best-time-to-travel/', text: 'Best time to travel: a season guide' },
+        ],
+        tr: [
+          { href: '/go/united-arab-emirates/', text: 'Dubai aile tatili bütçeni hesapla' },
+          { href: '/go/spain/', text: 'İspanya aile tatili bütçeni hesapla' },
+          { href: '/go/italy/', text: 'İtalya aile tatili bütçeni hesapla' },
+          { href: '/blog/best-time-to-travel/', text: 'En iyi seyahat zamanı: sezon rehberi' },
+        ],
+      } },
+
+      { h: { en: 'Frequently asked questions', tr: 'Sık sorulan sorular' } },
+      { faq: {
+        en: [
+          { q: 'Where is the cheapest family trip from Türkiye on the school break?', a: 'Dubai is often the best value for a family because it is visa-free, warm in winter, and easy to do cheaply with the metro, free attractions and an apartment — roughly $55–85 per person a day.' },
+          { q: 'Do kids need their own visa for Spain or Italy?', a: 'Yes. Spain and Italy are in the Schengen area, so every traveller including children needs a visa arranged in advance. Dubai is visa-free for Turkish passport holders.' },
+          { q: 'How do I keep a family trip affordable?', a: 'Book an apartment instead of two hotel rooms, travel in the week rather than the holiday peak, cook breakfast, and use city transit passes. The calculator shows how many days your total family budget buys.' },
+        ],
+        tr: [
+          { q: 'Sömestr tatilinde Türkiye’den en ucuz aile tatili nerede?', a: 'Dubai aile için genelde en iyi değerdir: vizesiz, kışın sıcak ve metro, ücretsiz etkinlikler ve daireyle ucuza yapılabilir — günlük kişi başı kabaca 55–85$.' },
+          { q: 'İspanya veya İtalya için çocukların da vizesi gerekir mi?', a: 'Evet. İspanya ve İtalya Schengen bölgesinde, bu yüzden çocuklar dâhil her yolcunun önceden alınmış vizesi olmalı. Dubai Türk pasaportuna vizesizdir.' },
+          { q: 'Aile tatilini nasıl uygun tutarım?', a: 'İki otel odası yerine daire al, tatil zirvesi yerine hafta içi git, kahvaltıyı evde yap ve şehir ulaşım kartı kullan. Hesaplayıcı toplam aile bütçenin kaç gün aldığını gösterir.' },
+        ],
+      } },
+    ],
+  },
+  {
+    slug: 'japan-on-a-budget-from-turkiye-2026-12-10',
+    date: '2026-12-10',
+    title: { en: 'Japan on a Budget from Türkiye: Tokyo, Kyoto, Osaka', tr: 'Bütçeyle Japonya: Türkiye’den Tokyo, Kyoto, Osaka' },
+    desc: {
+      en: 'Japan on a budget from Türkiye is doable: Tokyo, Kyoto and Osaka compared — what to see, what to eat, daily costs and how to save on trains and food.',
+      tr: 'Bütçeyle Japonya Türkiye’den mümkün: Tokyo, Kyoto ve Osaka karşılaştırması — ne gezilir, ne yenir, günlük masraf ve tren ile yemekte nasıl tasarruf edilir.',
+    },
+    blocks: [
+      { p: { en: 'Japan on a budget from Türkiye is absolutely doable: plan on roughly $70–100 a day per person across Tokyo, Kyoto and Osaka, plus the flight. The secret is cheap, incredible food (a bowl of ramen costs a few dollars), free temples and parks, and smart train passes. Below we compare the three cities — what to see, what to eat and the daily cost.', tr: 'Bütçeyle Japonya Türkiye’den kesinlikle mümkün: Tokyo, Kyoto ve Osaka genelinde kişi başı günlük kabaca 70–100$ artı uçak hesapla. Sır şu: ucuz ve inanılmaz yemek (bir kâse ramen birkaç dolar), ücretsiz tapınaklar ve parklar ve akıllı tren kartları. Aşağıda üç şehri karşılaştırdık — ne gezilir, ne yenir ve günlük masraf.' } },
+
+      { h: { en: 'Is Japan expensive for Turkish travellers?', tr: 'Japonya Türk gezginler için pahalı mı?' } },
+      { p: { en: 'Less than people think. The flight and trains are the big costs; food and sightseeing are cheap. A filling meal is often $5–9, many temples and gardens are free or a dollar or two, and a 7-day stay spread over Tokyo, Kyoto and Osaka keeps the long flight worthwhile. Turkish passport holders can visit Japan visa-free for short tourism.', tr: 'Sanıldığından az. Uçak ve trenler büyük masraf; yemek ve gezme ucuz. Doyurucu bir öğün çoğu zaman 5–9$, birçok tapınak ve bahçe ücretsiz ya da bir-iki dolar ve Tokyo, Kyoto, Osaka’ya yayılan 7 günlük kalış uzun uçuşu değerli kılar. Türk pasaportu sahipleri kısa turizm için Japonya’ya vizesiz gidebilir.' } },
+
+      { h: { en: 'Tokyo: neon city on the cheap', tr: 'Tokyo: ucuza neon şehri' } },
+      { p: { en: 'What to see/do: the Shibuya crossing and Shinjuku nightlife, the Senso-ji temple in Asakusa (free), the Meiji shrine and its park, and the views from the free Metropolitan Government observatory. What to eat: ramen, conveyor-belt sushi, and convenience-store onigiri that are genuinely good. Daily cost: about $75–105 per person. Save with a prepaid Suica card and capsule or business hotels.', tr: 'Ne yapılır: Shibuya geçidi ve Shinjuku gece hayatı, Asakusa’da Senso-ji tapınağı (ücretsiz), Meiji tapınağı ve parkı, ücretsiz Metropolitan Government seyir terasından manzara. Ne yenir: ramen, dönen bantlı suşi ve gerçekten güzel marketlerdeki onigiri. Günlük masraf: kişi başı yaklaşık 75–105$. Suica kartı ve kapsül/iş otelleriyle tasarruf et.' } },
+
+      { h: { en: 'Kyoto: temples, mostly free', tr: 'Kyoto: tapınaklar, çoğu ücretsiz' } },
+      { p: { en: 'What to see/do: the Fushimi Inari shrine with its thousands of red gates (free), the Arashiyama bamboo grove (free), Gion’s old streets, and a handful of paid temples worth the few dollars. What to eat: udon, yudofu (tofu hot pot) and matcha sweets. Daily cost: about $70–95 per person. Kyoto is a short, cheap train from Osaka, so pair them.', tr: 'Ne yapılır: binlerce kırmızı kapısıyla Fushimi Inari tapınağı (ücretsiz), Arashiyama bambu ormanı (ücretsiz), Gion’un eski sokakları ve birkaç dolara değen birkaç ücretli tapınak. Ne yenir: udon, yudofu (tofu güveç) ve matcha tatlıları. Günlük masraf: kişi başı yaklaşık 70–95$. Kyoto, Osaka’ya kısa ve ucuz bir tren mesafesinde, ikisini birleştir.' } },
+
+      { h: { en: 'Osaka: Japan’s street-food capital', tr: 'Osaka: Japonya’nın sokak-yemeği başkenti' } },
+      { p: { en: 'What to see/do: the neon of Dotonbori, Osaka Castle and its park, and a day trip to the deer park of nearby Nara. What to eat: takoyaki (octopus balls), okonomiyaki (savoury pancake) and kushikatsu — Osaka is where you eat cheap and brilliantly. Daily cost: about $65–90 per person, usually the cheapest of the three.', tr: 'Ne yapılır: Dotonbori’nin neonları, Osaka Kalesi ve parkı, yakındaki Nara’nın geyik parkına günübirlik tur. Ne yenir: takoyaki (ahtapot topları), okonomiyaki (tuzlu krep) ve kushikatsu — Osaka ucuz ve harika yediğin yer. Günlük masraf: kişi başı yaklaşık 65–90$, genelde üçünün en ucuzu.' } },
+
+      { h: { en: 'Tokyo vs Kyoto vs Osaka: a quick comparison', tr: 'Tokyo, Kyoto ve Osaka: hızlı karşılaştırma' } },
+      { table: {
+        en: {
+          head: ['City', 'Daily cost / person', 'Known for', 'Budget tip'],
+          rows: [
+            ['Tokyo', '$75–105', 'Neon city, nightlife', 'Suica card + capsule hotels'],
+            ['Kyoto', '$70–95', 'Temples, old streets', 'Most shrines are free'],
+            ['Osaka', '$65–90', 'Street food', 'Eat at stalls in Dotonbori'],
+          ],
+        },
+        tr: {
+          head: ['Şehir', 'Günlük / kişi', 'Ünlü olduğu', 'Bütçe ipucu'],
+          rows: [
+            ['Tokyo', '75–105$', 'Neon şehir, gece hayatı', 'Suica kartı + kapsül otel'],
+            ['Kyoto', '70–95$', 'Tapınaklar, eski sokaklar', 'Tapınakların çoğu ücretsiz'],
+            ['Osaka', '65–90$', 'Sokak yemeği', 'Dotonbori’de tezgâhta ye'],
+          ],
+        },
+      } },
+
+      { h: { en: 'How do you save money in Japan?', tr: 'Japonya’da nasıl tasarruf edilir?' } },
+      { p: { en: 'Eat at ramen shops, conveyor sushi and convenience stores; sleep in business or capsule hotels; use IC cards (Suica/ICOCA) and compare a rail pass against point-to-point tickets for your route; and lean on the many free temples, shrines and parks. Enter your budget into our calculator to see how many days Japan gives you after the flight.', tr: 'Ramen dükkânları, bantlı suşi ve marketlerde ye; iş veya kapsül otellerde kal; IC kart (Suica/ICOCA) kullan ve rotana göre rail pass ile tekli bileti karşılaştır; ve bol sayıda ücretsiz tapınak, türbe ve parka yaslan. Bütçeni hesaplayıcımıza gir, uçaktan sonra Japonya’nın sana kaç gün verdiğini gör.' } },
+      { links: {
+        en: [
+          { href: '/go/japan/', text: 'Calculate your Japan trip budget and length' },
+          { href: '/blog/best-time-to-travel/', text: 'Best time to travel: a season guide' },
+          { href: '/blog/cheapest-countries-from-turkiye/', text: 'Cheapest countries to travel from Türkiye' },
+        ],
+        tr: [
+          { href: '/go/japan/', text: 'Japonya tatil bütçeni ve süreni hesapla' },
+          { href: '/blog/best-time-to-travel/', text: 'En iyi seyahat zamanı: sezon rehberi' },
+          { href: '/blog/cheapest-countries-from-turkiye/', text: 'Türkiye’den en ucuz gidilecek ülkeler' },
+        ],
+      } },
+
+      { h: { en: 'Frequently asked questions', tr: 'Sık sorulan sorular' } },
+      { faq: {
+        en: [
+          { q: 'Can you visit Japan on a budget from Türkiye?', a: 'Yes. After the flight, Japan runs about $70–100 per person a day across Tokyo, Kyoto and Osaka, thanks to cheap food, free temples and smart train passes.' },
+          { q: 'Do Turkish citizens need a visa for Japan?', a: 'Turkish passport holders can visit Japan visa-free for short tourist stays. Always confirm the current rule and allowed duration on the official source before booking.' },
+          { q: 'What is the cheapest Japanese city to visit?', a: 'Osaka is usually the cheapest of the three, especially for food, at roughly $65–90 per person a day. Pair it with nearby Kyoto to save on trains.' },
+        ],
+        tr: [
+          { q: 'Türkiye’den bütçeyle Japonya’ya gidilir mi?', a: 'Evet. Uçaktan sonra Japonya, ucuz yemek, ücretsiz tapınaklar ve akıllı tren kartları sayesinde Tokyo, Kyoto ve Osaka genelinde kişi başı günlük kabaca 70–100$ tutar.' },
+          { q: 'Japonya için Türk vatandaşına vize gerekli mi?', a: 'Türk pasaportu sahipleri kısa turistik kalışlarda Japonya’ya vizesiz gidebilir. Rezervasyondan önce güncel kuralı ve izin verilen süreyi resmi kaynaktan mutlaka teyit et.' },
+          { q: 'En ucuz Japon şehri hangisi?', a: 'Üçünün genelde en ucuzu, özellikle yemekte, günlük kişi başı kabaca 65–90$ ile Osaka’dır. Trenden tasarruf için yakındaki Kyoto ile birleştir.' },
+        ],
+      } },
+    ],
+  },
 ];
 
 export const GUIDE_SLUGS = GUIDES.map((g) => g.slug);
