@@ -26,7 +26,7 @@ import { WorldMap } from './components/WorldMap.jsx';
 import { RoutePlanner } from './components/RoutePlanner.jsx';
 import { BlogView } from './components/BlogView.jsx';
 import { DestinationLinks } from './components/DestinationLinks.jsx';
-import { GUIDE_SLUGS, findGuide } from './lib/guides.js';
+import { GUIDE_SLUGS, findGuide, findGuideByTr, trSlug } from './lib/guides.js';
 import { Section } from './components/Section.jsx';
 import { slugify } from './lib/site.js';
 import { PAGES, PAGE_KEYS } from './lib/pages.js';
@@ -70,9 +70,38 @@ function readInitialRoute() {
   return out;
 }
 
+// Resolve the blog route and its language from the injected window flags (set
+// by the pre-render) or the URL path. English lives at /blog/<slug>/, Turkish
+// at /tr/blog/<slugTr>/. `blog` is always the canonical English slug (or
+// 'index' / null); `blogLang` is which language page we are on.
+function readBlogBoot() {
+  try {
+    const w = typeof window !== 'undefined' ? window.__BLOG__ : undefined;
+    const wl = typeof window !== 'undefined' ? window.__BLOGLANG__ : undefined;
+    const lang = wl === 'tr' ? 'tr' : wl === 'en' ? 'en' : null;
+    if (w === '') return { blog: 'index', blogLang: lang ?? 'en' };
+    if (w && GUIDE_SLUGS.includes(w)) return { blog: w, blogLang: lang ?? 'en' };
+    const p = location.pathname;
+    let m = p.match(/^\/tr\/blog\/([^/]*)\/?$/);
+    if (m) { const g = findGuideByTr(m[1]); return { blog: g ? g.slug : 'index', blogLang: 'tr' }; }
+    m = p.match(/^\/blog\/([^/]*)\/?$/);
+    if (m) return { blog: GUIDE_SLUGS.includes(m[1]) ? m[1] : 'index', blogLang: 'en' };
+    return { blog: null, blogLang: 'en' };
+  } catch { return { blog: null, blogLang: 'en' }; }
+}
+
+// Path for a blog article/index in a given language (en → /blog/…, tr → /tr/blog/…).
+function blogUrl(slug, lang) {
+  if (!slug || slug === 'index') return lang === 'tr' ? '/tr/blog/' : '/blog/';
+  if (lang === 'tr') { const g = findGuide(slug); return `/tr/blog/${g ? trSlug(g) : slug}/`; }
+  return `/blog/${slug}/`;
+}
+
 export default function App() {
   const route = useRef(readInitialRoute()).current;
-  const [lang, setLang] = useState(() => route.lang ?? store.get('tr-lang', browserTR ? 'tr' : 'en'));
+  const boot = useRef(readBlogBoot()).current;
+  // On a blog landing page the page language wins (SEO: /blog/ = EN, /tr/blog/ = TR).
+  const [lang, setLang] = useState(() => (boot.blog !== null ? boot.blogLang : route.lang ?? store.get('tr-lang', browserTR ? 'tr' : 'en')));
   const [cur, setCur] = useState(() => route.cur ?? store.get('tr-cur', browserTR ? 'TRY' : 'USD'));
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
   const [origin, setOrigin] = useState(() => route.origin ?? store.get('tr-origin', browserTR ? 'TR' : 'GLOBAL'));
@@ -108,17 +137,9 @@ export default function App() {
       return seg ? (COUNTRIES.find((c) => slugify(c.name.en) === seg)?.id ?? null) : null;
     } catch { return null; }
   });
-  // Blog route: null = not blog, 'index' = blog home, '<slug>' = an article.
-  const [blog, setBlog] = useState(() => {
-    try {
-      const w = typeof window !== 'undefined' ? window.__BLOG__ : undefined;
-      if (w === '') return 'index';
-      if (w && GUIDE_SLUGS.includes(w)) return w;
-      const m = location.pathname.match(/^\/blog\/([^/]*)\/?$/);
-      if (m) return GUIDE_SLUGS.includes(m[1]) ? m[1] : 'index';
-      return null;
-    } catch { return null; }
-  });
+  // Blog route: null = not blog, 'index' = blog home, '<slug>' = an article
+  // (always the canonical English slug). The language is driven by `lang`.
+  const [blog, setBlog] = useState(boot.blog);
   const ratesInfo = useRates();
   const topRef = useRef(null);
   const calcRef = useRef(null);
@@ -176,12 +197,26 @@ export default function App() {
     try { history.pushState(null, '', '/'); } catch { /* ignore */ }
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }, []);
-  // Open the blog index or a specific article (route /blog/ and /blog/<slug>/).
+  // Open the blog index or a specific article, in the current language
+  // (EN → /blog/…, TR → /tr/blog/…).
   const openBlog = useCallback((slug = 'index') => {
     setInfoPage(null); setVisaDest(null); setLanding(false); setBlog(slug);
-    try { history.pushState(null, '', slug === 'index' ? '/blog/' : `/blog/${slug}/`); } catch { /* ignore */ }
+    try { history.pushState(null, '', blogUrl(slug, lang)); } catch { /* ignore */ }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [lang]);
+  // Switch the current blog page to the other language's dedicated URL.
+  const switchBlogLang = useCallback(() => {
+    const next = lang === 'tr' ? 'en' : 'tr';
+    setLang(next);
+    try { history.pushState(null, '', blogUrl(blog, next)); } catch { /* ignore */ }
+  }, [lang, blog]);
+  // Header language buttons: on a blog page, change language = navigate to the
+  // matching translated URL; elsewhere it just switches the UI language.
+  const changeLang = useCallback((l) => {
+    if (l === lang) return;
+    if (blog !== null) { setLang(l); try { history.pushState(null, '', blogUrl(blog, l)); } catch { /* ignore */ } return; }
+    setLang(l);
+  }, [lang, blog]);
   // Open a destination's own landing route (/go/<slug>/) from an internal link,
   // keeping the country-specific title and H1 as on a direct visit.
   const openGo = useCallback((id) => {
@@ -212,9 +247,14 @@ export default function App() {
   useEffect(() => {
     const onPop = () => {
       try {
+        const tbm = location.pathname.match(/^\/tr\/blog\/([^/]*)\/?$/);
+        if (tbm) {
+          const g = findGuideByTr(tbm[1]);
+          setBlog(g ? g.slug : 'index'); setLang('tr'); setInfoPage(null); setVisaDest(null); setLanding(false); return;
+        }
         const bm = location.pathname.match(/^\/blog\/([^/]*)\/?$/);
         if (bm) {
-          setBlog(GUIDE_SLUGS.includes(bm[1]) ? bm[1] : 'index'); setInfoPage(null); setVisaDest(null); setLanding(false); return;
+          setBlog(GUIDE_SLUGS.includes(bm[1]) ? bm[1] : 'index'); setLang('en'); setInfoPage(null); setVisaDest(null); setLanding(false); return;
         }
         setBlog(null);
         const vm = location.pathname.match(/^\/visa\/([^/]+)\/?$/);
@@ -319,7 +359,7 @@ export default function App() {
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <div className="flex rounded-full bg-white/10 p-0.5 text-xs font-bold ring-1 ring-sunset-400/50" role="group" aria-label={t.language}>
               {['en', 'tr'].map((l) => (
-                <button key={l} type="button" onClick={() => setLang(l)} aria-pressed={lang === l}
+                <button key={l} type="button" onClick={() => changeLang(l)} aria-pressed={lang === l}
                   className={`rounded-full px-2.5 py-1 transition sm:px-3 ${lang === l ? 'bg-sunset-400 text-ocean-950' : 'text-white/70 hover:text-white'}`}>
                   {l.toUpperCase()}
                 </button>
@@ -367,7 +407,7 @@ export default function App() {
       <main className="mx-auto -mt-20 max-w-6xl space-y-8 px-4 pb-16">
         {infoPage && <PageView page={infoPage} lang={lang} />}
         {visaDest && <VisaDetail country={visaCountry} cur={cur} lang={lang} t={t} onCalc={() => leaveVisa(visaDest)} />}
-        {blog && <BlogView slug={blog === 'index' ? null : blog} lang={lang} t={t} onOpen={openBlog} onHome={() => openBlog('index')} onGo={openGo} />}
+        {blog && <BlogView slug={blog === 'index' ? null : blog} lang={lang} t={t} onOpen={openBlog} onHome={() => openBlog('index')} onGo={openGo} onSwitchLang={switchBlogLang} />}
         {!infoPage && !visaDest && !blog && <>
         {tab === 'discover' && (
           <div className="space-y-6">

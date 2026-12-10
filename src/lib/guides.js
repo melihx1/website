@@ -5,6 +5,7 @@
 export const GUIDES = [
   {
     slug: 'budget-trip-planning-2026',
+    slugTr: 'butce-dostu-tatil-nasil-planlanir-2026',
     date: '2026-01-15',
     title: { en: 'How to Plan a Budget Trip in 2026', tr: 'Bütçe Dostu Tatil Nasıl Planlanır (2026)' },
     desc: {
@@ -27,6 +28,7 @@ export const GUIDES = [
   },
   {
     slug: 'cheapest-countries-from-turkiye',
+    slugTr: 'turkiyeden-en-ucuz-gidilecek-ulkeler',
     date: '2026-01-20',
     title: { en: 'Cheapest Countries to Travel from Türkiye', tr: 'Türkiye’den En Ucuz Gidilecek Ülkeler' },
     desc: {
@@ -46,6 +48,7 @@ export const GUIDES = [
   },
   {
     slug: 'visa-free-turkish-passport',
+    slugTr: 'turk-pasaportuyla-vizesiz-ulkeler',
     date: '2026-01-25',
     title: { en: 'Easy-Entry Countries for Turkish Passport Holders', tr: 'Türk Pasaportuyla Kolay Girilen Ülkeler' },
     desc: {
@@ -65,6 +68,7 @@ export const GUIDES = [
   },
   {
     slug: 'best-time-to-travel',
+    slugTr: 'en-iyi-seyahat-zamani-sezon-rehberi',
     date: '2026-02-01',
     title: { en: 'Best Time to Travel: A Season Guide', tr: 'En İyi Seyahat Zamanı: Sezon Rehberi' },
     desc: {
@@ -85,6 +89,7 @@ export const GUIDES = [
   },
   {
     slug: 'winter-sun-escapes-from-turkiye',
+    slugTr: 'kisin-turkiyeden-gidilecek-sicak-ulkeler',
     date: '2026-12-09',
     title: { en: 'Winter Sun Destinations from Türkiye on a Budget', tr: 'Kışın Türkiye’den Gidilecek Sıcak Ülkeler (Bütçe Dostu)' },
     desc: {
@@ -165,6 +170,7 @@ export const GUIDES = [
   },
   {
     slug: 'new-year-trip-on-a-budget-2027',
+    slugTr: 'ucuz-yilbasi-tatili-2027-nereye-gidilir',
     date: '2026-12-09',
     title: { en: 'Cheap New Year Trip 2027 from Türkiye: Where to Go', tr: 'Ucuz Yılbaşı Tatili 2027: Türkiye’den Nereye Gidilir' },
     desc: {
@@ -245,6 +251,7 @@ export const GUIDES = [
   },
   {
     slug: 'budget-ski-holiday-from-turkiye-2026-12-09',
+    slugTr: 'butce-dostu-kayak-tatili-turkiyeden',
     date: '2026-12-09',
     title: { en: 'Budget Ski Holiday from Türkiye: Best Cheap Resorts', tr: 'Bütçe Dostu Kayak Tatili: Türkiye’den En Ucuz Pistler' },
     desc: {
@@ -320,6 +327,7 @@ export const GUIDES = [
   },
   {
     slug: 'cheapest-city-breaks-in-europe-from-turkiye-2026-12-09',
+    slugTr: 'avrupanin-en-ucuz-sehir-kacamaklari',
     date: '2026-12-09',
     title: { en: 'Cheapest City Breaks in Europe from Türkiye', tr: 'Türkiye’den Avrupa’nın En Ucuz Şehir Kaçamakları' },
     desc: {
@@ -395,6 +403,7 @@ export const GUIDES = [
   },
   {
     slug: 'where-to-go-school-break-from-turkiye-2026-12-10',
+    slugTr: 'somestr-tatilinde-cocuklarla-nereye-gidilir',
     date: '2026-12-10',
     title: { en: 'Where to Go on the School Break from Türkiye with Kids', tr: 'Sömestr Tatilinde Çocuklarla Nereye Gidilir' },
     desc: {
@@ -470,6 +479,7 @@ export const GUIDES = [
   },
   {
     slug: 'japan-on-a-budget-from-turkiye-2026-12-10',
+    slugTr: 'butceyle-japonya-turkiyeden',
     date: '2026-12-10',
     title: { en: 'Japan on a Budget from Türkiye: Tokyo, Kyoto, Osaka', tr: 'Bütçeyle Japonya: Türkiye’den Tokyo, Kyoto, Osaka' },
     desc: {
@@ -543,5 +553,33 @@ export const GUIDES = [
   },
 ];
 
+// Turkish-friendly slug fallback: map Turkish letters to ASCII, then slugify.
+// Used only if a guide is missing an explicit slugTr (e.g. a future post), so
+// every article always has a stable /tr/blog/ URL and no link can 404.
+const slugifyTr = (s) =>
+  String(s)
+    .replace(/İ/g, 'i').replace(/ı/g, 'i').replace(/Ş/g, 's').replace(/ş/g, 's')
+    .replace(/Ğ/g, 'g').replace(/ğ/g, 'g').replace(/Ü/g, 'u').replace(/ü/g, 'u')
+    .replace(/Ö/g, 'o').replace(/ö/g, 'o').replace(/Ç/g, 'c').replace(/ç/g, 'c')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase().trim()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+/** The Turkish slug for a guide (explicit slugTr, or a stable fallback). */
+export const trSlug = (g) => g.slugTr || slugifyTr(g.title.tr);
+
 export const GUIDE_SLUGS = GUIDES.map((g) => g.slug);
+export const GUIDE_SLUGS_TR = GUIDES.map((g) => trSlug(g));
 export const findGuide = (slug) => GUIDES.find((g) => g.slug === slug);
+export const findGuideByTr = (slugTr) => GUIDES.find((g) => trSlug(g) === slugTr);
+
+/** Rewrite an internal blog href to the Turkish blog tree for TR pages; /go/
+ *  and external links are left untouched. */
+export const localizeBlogHref = (href, lang) => {
+  if (lang !== 'tr' || typeof href !== 'string') return href;
+  if (href === '/blog/' || href === '/blog') return '/tr/blog/';
+  const m = /^\/blog\/([^/]+)\/?$/.exec(href);
+  if (!m) return href;
+  const g = findGuide(m[1]);
+  return g ? `/tr/blog/${trSlug(g)}/` : href;
+};

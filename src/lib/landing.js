@@ -8,7 +8,8 @@ import { ORIGINS } from '../data/countries.js';
 import { calculate, visaStatus, defaultFixed } from './calc.js';
 import { PAGES } from './pages.js';
 import { visaFacts, VISA_LABEL } from './visa.js';
-import { GUIDES, findGuide } from './guides.js';
+import { GUIDES, findGuide, trSlug, localizeBlogHref } from './guides.js';
+import { SITE_URL } from './site.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -124,79 +125,97 @@ export function staticVisaHtml(country) {
 </div>`;
 }
 
-/** Static blog index (route /blog/), bilingual. */
-export function staticBlogHtml() {
-  const by = (lang) => (lang === 'tr' ? 'Yazan' : 'By');
-  const card = (g, lang) => `<li><a href="${esc(g.slug)}/"><b>${esc(g.title[lang])}</b></a><br><small>${by(lang)} ${BLOG_AUTHOR} · <time datetime="${esc(g.date)}">${fmtDate(g.date, lang)}</time></small><br>${esc(g.desc[lang])}</li>`;
+/** Static blog index, single-language (EN at /blog/, TR at /tr/blog/). */
+export function staticBlogHtml(lang = 'en') {
+  const L = lang === 'tr' ? 'tr' : 'en';
+  const by = L === 'tr' ? 'Yazan' : 'By';
+  const href = (g) => (L === 'tr' ? `/tr/blog/${trSlug(g)}/` : `/blog/${g.slug}/`);
+  const card = (g) => `<li><a href="${esc(href(g))}"><b>${esc(g.title[L])}</b></a><br><small>${by} ${BLOG_AUTHOR} · <time datetime="${esc(g.date)}">${fmtDate(g.date, L)}</time></small><br>${esc(g.desc[L])}</li>`;
   const byNewest = [...GUIDES].sort((a, b) => (a.date < b.date ? 1 : -1));
-  return `<div class="seo-landing">
+  const switchLink = L === 'tr'
+    ? '<p><a href="/blog/" hreflang="en">English version →</a></p>'
+    : '<p><a href="/tr/blog/" hreflang="tr">Türkçe sürüm →</a></p>';
+  if (L === 'tr') {
+    return `<div class="seo-landing" lang="tr">
+  <h1>TatilHesap Seyahat Rehberleri</h1>
+  <p>Bütçeyle tatil planlamak için pratik rehberler — paranın en çok yettiği yerler, vize kuralları ve en iyi seyahat zamanı.</p>
+  ${switchLink}
+  <ul>${byNewest.map(card).join('\n    ')}</ul>
+</div>`;
+  }
+  return `<div class="seo-landing" lang="en">
   <h1>TatilHesap Travel Guides</h1>
   <p>Practical, no-fluff guides to planning a trip on a budget — where your money goes furthest, visa rules, and the best time to travel.</p>
-  <ul>${byNewest.map((g) => card(g, 'en')).join('\n    ')}</ul>
-  <hr>
-  <h2 lang="tr">TatilHesap Seyahat Rehberleri</h2>
-  <div lang="tr"><p>Bütçeyle tatil planlamak için pratik rehberler — paranın en çok yettiği yerler, vize kuralları ve en iyi seyahat zamanı.</p>
-  <ul>${byNewest.map((g) => card(g, 'tr')).join('\n    ')}</ul></div>
+  ${switchLink}
+  <ul>${byNewest.map(card).join('\n    ')}</ul>
 </div>`;
 }
 
-/** Static single-guide article (route /blog/<slug>/), bilingual. */
-export function staticGuideHtml(slug) {
+/** Static single-guide article, single-language (EN /blog/<slug>/, TR
+ *  /tr/blog/<slugTr>/). TR internal blog links point to the TR tree. */
+export function staticGuideHtml(slug, lang = 'en') {
   const g = findGuide(slug);
   if (!g) return '';
-  const render = (lang) => g.blocks.map((b) => {
-    if (b.h) return `<h2>${esc(b.h[lang])}</h2>`;
-    if (b.list) return `<ul>${b.list[lang].map((li) => `<li>${esc(li)}</li>`).join('')}</ul>`;
+  const L = lang === 'tr' ? 'tr' : 'en';
+  const render = () => g.blocks.map((b) => {
+    if (b.h) return `<h2>${esc(b.h[L])}</h2>`;
+    if (b.list) return `<ul>${b.list[L].map((li) => `<li>${esc(li)}</li>`).join('')}</ul>`;
     if (b.table) {
-      const tb = b.table[lang];
+      const tb = b.table[L];
       return `<table><thead><tr>${tb.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     }
-    if (b.faq) return b.faq[lang].map((f) => `<h3>${esc(f.q)}</h3>\n    <p>${esc(f.a)}</p>`).join('\n    ');
-    if (b.links) return `<ul>${b.links[lang].map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a></li>`).join('')}</ul>`;
-    return `<p>${esc(b.p[lang])}</p>`;
+    if (b.faq) return b.faq[L].map((f) => `<h3>${esc(f.q)}</h3>\n    <p>${esc(f.a)}</p>`).join('\n    ');
+    if (b.links) return `<ul>${b.links[L].map((l) => `<li><a href="${esc(localizeBlogHref(l.href, L))}">${esc(l.text)}</a></li>`).join('')}</ul>`;
+    return `<p>${esc(b.p[L])}</p>`;
   }).join('\n    ');
-  return `<div class="seo-landing">
-  <h1>${esc(g.title.en)}</h1>
-  <p class="byline">By ${BLOG_AUTHOR} · <time datetime="${esc(g.date)}">${fmtDate(g.date, 'en')}</time></p>
-  <p><i>${esc(g.desc.en)}</i></p>
-  ${render('en')}
-  <hr>
-  <div lang="tr"><h2>${esc(g.title.tr)}</h2>
-  <p class="byline">Yazan: ${BLOG_AUTHOR} · <time datetime="${esc(g.date)}">${fmtDate(g.date, 'tr')}</time></p>
-  <p><i>${esc(g.desc.tr)}</i></p>
-  ${render('tr')}</div>
-  <p><a href="../">← TatilHesap</a></p>
+  const enUrl = `/blog/${g.slug}/`;
+  const trUrl = `/tr/blog/${trSlug(g)}/`;
+  const byline = L === 'tr' ? `Yazan: ${BLOG_AUTHOR}` : `By ${BLOG_AUTHOR}`;
+  const switchLink = L === 'tr'
+    ? `<p class="lang-switch"><a href="${enUrl}" hreflang="en">English version →</a></p>`
+    : `<p class="lang-switch"><a href="${trUrl}" hreflang="tr">Türkçe sürüm →</a></p>`;
+  const backLink = L === 'tr' ? '<p><a href="/tr/blog/">← Rehberler</a></p>' : '<p><a href="/blog/">← Guides</a></p>';
+  return `<div class="seo-landing" lang="${L}">
+  <h1>${esc(g.title[L])}</h1>
+  <p class="byline">${byline} · <time datetime="${esc(g.date)}">${fmtDate(g.date, L)}</time></p>
+  ${switchLink}
+  <p><i>${esc(g.desc[L])}</i></p>
+  ${render()}
+  ${switchLink}
+  ${backLink}
 </div>`;
 }
 
 /** BlogPosting JSON-LD for a guide (headline, publish date, author, publisher).
  *  Returns a ready <script> tag so Google can show the author and publish date. */
-export function articleJsonLd(slug) {
+export function articleJsonLd(slug, lang = 'en') {
   const g = findGuide(slug);
   if (!g) return '';
+  const L = lang === 'tr' ? 'tr' : 'en';
+  const pageUrl = L === 'tr' ? `${SITE_URL}/tr/blog/${trSlug(g)}/` : `${SITE_URL}/blog/${g.slug}/`;
   const data = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: g.title.en,
-    description: g.desc.en,
+    headline: g.title[L],
+    description: g.desc[L],
     datePublished: g.date,
     dateModified: g.date,
-    inLanguage: ['en', 'tr'],
+    inLanguage: L,
     author: { '@type': 'Organization', name: BLOG_AUTHOR },
     publisher: { '@type': 'Organization', name: 'TatilHesap' },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://tatilhesap.com/blog/${g.slug}/` },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
   };
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }
 
 /** FAQPage JSON-LD for a guide's FAQ block (EN), for rich results / "People also ask".
  *  Returns a ready <script> tag, or '' when the guide has no FAQ. */
-export function faqJsonLd(slug) {
+export function faqJsonLd(slug, lang = 'en') {
   const g = findGuide(slug);
   if (!g) return '';
   const faqBlock = g.blocks.find((b) => b.faq);
   if (!faqBlock) return '';
-  const items = faqBlock.faq.en || [];
+  const items = faqBlock.faq[lang === 'tr' ? 'tr' : 'en'] || [];
   if (!items.length) return '';
   const data = {
     '@context': 'https://schema.org',
