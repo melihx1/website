@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
-import { ArrowRight, BookOpen, CalendarDays } from 'lucide-react';
+import { ArrowRight, BookOpen, CalendarDays, PenLine } from 'lucide-react';
 import { GUIDES, findGuide } from '../lib/guides.js';
 import { AdSlot } from './Extras.jsx';
+import { DestinationLinks } from './DestinationLinks.jsx';
 
 const fmtDate = (d, lang) => {
   try { return new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(d)); }
@@ -58,7 +59,7 @@ function Block({ b, lang }) {
 }
 
 /** Blog index (slug null) or a single guide article. */
-export function BlogView({ slug, lang, t, onOpen, onHome }) {
+export function BlogView({ slug, lang, t, onOpen, onHome, onGo }) {
   const guide = slug ? findGuide(slug) : null;
 
   if (guide) {
@@ -66,7 +67,10 @@ export function BlogView({ slug, lang, t, onOpen, onHome }) {
       <article className="card mx-auto max-w-3xl p-6 sm:p-8">
         <button type="button" onClick={onHome} className="text-sm font-semibold text-sunset-600 hover:underline dark:text-sunset-400">← {t.blogTitle}</button>
         <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">{guide.title[lang]}</h1>
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-400"><CalendarDays className="h-3.5 w-3.5" />{fmtDate(guide.date, lang)}</p>
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+          <span className="flex items-center gap-1.5"><PenLine className="h-3.5 w-3.5" />{t.blogByLabel} {t.blogAuthor}</span>
+          <span className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5" />{fmtDate(guide.date, lang)}</span>
+        </p>
         <div className="mt-5 space-y-4">
           {guide.blocks.map((b, i) => (
             <Fragment key={i}>
@@ -78,6 +82,10 @@ export function BlogView({ slug, lang, t, onOpen, onHome }) {
         </div>
         {/* End-of-article ad. */}
         <AdSlot t={t} slot="blog-end" className="mt-8" />
+        {/* Internal links to every destination page — SEO + discovery. */}
+        <div className="mt-8">
+          <DestinationLinks lang={lang} t={t} onPick={onGo} />
+        </div>
       </article>
     );
   }
@@ -94,7 +102,10 @@ export function BlogView({ slug, lang, t, onOpen, onHome }) {
           <Fragment key={g.slug}>
             <button type="button" onClick={() => onOpen(g.slug)}
               className="card flex flex-col p-5 text-left transition hover:-translate-y-0.5">
-              <p className="flex items-center gap-1.5 text-xs text-slate-400"><CalendarDays className="h-3.5 w-3.5" />{fmtDate(g.date, lang)}</p>
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                <span className="flex items-center gap-1.5"><PenLine className="h-3.5 w-3.5" />{t.blogAuthor}</span>
+                <span className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5" />{fmtDate(g.date, lang)}</span>
+              </p>
               <h2 className="mt-1 text-lg font-bold">{g.title[lang]}</h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{g.desc[lang]}</p>
               <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-sunset-600 dark:text-sunset-400">

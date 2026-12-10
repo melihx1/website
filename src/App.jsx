@@ -10,7 +10,7 @@ import { STRINGS } from './i18n.js';
 import CountrySelect from './components/CountrySelect.jsx';
 import FixedCosts from './components/FixedCosts.jsx';
 import { DetailPanel, TierCards } from './components/Results.jsx';
-import { AdSlot, AffiliateButtons, Faq, PriceTags, ProFeatures, UpgradeModal } from './components/Extras.jsx';
+import { AdSlot, Faq, PriceTags } from './components/Extras.jsx';
 import {
   CountryGuide, DiscoverPanel, LocalGuide, ModeToggle, PerPersonSplit, PopularRoutes,
   SavingsSimulator, SeoFaq, ShareButton, StatusBadges, Tabs,
@@ -25,6 +25,7 @@ import { VisaDetail } from './components/VisaDetail.jsx';
 import { WorldMap } from './components/WorldMap.jsx';
 import { RoutePlanner } from './components/RoutePlanner.jsx';
 import { BlogView } from './components/BlogView.jsx';
+import { DestinationLinks } from './components/DestinationLinks.jsx';
 import { GUIDE_SLUGS, findGuide } from './lib/guides.js';
 import { Section } from './components/Section.jsx';
 import { slugify } from './lib/site.js';
@@ -80,8 +81,15 @@ export default function App() {
   const [travelers, setTravelers] = useState(() => store.get('tr-travelers', 1));
   const [overrides, setOverrides] = useState({});
   const [tier, setTier] = useState(() => route.tier ?? 'mid');
-  const [proOpen, setProOpen] = useState(false);
   const [tab, setTab] = useState('calc');
+  // True only when the app booted from a /go/<country>/ landing page (the build
+  // injects window.__TRIP__.to there). Drives the country-specific <title> and
+  // the country H1 in the hero, so the server-rendered SEO content persists
+  // after React mounts. Cleared the moment the user navigates anywhere else.
+  const [landing, setLanding] = useState(() => {
+    try { return !!(typeof window !== 'undefined' && window.__TRIP__ && window.__TRIP__.to); }
+    catch { return false; }
+  });
   const [mode, setMode] = useState(() => route.mode ?? 'trip');
   const [lowSeason, setLowSeason] = useState(false);
   const [bufferPct, setBufferPct] = useState(() => store.get('tr-buffer', 0));
@@ -127,12 +135,14 @@ export default function App() {
       : blog === 'index' ? `${t.blogTitle} | TatilHesap`
       : visaCountry ? `${t.visaPageTitle(visaCountry.name[lang])} | TatilHesap`
       : infoPage ? `${PAGES[infoPage].title[lang]} | TatilHesap`
-      : tab === 'discover' ? t.metaTitleHome : t.metaTitle(country.name[lang]),
+      // Country-specific title ONLY on a /go/<country>/ landing page; the home
+      // page (and every other tab) keeps its own home title.
+      : landing && tab === 'calc' ? t.metaTitle(country.name[lang]) : t.metaTitleHome,
     description: blogGuide ? blogGuide.desc[lang]
       : blog === 'index' ? t.blogSub
       : visaCountry ? t.visaPageSub(visaCountry.name[lang])
       : infoPage ? PAGES[infoPage].desc[lang]
-      : tab === 'discover' ? t.metaDescHome : t.metaDesc(country.name[lang]),
+      : landing && tab === 'calc' ? t.metaDesc(country.name[lang]) : t.metaDescHome(COUNTRIES.length),
   });
 
   // Load a saved scenario (popular route / discover pick) into the calculator.
@@ -153,12 +163,14 @@ export default function App() {
   // Open / leave the per-country visa detail page (route: /visa/<slug>/).
   const openVisa = useCallback((id) => {
     setInfoPage(null);
+    setLanding(false);
     setVisaDest(id);
     try { history.pushState(null, '', `/visa/${slugify((findCountry(id) ?? COUNTRIES[0]).name.en)}/`); } catch { /* ignore */ }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
   const leaveVisa = useCallback((id) => {
     setVisaDest(null);
+    setLanding(false);
     if (id) setDest(id);
     setTab('calc');
     try { history.pushState(null, '', '/'); } catch { /* ignore */ }
@@ -166,14 +178,23 @@ export default function App() {
   }, []);
   // Open the blog index or a specific article (route /blog/ and /blog/<slug>/).
   const openBlog = useCallback((slug = 'index') => {
-    setInfoPage(null); setVisaDest(null); setBlog(slug);
+    setInfoPage(null); setVisaDest(null); setLanding(false); setBlog(slug);
     try { history.pushState(null, '', slug === 'index' ? '/blog/' : `/blog/${slug}/`); } catch { /* ignore */ }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+  // Open a destination's own landing route (/go/<slug>/) from an internal link,
+  // keeping the country-specific title and H1 as on a direct visit.
+  const openGo = useCallback((id) => {
+    const c = findCountry(id) ?? COUNTRIES[0];
+    setInfoPage(null); setVisaDest(null); setBlog(null);
+    setDest(id); setTab('calc'); setLanding(true);
+    try { history.pushState(null, '', `/go/${slugify(c.name.en)}/`); } catch { /* ignore */ }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
   // Top-menu navigation: switch the main tab, or open the guides route.
   const nav = useCallback((id) => {
     if (id === 'blog') { openBlog('index'); return; }
-    setInfoPage(null); setVisaDest(null); setBlog(null); setTab(id);
+    setInfoPage(null); setVisaDest(null); setBlog(null); setLanding(false); setTab(id);
     try { history.pushState(null, '', '/'); } catch { /* ignore */ }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [openBlog]);
@@ -193,18 +214,25 @@ export default function App() {
       try {
         const bm = location.pathname.match(/^\/blog\/([^/]*)\/?$/);
         if (bm) {
-          setBlog(GUIDE_SLUGS.includes(bm[1]) ? bm[1] : 'index'); setInfoPage(null); setVisaDest(null); return;
+          setBlog(GUIDE_SLUGS.includes(bm[1]) ? bm[1] : 'index'); setInfoPage(null); setVisaDest(null); setLanding(false); return;
         }
         setBlog(null);
         const vm = location.pathname.match(/^\/visa\/([^/]+)\/?$/);
         if (vm) {
           const id = COUNTRIES.find((c) => slugify(c.name.en) === vm[1])?.id ?? null;
-          setVisaDest(id); setInfoPage(null); return;
+          setVisaDest(id); setInfoPage(null); setLanding(false); return;
         }
         setVisaDest(null);
+        // A /go/<slug>/ path restores that destination as a landing page.
+        const gm = location.pathname.match(/^\/go\/([^/]+)\/?$/);
+        if (gm) {
+          const id = COUNTRIES.find((c) => slugify(c.name.en) === gm[1])?.id;
+          if (id) { setDest(id); setTab('calc'); setLanding(true); setInfoPage(null); return; }
+        }
         const seg = location.pathname.split('/').filter(Boolean).pop();
         setInfoPage(PAGE_KEYS.includes(seg) ? seg : null);
-      } catch { setInfoPage(null); setVisaDest(null); setBlog(null); }
+        setLanding(false);
+      } catch { setInfoPage(null); setVisaDest(null); setBlog(null); setLanding(false); }
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -272,6 +300,8 @@ export default function App() {
   const travelerMode = travelers === 1 ? 'solo' : travelers === 2 ? 'couple' : 'group';
   const domestic = isDomestic(origin, country);
   const currentPreset = Number(budgetText);
+  // On a /go/<country>/ landing page the hero shows the country-specific H1/intro.
+  const onLanding = landing && tab === 'calc' && !infoPage && !visaDest && !blog;
 
   return (
     <div className="min-h-screen">
@@ -279,7 +309,7 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ocean-900/90 text-white backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
           <a href="/" aria-label={t.home}
-            onClick={(e) => { e.preventDefault(); setInfoPage(null); setVisaDest(null); setBlog(null); setTab('calc'); try { history.pushState(null, '', '/'); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            onClick={(e) => { e.preventDefault(); setInfoPage(null); setVisaDest(null); setBlog(null); setLanding(false); setTab('calc'); try { history.pushState(null, '', '/'); } catch { /* ignore */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="flex items-center gap-2 font-extrabold tracking-tight">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-500 text-ocean-950">
               <PlaneTakeoff className="h-5 w-5" />
@@ -314,8 +344,12 @@ export default function App() {
       <div ref={topRef} className="bg-hero pb-28 pt-9 text-white sm:pt-12">
         <div className="mx-auto max-w-6xl px-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sunset-300">{t.tagline}</p>
-          <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{t.heroTitle}</h1>
-          <p className="mt-3 max-w-2xl text-sm text-sky-100/80 sm:text-base">{t.heroSub}</p>
+          <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            {onLanding ? t.landingH1(country.name[lang]) : t.heroTitle}
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm text-sky-100/80 sm:text-base">
+            {onLanding ? t.landingIntro(country.name[lang]) : t.heroSub}
+          </p>
           {!infoPage && !visaDest && !blog && tab === 'calc' && (
             <button type="button"
               onClick={() => { setTab('calc'); requestAnimationFrame(() => calcRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }}
@@ -333,7 +367,7 @@ export default function App() {
       <main className="mx-auto -mt-20 max-w-6xl space-y-8 px-4 pb-16">
         {infoPage && <PageView page={infoPage} lang={lang} />}
         {visaDest && <VisaDetail country={visaCountry} cur={cur} lang={lang} t={t} onCalc={() => leaveVisa(visaDest)} />}
-        {blog && <BlogView slug={blog === 'index' ? null : blog} lang={lang} t={t} onOpen={openBlog} onHome={() => openBlog('index')} />}
+        {blog && <BlogView slug={blog === 'index' ? null : blog} lang={lang} t={t} onOpen={openBlog} onHome={() => openBlog('index')} onGo={openGo} />}
         {!infoPage && !visaDest && !blog && <>
         {tab === 'discover' && (
           <div className="space-y-6">
@@ -503,7 +537,6 @@ export default function App() {
             <DetailPanel result={result} tier={tier} cur={cur} lang={lang} t={t} />
             <BestSeason country={country} lang={lang} t={t} />
             <ShareButton result={result} tier={tier} origin={origin} country={country} cur={cur} lang={lang} t={t} />
-            <AffiliateButtons t={t} />
           </div>
         </div>
 
@@ -526,7 +559,6 @@ export default function App() {
           <CountryGuide origin={origin} country={country} cur={cur} lang={lang} t={t} />
         </Section>
 
-        <ProFeatures onUpgrade={() => setProOpen(true)} t={t} />
         <AdSlot t={t} />
         <Faq t={t} />
         </div>
@@ -534,6 +566,7 @@ export default function App() {
 
         {/* Always visible (both tabs) for SEO & discovery */}
         <PopularRoutes lang={lang} t={t} onPick={loadScenario} />
+        <DestinationLinks lang={lang} t={t} onPick={openGo} />
         <SeoFaq lang={lang} t={t} />
         </>}
       </main>
@@ -555,7 +588,6 @@ export default function App() {
         <VisitCounter lang={lang} t={t} />
       </footer>
 
-      <UpgradeModal open={proOpen} onClose={() => setProOpen(false)} t={t} />
       <ScrollChrome topLabel={t.backToTop} />
     </div>
   );

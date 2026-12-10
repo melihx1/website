@@ -14,6 +14,13 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const originName = (id) => ORIGINS.find((o) => o.id === id)?.name.en ?? id;
 
+// Site-wide blog author (there is no per-post author field).
+const BLOG_AUTHOR = 'TatilHesap';
+const fmtDate = (d, lang) => {
+  try { return new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T12:00:00`)); }
+  catch { return d; }
+};
+
 const VISA_EN = { none: 'domestic (no visa)', free: 'visa-free', idCard: 'ID-card entry', voa: 'visa on arrival / e-visa', required: 'visa required' };
 const VISA_TR = { none: 'yurt içi (vize yok)', free: 'vizesiz', idCard: 'kimlikle giriş', voa: 'kapıda vize / e-vize', required: 'vize gerekli' };
 
@@ -119,7 +126,8 @@ export function staticVisaHtml(country) {
 
 /** Static blog index (route /blog/), bilingual. */
 export function staticBlogHtml() {
-  const card = (g, lang) => `<li><a href="${esc(g.slug)}/"><b>${esc(g.title[lang])}</b></a><br>${esc(g.desc[lang])}</li>`;
+  const by = (lang) => (lang === 'tr' ? 'Yazan' : 'By');
+  const card = (g, lang) => `<li><a href="${esc(g.slug)}/"><b>${esc(g.title[lang])}</b></a><br><small>${by(lang)} ${BLOG_AUTHOR} · <time datetime="${esc(g.date)}">${fmtDate(g.date, lang)}</time></small><br>${esc(g.desc[lang])}</li>`;
   const byNewest = [...GUIDES].sort((a, b) => (a.date < b.date ? 1 : -1));
   return `<div class="seo-landing">
   <h1>TatilHesap Travel Guides</h1>
@@ -149,14 +157,36 @@ export function staticGuideHtml(slug) {
   }).join('\n    ');
   return `<div class="seo-landing">
   <h1>${esc(g.title.en)}</h1>
+  <p class="byline">By ${BLOG_AUTHOR} · <time datetime="${esc(g.date)}">${fmtDate(g.date, 'en')}</time></p>
   <p><i>${esc(g.desc.en)}</i></p>
   ${render('en')}
   <hr>
   <div lang="tr"><h2>${esc(g.title.tr)}</h2>
+  <p class="byline">Yazan: ${BLOG_AUTHOR} · <time datetime="${esc(g.date)}">${fmtDate(g.date, 'tr')}</time></p>
   <p><i>${esc(g.desc.tr)}</i></p>
   ${render('tr')}</div>
   <p><a href="../">← TatilHesap</a></p>
 </div>`;
+}
+
+/** BlogPosting JSON-LD for a guide (headline, publish date, author, publisher).
+ *  Returns a ready <script> tag so Google can show the author and publish date. */
+export function articleJsonLd(slug) {
+  const g = findGuide(slug);
+  if (!g) return '';
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: g.title.en,
+    description: g.desc.en,
+    datePublished: g.date,
+    dateModified: g.date,
+    inLanguage: ['en', 'tr'],
+    author: { '@type': 'Organization', name: BLOG_AUTHOR },
+    publisher: { '@type': 'Organization', name: 'TatilHesap' },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://tatilhesap.com/blog/${g.slug}/` },
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }
 
 /** FAQPage JSON-LD for a guide's FAQ block (EN), for rich results / "People also ask".
