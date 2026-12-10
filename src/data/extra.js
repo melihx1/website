@@ -328,4 +328,105 @@ export const EXTRA = {
       'İstanbul (IST) havalimanından şehre Havaist otobüsü ya da M11 metro taksiyi geçer.',
     ),
   },
+  // --- 25 additional destinations ---
+  HU: { guide: g(
+    'Not expected; round up or ~10% for good service.', 'Beklenmez; iyi serviste yuvarla ya da ~%10.',
+    'Cards widely accepted; keep some forint for markets.', 'Kart yaygın; pazar için biraz forint bulundur.',
+    'Airport bus 100E runs straight to the centre, far cheaper than a taxi.', 'Havalimanı 100E otobüsü merkeze gider, taksiden çok ucuz.') },
+  AT: { guide: g(
+    'Round up the bill; ~5–10% for good service.', 'Hesabı yuvarla; iyi serviste ~%5–10.',
+    'Cards everywhere, but some cafés are cash-only.', 'Kart her yerde; bazı kafeler sadece nakit.',
+    'The CAT and S-Bahn S7 link Vienna airport to the city cheaply.', 'CAT ve S-Bahn S7 Viyana havalimanını şehre ucuza bağlar.') },
+  HR: { voa: false, guide: g(
+    'Not required; round up for good service.', 'Gerekmez; iyi serviste yuvarla.',
+    'Cards common; carry euro cash for small coastal spots.', 'Kart yaygın; küçük kıyı yerleri için euro nakit taşı.',
+    'From Dubrovnik airport the shuttle bus is cheapest to the old town.', 'Dubrovnik havalimanından eski şehre en ucuzu shuttle otobüs.') },
+  CH: { guide: g(
+    'Not expected; service is included.', 'Beklenmez; servis dâhildir.',
+    'Cards accepted everywhere.', 'Kart her yerde geçerli.',
+    'Swiss trains from the airport are frequent; a day pass can pay off.', 'Havalimanından İsviçre trenleri sık; günlük kart kârlı olabilir.') },
+  PL: { guide: g(
+    'Round up or ~10% for good service.', 'Yuvarla ya da iyi serviste ~%10.',
+    'Cards widely accepted; keep złoty for kiosks.', 'Kart yaygın; büfeler için złoty bulundur.',
+    'Krakow airport train reaches the centre in ~20 min, cheaply.', 'Krakov havalimanı treni merkeze ~20 dk’da ucuza ulaşır.') },
+  BA: { idCardTR: false, guide: g(
+    'Not expected; round up the bill.', 'Beklenmez; hesabı yuvarla.',
+    'Cash (convertible mark) rules; cards only in cities.', 'Nakit (konvertibl mark) yaygın; kart sadece şehirde.',
+    'Sarajevo airport is close; a short taxi or bus reaches the centre.', 'Saraybosna havalimanı yakın; kısa taksi ya da otobüs merkeze ulaşır.') },
+  RU: { guide: g(
+    'Not expected; round up for good service.', 'Beklenmez; iyi serviste yuvarla.',
+    'Carry cash; many foreign cards do not work.', 'Nakit taşı; birçok yabancı kart çalışmaz.',
+    'The Aeroexpress train links Moscow airports to the centre cheaply.', 'Aeroexpress treni Moskova havalimanlarını merkeze ucuza bağlar.') },
+  SE: { guide: g(
+    'Not expected; service is included.', 'Beklenmez; servis dâhildir.',
+    'Almost cashless — cards and phones work everywhere.', 'Neredeyse nakitsiz — kart ve telefon her yerde.',
+    'The Arlanda Express is fast; the Flygbussarna coach is cheaper.', 'Arlanda Express hızlı; Flygbussarna otobüsü daha ucuz.') },
+  AZ: { voa: true, guide: g(
+    'Not expected; round up for good service.', 'Beklenmez; iyi serviste yuvarla.',
+    'Cards fine in Baku; carry manat elsewhere.', 'Bakü’de kart sorunsuz; dışında manat taşı.',
+    'The H1 airport bus to Baku is very cheap; buy an BakıKart.', 'Havalimanından Bakü’ye H1 otobüsü çok ucuz; BakıKart al.') },
+  QA: { guide: g(
+    'Not expected; often a service charge is added.', 'Beklenmez; genelde servis ücreti eklenir.',
+    'Cards widely accepted.', 'Kart yaygın kabul edilir.',
+    'The Doha Metro reaches the airport and is cheap and modern.', 'Doha Metrosu havalimanına ulaşır, ucuz ve modern.') },
+  MY: { voa: false, guide: g(
+    'Not expected; round up for good service.', 'Beklenmez; iyi serviste yuvarla.',
+    'Cards common in cities; carry ringgit for hawker stalls.', 'Şehirde kart yaygın; sokak tezgâhları için ringgit taşı.',
+    'The KLIA Ekspres is fast; the airport bus is cheapest.', 'KLIA Ekspres hızlı; havalimanı otobüsü en ucuz.') },
+  SG: { guide: g(
+    'Not expected; service charge is included.', 'Beklenmez; servis ücreti dâhildir.',
+    'Card and contactless accepted everywhere.', 'Kart ve temassız her yerde geçerli.',
+    'The MRT from Changi to the city is cheap, clean and fast.', 'Changi’den şehre MRT ucuz, temiz ve hızlı.') },
+  IN: { voa: true, guide: g(
+    'Round up or ~10% in restaurants.', 'Yuvarla ya da restoranda ~%10.',
+    'Carry rupee cash; UPI is local, cards hit-or-miss.', 'Rupi nakit taşı; UPI yerel, kart bazen çalışmaz.',
+    'Use the Delhi Metro airport line; prepaid taxis avoid haggling.', 'Delhi Metrosu havalimanı hattını kullan; ön ödemeli taksi pazarlığı önler.') },
+  MV: { guide: g(
+    'Not expected; resorts add service charge.', 'Beklenmez; resortlar servis ücreti ekler.',
+    'Cards fine at resorts; carry cash on local islands.', 'Resortlarda kart sorunsuz; yerel adalarda nakit taşı.',
+    'Public ferries or speedboats link Malé to local islands cheaply.', 'Kamu feribotları veya sürat tekneleri Malé’yi yerel adalara ucuza bağlar.') },
+  LK: { voa: true, guide: g(
+    'Round up or ~10% for good service.', 'Yuvarla ya da iyi serviste ~%10.',
+    'Carry rupee cash; cards work in cities and hotels.', 'Rupi nakit taşı; kart şehir ve otellerde çalışır.',
+    'The airport is near Negombo; trains onward are scenic and cheap.', 'Havalimanı Negombo’ya yakın; sonraki trenler manzaralı ve ucuz.') },
+  UZ: { guide: g(
+    'Not expected; round up for good service.', 'Beklenmez; iyi serviste yuvarla.',
+    'Carry som cash; cards work in bigger cities.', 'Som nakit taşı; kart büyük şehirlerde çalışır.',
+    'High-speed Afrosiyob trains link Tashkent, Samarkand and Bukhara.', 'Hızlı Afrosiyob trenleri Taşkent, Semerkant ve Buhara’yı bağlar.') },
+  JO: { voa: true, guide: g(
+    'Round up or ~10% for good service.', 'Yuvarla ya da iyi serviste ~%10.',
+    'Cards in cities; carry dinar for taxis and Petra area.', 'Şehirde kart; taksi ve Petra için dinar taşı.',
+    'Buy the Jordan Pass before you fly — it waives the visa fee.', 'Uçmadan önce Jordan Pass al — vize ücretini kaldırır.') },
+  KZ: { guide: g(
+    'Not expected; round up for good service.', 'Beklenmez; iyi serviste yuvarla.',
+    'Cards common in Almaty; carry tenge elsewhere.', 'Almatı’da kart yaygın; dışında tenge taşı.',
+    'Almaty airport is close; buses and Yandex taxis are cheap.', 'Almatı havalimanı yakın; otobüs ve Yandex taksi ucuz.') },
+  TN: { guide: g(
+    'Round up the bill for good service.', 'İyi serviste hesabı yuvarla.',
+    'Carry dinar cash; cards only in hotels and malls.', 'Dinar nakit taşı; kart sadece otel ve AVM’de.',
+    'Agree the taxi fare or ask for the meter from Tunis airport.', 'Tunus havalimanından taksi ücretini önceden anlaş ya da taksimetre iste.') },
+  KE: { voa: true, guide: g(
+    'Round up or ~10% in restaurants.', 'Yuvarla ya da restoranda ~%10.',
+    'M-Pesa is king; carry shilling cash, cards in cities.', 'M-Pesa yaygın; şilin nakit taşı, şehirde kart.',
+    'Arrange airport pickup in advance; avoid unofficial taxis at night.', 'Havalimanı transferini önceden ayarla; geceleri korsan taksiden kaçın.') },
+  TZ: { voa: true, guide: g(
+    'Round up for good service.', 'İyi serviste yuvarla.',
+    'Carry shilling (or USD) cash; cards rare outside hotels.', 'Şilin (ya da USD) nakit taşı; otel dışında kart nadir.',
+    'From Zanzibar airport agree the taxi fare before you set off.', 'Zanzibar havalimanından yola çıkmadan taksi ücretini anlaş.') },
+  BR: { guide: g(
+    'Service (~10%) is usually added to the bill.', 'Servis (~%10) genelde hesaba eklenir.',
+    'Cards widely accepted; carry some real for small spots.', 'Kart yaygın; küçük yerler için biraz real taşı.',
+    'Use official airport taxis or apps; avoid flashing valuables.', 'Resmi havalimanı taksisi ya da uygulama kullan; değerli eşya gösterme.') },
+  AR: { guide: g(
+    'Round up or ~10% for good service.', 'Yuvarla ya da iyi serviste ~%10.',
+    'Carry cash; exchange rates reward USD — ask locals about it.', 'Nakit taşı; kur USD’yi ödüllendirir — yerlilere sor.',
+    'From Ezeiza airport use official taxis or a booked transfer.', 'Ezeiza havalimanından resmi taksi ya da rezerve transfer kullan.') },
+  CA: { guide: g(
+    '~15% is expected in restaurants.', 'Restoranda ~%15 beklenir.',
+    'Cards and contactless accepted everywhere.', 'Kart ve temassız her yerde geçerli.',
+    'The UP Express links Toronto Pearson to downtown in ~25 min.', 'UP Express, Toronto Pearson’ı merkeze ~25 dk’da bağlar.') },
+  CU: { voa: true, guide: g(
+    'Round up or ~10% for good service.', 'Yuvarla ya da iyi serviste ~%10.',
+    'Bring cash (euro/USD); most foreign cards do not work.', 'Nakit (euro/USD) getir; çoğu yabancı kart çalışmaz.',
+    'Agree the taxi fare from Havana airport before getting in.', 'Havana havalimanından binmeden taksi ücretini anlaş.') },
 };
