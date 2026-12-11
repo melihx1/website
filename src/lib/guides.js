@@ -551,6 +551,162 @@ export const GUIDES = [
       } },
     ],
   },
+  {
+    slug: 'schengen-cascade-visa-turkish-citizens-2026-12-11',
+    slugTr: 'schengen-kademeli-vize-turk-vatandaslari',
+    date: '2026-12-11',
+    title: { en: 'Schengen Cascade Visa for Turkish Citizens: Longer Multi-Entry Visas Explained', tr: 'Türk Vatandaşlarına Schengen Kademeli Vize: Uzun Süreli Çok Girişli Vize' },
+    desc: {
+      en: 'The Schengen cascade visa for Turkish citizens lets frequent travellers earn 1-, 3- and 5-year multiple-entry visas. Who qualifies, how the ladder works and what to check before you apply.',
+      tr: 'Türk vatandaşlarına Schengen kademeli vize, sık seyahat edenlere 1, 3 ve 5 yıllık çok girişli vize imkânı tanır. Kimler hak kazanır, kademe nasıl işler ve başvurmadan önce neye bakmalı?',
+    },
+    blocks: [
+      { p: { en: 'The Schengen cascade visa for Turkish citizens is a set of more favourable rules that let travellers with a clean visa history receive longer multiple-entry visas — first one year, then three years, then five. The European Commission adopted the rules on 15 July 2025 (Commission Implementing Decision C(2025) 4694), published by the European Commission’s Migration and Home Affairs department and the EU Delegation to Türkiye. Rules change and every application is assessed case by case, so always confirm the current terms with the consulate you apply to before you book anything.', tr: 'Türk vatandaşlarına Schengen kademeli vize, temiz bir vize geçmişi olan gezginlerin daha uzun süreli çok girişli vize almasını sağlayan kolaylaştırıcı kurallar bütünüdür — önce bir yıl, sonra üç, sonra beş yıl. Avrupa Komisyonu kuralları 15 Temmuz 2025’te kabul etti (Komisyon Uygulama Kararı C(2025) 4694); kurallar Avrupa Komisyonu Göç ve İçişleri birimi ile AB’nin Türkiye Delegasyonu tarafından yayımlandı. Kurallar değişebilir ve her başvuru ayrı değerlendirilir; bu yüzden rezervasyon yapmadan önce başvuracağın konsolosluktan güncel şartları mutlaka teyit et.' } },
+
+      { h: { en: 'What is the Schengen cascade visa for Turkish citizens?', tr: 'Schengen kademeli vize nedir?' } },
+      { p: { en: 'It is a “ladder”: the more good visa history you build, the longer the next visa can be. In short, a Turkish national who has lawfully used two Schengen visas within the previous three years can be issued a one-year multiple-entry visa; using that correctly can lead to a three-year visa, and then a five-year one. It does not make the Schengen area visa-free — you still apply and are assessed — but it can save frequent travellers from starting from scratch every trip.', tr: 'Bu bir “merdiven”: iyi vize geçmişin arttıkça bir sonraki vizen daha uzun olabilir. Kısaca, son üç yıl içinde iki Schengen vizesini kurallara uygun kullanmış bir Türk vatandaşına bir yıllık çok girişli vize verilebilir; bunu düzgün kullanmak üç yıllık, ardından beş yıllık vizeye yol açabilir. Bu, Schengen’i vizesiz yapmaz — yine başvurur ve değerlendirilirsin — ama sık seyahat edenleri her seferinde sıfırdan başlamaktan kurtarabilir.' } },
+
+      { h: { en: 'Who qualifies for the longer visas?', tr: 'Uzun vizeye kimler hak kazanır?' } },
+      { list: {
+        en: ['Turkish nationals residing in Türkiye who apply in Türkiye.', 'An established, positive travel history — previous visas used lawfully, with no overstays or breaches.', 'The rule is not automatic: consulates still assess each case and exceptions apply.', 'Some groups (for example truck drivers) are reported to be outside the scheme.'],
+        tr: ['Türkiye’de ikamet eden ve Türkiye’de başvuran Türk vatandaşları.', 'Yerleşik, olumlu bir seyahat geçmişi — önceki vizelerin kurala uygun kullanılmış, kaçak kalma ya da ihlal olmaması.', 'Kural otomatik değildir: konsolosluklar yine her başvuruyu değerlendirir ve istisnalar vardır.', 'Bazı gruplar (örneğin tır şoförleri) kapsam dışında bildirilmektedir.'],
+      } },
+
+      { h: { en: 'How does the visa ladder work?', tr: 'Vize kademesi nasıl işler?' } },
+      { table: {
+        en: {
+          head: ['Stage', 'Possible visa length', 'Typical condition'],
+          rows: [
+            ['Early visas', 'Short, for the trip', 'Little or no history yet'],
+            ['After 2 visas used lawfully in 3 years', '1-year multiple-entry', 'Positive travel record'],
+            ['Next step', '3-year multiple-entry', 'The 1-year visa used correctly'],
+            ['Then', '5-year multiple-entry', 'The 3-year visa used correctly'],
+          ],
+        },
+        tr: {
+          head: ['Aşama', 'Olası vize süresi', 'Tipik koşul'],
+          rows: [
+            ['İlk vizeler', 'Kısa, geziye özel', 'Henüz az ya da hiç geçmiş yok'],
+            ['3 yılda kurala uygun 2 vize sonrası', '1 yıl çok girişli', 'Olumlu seyahat geçmişi'],
+            ['Sonraki adım', '3 yıl çok girişli', '1 yıllık vize düzgün kullanılmış'],
+            ['Ardından', '5 yıl çok girişli', '3 yıllık vize düzgün kullanılmış'],
+          ],
+        },
+      } },
+
+      { h: { en: 'What does this change for your trips?', tr: 'Tatillerin için ne değişir?' } },
+      { p: { en: 'A long multiple-entry visa means you can plan several European city breaks over a year or more without a fresh application each time — a weekend in Prague now, Italy in spring, Spain in summer. Remember the 90/180 rule still applies: a short-stay visa lets you spend at most 90 days in any 180-day period across the whole Schengen area, and travel insurance is still required. The visa saves paperwork and fees over time; it does not change how long you may stay.', tr: 'Uzun süreli çok girişli vize, bir yıl ya da daha uzun sürede her seferinde yeni başvuru yapmadan birkaç Avrupa şehir kaçamağı planlayabilmen demek — şimdi Prag’da hafta sonu, ilkbaharda İtalya, yazın İspanya. 90/180 kuralının hâlâ geçerli olduğunu unutma: kısa süreli vize, tüm Schengen alanında herhangi bir 180 günde en fazla 90 gün kalmanı sağlar ve seyahat sigortası yine zorunludur. Vize zamanla evrak ve ücretten tasarruf ettirir; kalış süreni değiştirmez.' } },
+
+      { h: { en: 'Important: verify before you apply', tr: 'Önemli: başvurmadan önce teyit et' } },
+      { p: { en: 'This article summarises the European Commission’s announcement of 29 July 2025 and the decision of 15 July 2025, as published by the European Commission (Migration and Home Affairs) and the EU Delegation to Türkiye. Visa practice can differ by consulate and change over time, so before you apply or book, confirm the current rules on the official website of the consulate or embassy you will apply to.', tr: 'Bu yazı, Avrupa Komisyonu’nun 29 Temmuz 2025 duyurusunu ve 15 Temmuz 2025 tarihli kararını, Avrupa Komisyonu (Göç ve İçişleri) ile AB’nin Türkiye Delegasyonu’nun yayımladığı şekliyle özetler. Vize uygulaması konsolosluğa göre değişebilir ve zamanla güncellenebilir; bu yüzden başvurmadan ya da rezervasyon yapmadan önce güncel kuralları başvuracağın konsolosluğun veya büyükelçiliğin resmi sitesinden teyit et.' } },
+
+      { links: {
+        en: [
+          { href: '/go/germany/', text: 'Plan a Germany trip budget and length' },
+          { href: '/go/italy/', text: 'Calculate an Italy trip on your budget' },
+          { href: '/blog/cheapest-city-breaks-in-europe-from-turkiye-2026-12-09/', text: 'Cheapest city breaks in Europe from Türkiye' },
+        ],
+        tr: [
+          { href: '/go/germany/', text: 'Almanya tatil bütçeni ve süreni hesapla' },
+          { href: '/go/italy/', text: 'İtalya tatilini bütçene göre hesapla' },
+          { href: '/blog/cheapest-city-breaks-in-europe-from-turkiye-2026-12-09/', text: 'Türkiye’den Avrupa’nın en ucuz şehir kaçamakları' },
+        ],
+      } },
+
+      { h: { en: 'Frequently asked questions', tr: 'Sık sorulan sorular' } },
+      { faq: {
+        en: [
+          { q: 'Does the Schengen cascade visa make travel visa-free for Turkish citizens?', a: 'No. You still apply for and are granted a Schengen visa; the cascade rule only lets travellers with a positive history receive longer multiple-entry visas (1, 3 or 5 years). Entry is never guaranteed and each case is assessed.' },
+          { q: 'How many Schengen visas do I need before I can get a one-year visa?', a: 'According to the EU Delegation to Türkiye, a traveller who has lawfully used two Schengen visas within the previous three years can be issued a one-year multiple-entry visa, provided the usual conditions are met.' },
+          { q: 'When did the new rules start?', a: 'The European Commission adopted the decision on 15 July 2025 and announced the new rules on 29 July 2025. Confirm the current terms with your consulate, as practice can change.' },
+          { q: 'Can I stay in Europe as long as I want with a 5-year visa?', a: 'No. A long multiple-entry short-stay visa still follows the 90/180 rule — at most 90 days in any 180-day period across the Schengen area.' },
+        ],
+        tr: [
+          { q: 'Schengen kademeli vize, Türk vatandaşları için seyahati vizesiz mi yapar?', a: 'Hayır. Yine Schengen vizesine başvurur ve vize sana verilir; kademe kuralı sadece olumlu geçmişi olan gezginlere daha uzun süreli çok girişli vize (1, 3 ya da 5 yıl) imkânı tanır. Giriş hiçbir zaman garanti değildir ve her başvuru ayrı değerlendirilir.' },
+          { q: 'Bir yıllık vize için kaç Schengen vizesi gerekir?', a: 'AB’nin Türkiye Delegasyonu’na göre, son üç yılda iki Schengen vizesini kurala uygun kullanmış bir gezgine, olağan şartları sağladığı takdirde bir yıllık çok girişli vize verilebilir.' },
+          { q: 'Yeni kurallar ne zaman başladı?', a: 'Avrupa Komisyonu kararı 15 Temmuz 2025’te kabul etti ve yeni kuralları 29 Temmuz 2025’te duyurdu. Uygulama değişebileceği için güncel şartları konsolosluğundan teyit et.' },
+          { q: '5 yıllık vizeyle Avrupa’da istediğim kadar kalabilir miyim?', a: 'Hayır. Uzun süreli çok girişli kısa-kalış vizesi yine 90/180 kuralına tabidir — Schengen alanında herhangi bir 180 günde en fazla 90 gün.' },
+        ],
+      } },
+    ],
+  },
+  {
+    slug: 'dubai-on-a-budget-from-turkiye-2026-12-11',
+    slugTr: 'butceyle-dubai-turkiyeden',
+    date: '2026-12-11',
+    title: { en: 'Dubai on a Budget from Türkiye: What to See, Eat and Spend', tr: 'Bütçeyle Dubai: Türkiye’den Ne Gezilir, Ne Yenir, Ne Harcanır' },
+    desc: {
+      en: 'Dubai on a budget from Türkiye is possible: free beaches and Old Dubai, cheap shawarma, and a clear daily cost. What to see, what to eat and how many days your budget lasts.',
+      tr: 'Bütçeyle Dubai Türkiye’den mümkün: ücretsiz plajlar ve Eski Dubai, ucuz şavarma ve net bir günlük masraf. Ne gezilir, ne yenir ve bütçen kaç gün yeter?',
+    },
+    blocks: [
+      { p: { en: 'Dubai on a budget from Türkiye is easier than its glossy reputation suggests: plan on roughly $55–90 a day per person if you stay in Old Dubai, ride the cheap metro, eat shawarma and enjoy the free beaches, plus the flight. The big-ticket towers and brunches are optional. Below is what to see, what to eat and a realistic daily cost — then use the calculator for your own dates and budget.', tr: 'Bütçeyle Dubai Türkiye’den, parlak ününün düşündürdüğünden kolaydır: Eski Dubai’de kalır, ucuz metroyu kullanır, şavarma yer ve ücretsiz plajların tadını çıkarırsan kişi başı günlük kabaca 55–90$ artı uçak hesapla. Pahalı kuleler ve brunch’lar isteğe bağlı. Aşağıda ne gezilir, ne yenir ve gerçekçi bir günlük masraf var — sonra kendi tarihlerin ve bütçen için hesaplayıcıyı kullan.' } },
+
+      { h: { en: 'Can you visit Dubai on a budget from Türkiye?', tr: 'Türkiye’den bütçeyle Dubai’ye gidilir mi?' } },
+      { p: { en: 'Yes. The flight from Istanbul is short (about 4–5 hours) and food, transport and many sights are affordable if you skip the five-star extras. Turkish passport holders can generally enter the UAE for short tourist stays without a visa in advance, but entry rules change — always confirm the current rule and allowed duration on the official UAE source before you book.', tr: 'Evet. İstanbul’dan uçuş kısa (yaklaşık 4–5 saat); beş yıldızlı ekstraları atlarsan yemek, ulaşım ve birçok gezi uygun. Türk pasaportu sahipleri genelde BAE’ye kısa turistik kalışlar için önceden vizesiz girebilir, ama giriş kuralları değişir — rezervasyondan önce güncel kuralı ve izin verilen süreyi resmi BAE kaynağından mutlaka teyit et.' } },
+
+      { h: { en: 'What to see in Dubai without overspending', tr: 'Para saçmadan Dubai’de ne gezilir' } },
+      { p: { en: 'Start in Old Dubai: wander the Al Fahidi historic district, cross Dubai Creek on an abra (traditional boat) for about a lira-cheap fare, and haggle in the Gold and Spice souks. The Dubai Mall is free to walk, and the Dubai Fountain show outside it is free every evening. Public beaches like JBR and Kite Beach cost nothing. Paid highlights — the top of the Burj Khalifa and a desert safari — are worth budgeting for once if you can.', tr: 'Eski Dubai ile başla: Al Fahidi tarihi mahallesinde dolaş, Dubai Deresi’ni abra (geleneksel tekne) ile birkaç kuruşa geç ve Altın ile Baharat çarşısında pazarlık yap. Dubai Mall’da gezmek ücretsiz, dışındaki Dubai Fıskiyesi gösterisi her akşam bedava. JBR ve Kite Beach gibi halk plajları bedava. Ücretli öne çıkanlar — Burj Khalifa’nın tepesi ve çöl safarisi — imkânın varsa bir kez bütçene koymaya değer.' } },
+
+      { h: { en: 'What to eat in Dubai on the cheap', tr: 'Dubai’de ucuza ne yenir' } },
+      { p: { en: 'Dubai’s cheap food is some of its best. A shawarma wrap is a dollar or two; a plate of biryani or Emirati machboos (spiced rice with meat) is filling and cheap in Deira. Try karak chai (strong milky tea) from a roadside cafeteria, and the legendary low-cost curries at long-running Pakistani and Indian eateries. Food courts in the malls are reasonable too. A day of eating well can stay under $15–20 per person.', tr: 'Dubai’nin ucuz yemeği en iyilerinden. Şavarma dürüm bir-iki dolar; bir tabak biryani ya da Emirati machboos (etli baharatlı pilav) Deira’da doyurucu ve ucuz. Yol kenarı kafeteryadan karak çay (koyu sütlü çay) ve köklü Pakistan–Hindistan lokantalarının efsane ucuz köri’lerini dene. AVM’lerin yemek katları da makul. İyi yenen bir gün kişi başı 15–20$ altında kalabilir.' } },
+
+      { h: { en: 'How much does Dubai cost per day?', tr: 'Dubai günlük ne kadar tutar?' } },
+      { table: {
+        en: {
+          head: ['Style', 'Daily cost / person', 'Where you sleep', 'A typical day'],
+          rows: [
+            ['Backpacker', '$55–80', 'Hostel / budget hotel in Deira', 'Old Dubai, metro, shawarma, free beach'],
+            ['Comfort', '$110–160', '3–4★ near a metro stop', 'Mall + fountain show + one paid sight'],
+            ['VIP', '$250+', 'Downtown or Marina hotel', 'Burj Khalifa top, desert safari, dining out'],
+          ],
+        },
+        tr: {
+          head: ['Tarz', 'Günlük / kişi', 'Nerede kalınır', 'Tipik bir gün'],
+          rows: [
+            ['Sırt çantalı', '55–80$', 'Deira’da hostel / ucuz otel', 'Eski Dubai, metro, şavarma, bedava plaj'],
+            ['Konfor', '110–160$', 'Metroya yakın 3–4★', 'AVM + fıskiye gösterisi + bir ücretli gezi'],
+            ['VIP', '250$+', 'Downtown ya da Marina oteli', 'Burj Khalifa tepe, çöl safari, dışarıda yemek'],
+          ],
+        },
+      } },
+
+      { h: { en: 'How do you save money in Dubai?', tr: 'Dubai’de nasıl tasarruf edilir?' } },
+      { list: {
+        en: ['Use the Metro and a prepaid Nol card instead of taxis.', 'Sleep in Deira or Bur Dubai, not Downtown or the Marina.', 'Build your days around free sights: beaches, the souks, the fountain show.', 'Eat where workers eat — shawarma stands, curry houses and karak cafeterias.', 'Go in the shoulder season (spring or autumn); midsummer is very hot and some outdoor fun stops.'],
+        tr: ['Taksi yerine Metro ve ön ödemeli Nol kart kullan.', 'Downtown ya da Marina değil, Deira veya Bur Dubai’de kal.', 'Günlerini ücretsiz gezilere kur: plajlar, çarşılar, fıskiye gösterisi.', 'İşçilerin yediği yerde ye — şavarma tezgâhı, köri lokantası ve karak kafeterya.', 'Ara sezonda git (ilkbahar ya da sonbahar); yaz ortası çok sıcak ve bazı açık hava etkinlikleri durur.'],
+      } },
+
+      { links: {
+        en: [
+          { href: '/go/united-arab-emirates/', text: 'Calculate your Dubai (UAE) trip budget and length' },
+          { href: '/go/qatar/', text: 'Compare a Doha (Qatar) stopover trip' },
+          { href: '/blog/cheapest-countries-from-turkiye/', text: 'Cheapest countries to travel from Türkiye' },
+        ],
+        tr: [
+          { href: '/go/united-arab-emirates/', text: 'Dubai (BAE) tatil bütçeni ve süreni hesapla' },
+          { href: '/go/qatar/', text: 'Doha (Katar) aktarma tatilini karşılaştır' },
+          { href: '/blog/cheapest-countries-from-turkiye/', text: 'Türkiye’den en ucuz gidilecek ülkeler' },
+        ],
+      } },
+
+      { h: { en: 'Frequently asked questions', tr: 'Sık sorulan sorular' } },
+      { faq: {
+        en: [
+          { q: 'Can you do Dubai on a budget from Türkiye?', a: 'Yes. Staying in Old Dubai, using the metro, eating shawarma and enjoying free beaches keeps you around $55–90 per person a day, plus the short flight from Istanbul.' },
+          { q: 'Do Turkish citizens need a visa for the UAE?', a: 'Turkish passport holders can generally enter the UAE for short tourist stays without a visa in advance, but rules change. Confirm the current rule and allowed duration on the official UAE source before booking.' },
+          { q: 'What is the cheapest area to stay in Dubai?', a: 'Deira and Bur Dubai (Old Dubai) are the most affordable and well connected by metro, far cheaper than Downtown or the Marina.' },
+          { q: 'When is the cheapest time to visit Dubai?', a: 'The shoulder seasons (spring and autumn) balance price and comfort. Midsummer is cheapest for hotels but extremely hot; peak winter is pleasant but pricier.' },
+        ],
+        tr: [
+          { q: 'Türkiye’den bütçeyle Dubai yapılır mı?', a: 'Evet. Eski Dubai’de kalmak, metroyu kullanmak, şavarma yemek ve ücretsiz plajların tadını çıkarmak seni kişi başı günlük 55–90$ bandında tutar, artı İstanbul’dan kısa uçuş.' },
+          { q: 'BAE için Türk vatandaşına vize gerekli mi?', a: 'Türk pasaportu sahipleri genelde BAE’ye kısa turistik kalışlar için önceden vizesiz girebilir, ama kurallar değişir. Rezervasyondan önce güncel kuralı ve izin verilen süreyi resmi BAE kaynağından teyit et.' },
+          { q: 'Dubai’de en ucuz kalınacak bölge neresi?', a: 'Deira ve Bur Dubai (Eski Dubai) en uygun ve metroyla iyi bağlı; Downtown ya da Marina’dan çok daha ucuz.' },
+          { q: 'Dubai’ye en ucuz ne zaman gidilir?', a: 'Ara sezonlar (ilkbahar ve sonbahar) fiyat ve konforu dengeler. Yaz ortası oteller en ucuz ama aşırı sıcak; kış zirvesi keyifli ama daha pahalı.' },
+        ],
+      } },
+    ],
+  },
 ];
 
 // Turkish-friendly slug fallback: map Turkish letters to ASCII, then slugify.
